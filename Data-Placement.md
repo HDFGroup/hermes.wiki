@@ -29,8 +29,8 @@ $`\forall i\;Tier(ID_i) = t`$.
 An *allocation of a tiered schema* is a sequence of buffer IDs which is
 the concatenation of conforming tier assignments.
 
-1.  Given: a vector of BLOBs \((b_1, b_2,\ldots, b_B)\)
-2.  The DPE creates tiered schemas \(TS(b_i),\;1\leq i\leq B\)
+1.  Given: a vector of BLOBs $`(b_1, b_2,\ldots, b_B)`$
+2.  The DPE creates tiered schemas $`TS(b_i),\;1\leq i\leq B`$
 3.  The tiered schemas are presented to the buffer manager, which, for
     each tiered schema, returns an allocation of that schema (or an
     error), and updates the underlying metadata structures.
