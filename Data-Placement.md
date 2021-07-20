@@ -22,10 +22,6 @@ A *tiered schema* $`TS(b)`$ of a BLOB $`b (>0)`$ is a decompostion
 $`b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}`$ together with a
 tier mapping $`(s_1,\ldots,s_k)\mapsto(t_1(s_1),\ldots,t_k(s_k))`$.
 
-```math
-1 + 1 = 2
-```
-
 A sequence of buffer IDs $`(ID_1,\ldots,ID_A)`$ *conforms* to a tier
 assignment $`(s, t)`$, iff $`s = \sum_{i=1}^A Size(ID_i)`$ and
 $`\forall i\;Tier(ID_i) = t`$.
