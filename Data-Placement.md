@@ -19,7 +19,7 @@ minimizes the cost function.
 # The Data Placement Loop
 
 A *tiered schema* \(TS(b)\) of a BLOB \(b (>0)\) is a decompostion
-$\(b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}\)$
+$`\(b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}\)`$
 
 ![\(b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}\)](http://i.upmath.me/svg/(b%20%3D%20s_1%2B%5Ccdots%2Bs_k%2C%3B%20s_i%5Cin%5Cmathbb%7BN%7D%5Csetminus%7B0%7D))
 together with a
