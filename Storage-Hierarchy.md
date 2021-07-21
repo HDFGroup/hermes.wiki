@@ -70,8 +70,7 @@
 
 RDMA max bandwidth is around 37 Gb/s.
 
-[300px|thumb|none|ARES RDMA
-Bandwidth](/File:RDMA_bandwidth.png "wikilink")
+[[/images/RDMA_bandwidth.png|ARES RDMA Bandwidth]
 
 Memory bandwidth ([STREAM
 benchmark](https://www.cs.virginia.edu/stream/)):
