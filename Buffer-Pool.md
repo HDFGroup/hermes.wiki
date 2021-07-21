@@ -90,7 +90,7 @@ Below the magenta line we see the total headers, including those in use
 (green) and unused (grey). In the initial state, we have some unused
 headers to facilitate splitting buffers.
 
-[<File:buffer_pool_visualizer_default.png>](/File:buffer_pool_visualizer_default.png "wikilink")
+[[/images/buffer_pool_visualizer_default.png]]
 
 Here we have merged the yellow 4-block slab into the green 16-block
 slab. We can also see that fewer headers are in use because we now have
