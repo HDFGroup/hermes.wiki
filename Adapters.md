@@ -82,38 +82,45 @@ Hermes Balanced File Mapping
 
 The mapping of Operations to Hermes structure is as follows:
 
-- **On Open:** We create a **private bucket** with the same name as
-  the filename and an in-memory FILE object. We map this `FILE*` to
-  `AdapterStat`.
-- On `fwrite`, `fputc`, `fputs, `putc,`putw`
-  - Check FILE access permisions.
-  - We map the current offset and size of `fwrite` to pages of the
-    logical file using the BalanceMappingAlgorithm.
-  - The pages correspond to `BlobID` in Hermes. We write the data
-    into the respective blobs.
-    - if `BlobID` exists we will read the blob, update its contents
-      and write the blob again.
-`   - Update `AdapterStat`.
-- On `fread`, `fgetc`, `fgets, `getc, `getw`:
-  - Check FILE access permisions.`
-  - We map the current offset and size of `fread` to pages of the
-    logical file using `BalanceMappingAlgorithm`.
-  - We read the blobs from Hermes.
-  - Update `AdapterStat`.
-  - return the buffer.
-- On `fflush`
-  - Flush the bucket contents into a file in PFS.
-- On `freopen`
-  - Remap `FILE*` to new `FILE*` with new modes. This just involves
-    copying `AdapterStat` ds to new `FILE*`.
-- On `fdopen`
-  - Remap POSIX `fd` to `FILE*` with new modes. This just involves
-    copying `AdapterStat` ds to new `FILE*`.
-- On `fseek`, `fseeko`, `fsetpos`
-  - Change `AdapterStat.st_ptr` to match the `ptr` over different
-    SEEK modes.`
-- On `rewind`
-  - Change `AdapterStat.st_ptr` to 0.
+###### On `fopen`
+
+We create a **private bucket** with the same name as the filename and an in-memory FILE object. We map this `FILE*` to `AdapterStat`.
+
+###### On `fwrite`, `fputc`, `fputs, `putc,`putw`
+
+* Check FILE access permissions.
+* We map the current offset and size of `fwrite` to pages of the logical file using the BalanceMappingAlgorithm.
+* The pages correspond to `BlobID` in Hermes. We write the data into the respective blobs.
+  * If `BlobID` exists we will read the blob, update its contents and write the blob again.
+* Update `AdapterStat`.
+
+###### On `fread`, `fgetc`, `fgets, `getc, `getw`:
+
+* Check FILE access permissions.
+* We map the current offset and size of `fread` to pages of the logical file using `BalanceMappingAlgorithm`.
+* We read the blobs from Hermes.
+* Update `AdapterStat`.
+* return the buffer.
+
+###### On `fflush`
+
+Flush the bucket contents into a file in PFS.
+
+###### On `freopen`
+
+Remap `FILE*` to new `FILE*` with new modes. This just involves copying `AdapterStat` ds to new `FILE*`.
+
+###### On `fdopen`
+
+Remap POSIX `fd` to `FILE*` with new modes. This just involves copying `AdapterStat` ds to new `FILE*`.
+
+###### On `fseek`, `fseeko`, `fsetpos`
+
+Change `AdapterStat.st_ptr` to match the `ptr` over different SEEK modes.
+
+###### On `rewind`
+
+Change `AdapterStat.st_ptr` to 0.
 
 ## Metadata structures
 
