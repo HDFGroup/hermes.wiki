@@ -1,7 +1,6 @@
-[200px|thumb|right|Hermes
-Adapters](/File:Hermes_Ecosystem.jpg "wikilink")
+[[/images/Hermes_Ecosystem.jpg|Hermes Adapters]]
 
-Instead of the [Hermes primitives](/Primitives "wikilink"), existing
+Instead of the [Hermes primitives](Primitives), existing
 applications use I/O libraries and middleware such as the C standard I/O
 library, MPI-IO, or HDF5. Since Hermes is intended to be a seamless I/O
 buffering solution, a set of *adapters* is provided in the form of
@@ -26,33 +25,14 @@ will hint the Hermes library to use the page size as the buffer size
 configuration within the system. There are three types of APIs within
 STDIO.
 
-` - `**`Metadata``   ``APIs`**
-`   - FILE access APIs`
-`     - fclose`
-`     - fopen`
-`     - fopen64`
-`     - fdopen`
-`     - freopen`
-`     - freopen64`
-`   -  FILE position APIs`
-`     - fseek`
-`     - fseeko`
-`     - fseeko64`
-`     - fsetpos`
-`     - fsetpos64`
-`     - rewind`
-` - `**`Bulk``   ``Data``   ``APIs`**
-`   - fread`
-`   - fwrite`
-`   - fflush`
-`   - fgets`
-`   - fputs`
-` - `**`Byte``   ``Data``   ``APIs`**
-`   - fgetc`
-`   - putw`
-`   - getc`
-`   - getw`
-`   - putc`
+**Metadata APIs**
+
+* FILE access APIs: `fclose`, `fopen`, `fopen64`, `fdopen`, `freopen`, `freopen64`
+* FILE position APIs: `fseek`, `fseeko`, `fseeko64`, `fsetpos`, `fsetpos64`, `rewind`
+
+**Bulk Data APIs:** `fread`, `fwrite`, `fflush`, `fgets`, `fputs`
+
+**Byte Data APIs:** `fgetc`, `putw`, `getc`, `getw` `putc`
 
 The data structure that can maintain data and metadata info is local to
 the process. This is because `FILE` structure is in the scope of the
