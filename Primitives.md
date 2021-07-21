@@ -52,13 +52,13 @@ the number of open buckets.
 </thead>
 <tbody>
 <tr class="odd">
-<td></td>
+<td><tt>(CREATE name ctx)</tt></td>
 <td><p>Creates bucket name in </p></td>
 <td><p>Bucket handle or status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
+<td><tt>(OPEN name ctx)</tt></td>
 <td><p>Opens bucket  in </p></td>
 <td><p>Bucket handle or status</p></td>
 <td></td>
