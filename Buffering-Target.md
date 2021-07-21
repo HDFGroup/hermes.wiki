@@ -89,7 +89,7 @@ means a local target list will consist of 3 targets, a neighborhood of
 <tr class="odd">
 <td><p>From the <a href="https://www.cut.ac.cy/digitalAssets/122/122275_100sigmod.pdf">OctopusFS paper</a>:</p>
 <ul>
-<li>Tiers $`T_1,\ldots,T_k`$ <span class="math inline"><em>T</em><sub>1</sub>, …, <em>T</em><sub><em>k</em></sub></span></li>
+<li>Tiers span class="math inline"><em>T</em><sub>1</sub>, …, <em>T</em><sub><em>k</em></sub></span></li>
 <li>Media <span class="math inline"><em>m</em><sub><em>i</em></sub></span>
 <ul>
 <li><span class="math inline"><em>T</em><em>i</em><em>e</em><em>r</em>[<em>m</em><sub><em>i</em></sub>]</span> - the tier of medium <span class="math inline"><em>m</em><sub><em>i</em></sub></span></li>
