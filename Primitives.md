@@ -64,20 +64,20 @@ the number of open buckets.
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Creates a new blob {tt|name}} or overwrites an existing blob on  from  in .</p></td>
+<td><tt>(PUT bkt name data ctx)</tt></td>
+<td><p>Creates a new blob <tt>name</tt> or overwrites an existing blob on  from  in .</p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
+<td><tt>(GET bkt name ctx)</tt></td>
 <td><p>Retrieves a copy of the content of blob  on  as a byte array (in memory) in </p></td>
 <td><p>Status</p></td>
 <td><p>Caller provides buffer</p></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>"Vectorized"  predicated by .  drives if single or multiple dest. buffers, or lazy version.</p></td>
+<td><tt><(GETV bkt pred ctx)/tt></td>
+<td><p>"Vectorized"  <tt>GET</tt> predicated by .  drives if single or multiple dest. buffers, or lazy version.</p></td>
 <td><p>Status, iterator</p></td>
 <td><p>Caller provides buffer</p></td>
 </tr>
