@@ -136,9 +136,9 @@ In most cases, we assume we don't need multi-threading support as we will be emp
 
 ## Questions/Considerations
 
-* STDIO does not support inter-process file sharing (only POSIX does).
-* The Byte data APIs described above, perform I/O in byte granularity. In such a case the adapter performs blob updates in bytes.
-  * We need to either aggregate these requests in Adapter (?) or
+* STDIO does not support inter-process file sharing (only POSIX does).
+* The Byte data APIs described above, perform I/O in byte granularity. In such a case the adapter performs blob updates in bytes.
+  * We need to either aggregate these requests in Adapter (?) or
   * Optimize this special case within Hermes through hints.
 
 # POSIX Adapter
