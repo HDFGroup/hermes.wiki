@@ -158,37 +158,37 @@ Scaling the blob size, 1000 and 8192 blobs in total
 
 The DPE time of three different solvers with 10GB Blobs in total.
 
-[<File:Picture1_11.jpg>](/File:Picture1_11.jpg "wikilink")
+[[/images/Picture1_11.jpg]]
 
-[<File:Picture2_1.jpg>](/File:Picture2_1.jpg "wikilink")
+[[/images/Picture2_1.jpg]]
 
-[<File:Picture3_1.jpg>](/File:Picture3_1.jpg "wikilink")
+[[/images/Picture3_1.jpg]]
 
 The associated I/O time of placement schema from three different solvers
 with 10GB Blobs in total.
 
-[<File:Picture6_1.jpg>](/File:Picture6_1.jpg "wikilink")
+[[/images/Picture6_1.jpg]]
 
-[<File:Picture5_1.jpg>](/File:Picture5_1.jpg "wikilink")
+[[/images/Picture5_1.jpg]]
 
-[<File:Picture4_1.jpg>](/File:Picture4_1.jpg "wikilink")
+[[/images/Picture4_1.jpg]]
 
 The DPE time of three different solvers with 1000 Blobs in total.
 
-[<File:rr_dpe.jpg>](/File:rr_dpe.jpg "wikilink")
+[[/images/rr_dpe.jpg]]
 
-[<File:random_dpe.jpg>](/File:random_dpe.jpg "wikilink")
+[[/images/random_dpe.jpg]]
 
-[<File:or_dpe.jpg>](/File:or_dpe.jpg "wikilink")
+[[/images/or_dpe.jpg]]
 
 The associated I/O time by placement schema by three different solvers
 with 1000 Blobs in total.
 
-[<File:rr_io.jpg>](/File:rr_io.jpg "wikilink")
+[[/images/rr_io.jpg]]
 
-[<File:random_io.jpg>](/File:random_io.jpg "wikilink")
+[[/images/random_io.jpg]]
 
-[<File:ortools_io.jpg>](/File:ortools_io.jpg "wikilink")
+[[/images/ortools_io.jpg]]
 
 # Conclusions
 
