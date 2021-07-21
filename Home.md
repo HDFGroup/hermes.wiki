@@ -26,7 +26,7 @@ considered custom, i.e., application-specific, I/O buffering systems.)
 
 [[/images/Hermes_Core_Lib_internals.jpg|Hermes Core]]
 
-We implement an [*I/O buffering system*](/Buffering_System "wikilink")
+We implement an [*I/O buffering system*](Buffering-System)
 with the following characteristics:
 
   - Being seamless, it's a go-between by-and-large unmodified
@@ -38,7 +38,7 @@ with the following characteristics:
     benefits and may perform as poorly as (or worse) than the unbuffered
     system (going to PFS).
   - Users express I/O priorities, constraints, and hints via [buffering
-    policies](/Policies "wikilink").
+    policies](Policies).
   - Given individual or batches of I/O operations (writes and reads),
     the **main challenge** for such a buffering system is to determine
     where in DDSH a given data item is *best/well/optimally-*placed at
@@ -46,26 +46,26 @@ with the following characteristics:
   - To that end, the system consists of the following major components:
       - Strategies and algorithms that implement policies and facilitate
         data placement decisions: see [Data Placement
-        Reloaded](/Data_Placement_Reloaded "wikilink"), [Data
-        Placement](/Data_Placement "wikilink"), [Data Placement
+        Reloaded](Data-Placement-Reloaded), [Data
+        Placement](/Data-Placement), [Data Placement
         Strategies and
-        Experiments](/Data_Placement_Strategies_and_Experiments "wikilink"),
-        [Optimization](/Optimization "wikilink"). Speculative data
+        Experiments](/Data-Placement-Strategies-and-Experiments),
+        [Optimization](Optimization). Speculative data
         placement for read operations is also known as
-        [prefetching](/Prefetcher "wikilink").
+        [prefetching](Prefetcher).
       - These strategies work with (dynamic) sets of [buffering
-        targets](/Buffering_Target "wikilink") and are applicable more
+        targets](Buffering-Target) and are applicable more
         broadly
       - The physical buffering resources are managed in a distributed
-        [buffer pool](/Buffer_Pool "wikilink") (see also [Batching
-        System](/Batching_System "wikilink")).
-      - [Buffer Organizer](/Buffer_Organizer "wikilink")
-      - [Profiler](/Profiler "wikilink")
+        [buffer pool](Buffer-Pool) (see also [Batching
+        System](Batching-System)).
+      - [Buffer Organizer](Buffer-Organizer)
+      - [Profiler](Profiler)
       - To separate concerns and for portability, system buffers are
         **not** directly exposed to applications. There is a set of
-        intermediate [primitives](/Primitives "wikilink") targeted by
-        [adapters](/Adapters "wikilink") for different I/O libraries. A
-        generic [metadata manager](/Metadata_Manager "wikilink") (MDM),
+        intermediate [primitives](Primitives) targeted by
+        [adapters](Adapters) for different I/O libraries. A
+        generic [metadata manager](Metadata_Manager) (MDM),
         supports the bookkeeping needs of the various components.
   - The whole system is deployed in a server-less fashion
 
