@@ -8,7 +8,7 @@ permalink: /Main_Page/
 [[/images/Hermes_hierachy.jpg|Deep Distributed Storage Hierarchy (DDSH)]]
 
 Consider an HPC cluster equipped with a deep, distributed [storage
-hierarchy](/Storage_Hierarchy "wikilink") (DDSH), the bottom layer of
+hierarchy](/Storage_Hierarchy.md) (DDSH), the bottom layer of
 which is typically a parallel file system (PFS). DDSH was introduced to
 boost or to at least improve the I/O (POSIX, MPI-IO, HDF5, ...)
 performance of applications performing poorly otherwise. Unfortunately,
