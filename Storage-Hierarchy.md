@@ -17,12 +17,12 @@
 <tbody>
 <tr class="odd">
 <td><p>8x <strong>C1</strong> nodes w/ Samsung 960 Evo 250GB NVMe SSD</p></td>
-<td rownspan="2"><ul>
+<td rowspan="2"><ul>
 <li>1x 40 Gbps ethernet port</li>
 <li>1x 1 Gbps ethernet</li>
 <li>200Gbps uplink switch</li>
 </ul></td>
-<td rownspan="2"><ul>
+<td rowspan="2"><ul>
 <li>Seagate 1TB SATA HDD</li>
 <li>Samsung 860 Evo 250GB SATA SSD</li>
 </ul></td>
