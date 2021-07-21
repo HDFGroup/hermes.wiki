@@ -89,7 +89,10 @@ level or trigger buffer organizer? No decision required right now)
   - The placement must not exceed the remaining capacity, i.e.,
     $`\sum_{1\leq i\leq B}b_i x_{ik} \leq Rem[d_k]`$ for all $`1\leq k\leq D`$
 
-**Cost Function:** $`\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}`$
+**Cost Function:**
+```math
+\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}
+```
 
 **Problem:** Minimize the cost function\!
 
@@ -97,11 +100,10 @@ level or trigger buffer organizer? No decision required right now)
 
 **Input:**
 
-  - Vector of BLOBs \((b_1, b_2,\ldots, b_B)\)
-  - Vector of destinations \((d_1, d_2,\ldots, d_D)\)
-  - Vector of destination remaining capacities \(Rem[d_k]\),
-    \(1\leq k\leq D\)
-  - Vector of destination speeds \(Speed[d_k]\), \(1\leq k\leq D\)
+  - Vector of BLOBs `$(b_1, b_2,\ldots, b_B)`$
+  - Vector of destinations $`(d_1, d_2,\ldots, d_D)`$
+  - Vector of destination remaining capacities $`Rem[d_k]`$, $`1\leq k\leq D`$
+  - Vector of destination speeds $`Speed[d_k]`$, $`1\leq k\leq D`$
 
 **Output:**
 
@@ -117,9 +119,9 @@ level or trigger buffer organizer? No decision required right now)
     $`1\leq k\leq D`$
 
 **Cost Function:**
-$`\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}}`$
-
-$`\Big(\sum_{i,k} b_ix_{ik} = \sum_ib_i\Big)`$
+```math
+\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}},\:\:\Big(\sum_{i,k} b_ix_{ik} = \sum_ib_i\Big)
+```
 
 **Problem:** Maximize the cost function\!
 
