@@ -81,7 +81,7 @@ determine the node, then hashing again to determine the slot.
 
 ## Metadata Shared Memory Segment
 
-[<File:MDMSharedMemorySegment.png>](/File:MDMSharedMemorySegment.png "wikilink")
+[[/images/MDMSharedMemorySegment.png]](/File:MDMSharedMemorySegment.png "wikilink")
 
 ### MetadataManager (MDM)
 
@@ -172,8 +172,7 @@ RPC.
   - Put and Get are equally important
   - Low footprint
 
-All performance benchmarks were run on the [Ares
-cluster](/Storage_Hierarchy#Examples#Ares_\(IIT\) "wikilink") compute
+All performance benchmarks were run on the [Ares cluster](Storage-Hierarchy) compute
 nodes with 40 Gb/sec. ethernet.
 
 ### Local Performance
@@ -192,19 +191,19 @@ are freed, the heap becomes fragmented, which makes the search even
 worse. We plan to improve the algorithm and perform occasional heap
 defragmentation by merging adjacent free blocks.
 
-[<File:mdm_local_put.png>](/File:mdm_local_put.png "wikilink")
+[[/images/mdm_local_put.png]]
 
 **Get** performance is much more scalable, since the allocator isn't
 involved. Larger requests take longer to copy, of course.
 
-[<File:mdm_local_get.png>](/File:mdm_local_get.png "wikilink")
+[[/images/mdm_local_get.png]]
 
 **Delete** requests don't depend on the payload size, since we just need
 to invalidate the `BlobID` and free its list of `BufferID`s. Everything
 is serialized through a lock though, so some work must be done to
 improve the scalability.
 
-[<File:mdm_local_delete.png>](/File:mdm_local_delete.png "wikilink")
+[[/images/mdm_local_delete.png]]
 
 ### Single Server Remote Performance
 
@@ -217,17 +216,17 @@ single server workloads, the overhead of the MDM over pure Thallium is
 roughly 300%. This is because the 4 RPC handler threads are able to
 operate independently in Thallium, but require synchronization in
 Hermes. They must take a lock when copying from the MDM shared memory.
-[<File:mdm_vs_thallium_single_node_1_client.png>](/File:mdm_vs_thallium_single_node_1_client.png "wikilink")
+[[/images/mdm_vs_thallium_single_node_1_client.png]]
 
 However, with a sufficient amount of clients this gap narrows
 considerably. With 8 clients the overhead shrinks to roughly 18%.
-[<File:mdm_vs_thallium_single_node_8_clients.png>](/File:mdm_vs_thallium_single_node_8_clients.png "wikilink")
+[[/images/mdm_vs_thallium_single_node_8_clients.png]]
 
 And with anything over 16 clients the gap shrinks even further. With 222
 clients the overhead is practically nothing, but notice that a single
 server is overloaded with so many clients, and the RPCs per second drops
 to around 200. Therefore, we must also scale the number of servers.
-[<File:mdm_vs_thallium_single_node_16_and_222_clients.png>](/File:mdm_vs_thallium_single_node_16_and_222_clients.png "wikilink")
+[[/images/mdm_vs_thallium_single_node_16_and_222_clients.png]]
 
 ### Multiple Server Remote Scalability
 
@@ -241,13 +240,13 @@ Hermes is actually appears faster than pure Thallium with over 80
 clients, but this requires some investigation as it does not seem
 possible.
 
-[<File:mdm_vs_thallium_multi_node_4_servers.png>](/File:mdm_vs_thallium_multi_node_4_servers.png "wikilink")
+[[/images/mdm_vs_thallium_multi_node_4_servers.png]]
 
 Scaling the servers up to 16, we again see a wide gap with relatively
 few clients (5 per node), with the gap closing as we approach full
 saturation (40 clients on each node).
 
-[<File:mdm_vs_thallium_multi_node_16_servers.png>](/File:mdm_vs_thallium_multi_node_16_servers.png "wikilink")
+[[/images/mdm_vs_thallium_multi_node_16_servers.png]]
 
 ## System View State (SVS)
 
