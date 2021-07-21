@@ -27,8 +27,8 @@ STDIO.
 
 **Metadata APIs**
 
-* FILE access APIs: `fclose`, `fopen`, `fopen64`, `fdopen`, `freopen`, `freopen64`
-* FILE position APIs: `fseek`, `fseeko`, `fseeko64`, `fsetpos`, `fsetpos64`, `rewind`
+- **FILE access APIs:** `fclose`, `fopen`, `fopen64`, `fdopen`, `freopen`, `freopen64`
+- **FILE position APIs:** `fseek`, `fseeko`, `fseeko64`, `fsetpos`, `fsetpos64`, `rewind`
 
 **Bulk Data APIs:** `fread`, `fwrite`, `fflush`, `fgets`, `fputs`
 
@@ -41,24 +41,28 @@ not support **shared file access** across multiple processes. Hence, we
 need to map user's `FILE*` to our internal stat structure. The
 description of the structure is
 
-` struct FileID {`
-`   dev_t dev_id_;    /* ID of device containing file */`
-`   ino_t inode_num_; /* inode number */`
-` };`
+```
+struct FileID {
+  dev_t dev_id_;    /* ID of device containing file */
+  ino_t inode_num_; /* inode number */
+};
+```
 
-` struct AdapterStat {`
-`   BucketID     st_bkid;    /* bucket associated with the file */`
-`   i32          ref_count;  /* # of time process opens a file */`
-`   mode_t       st_mode;    /* protection */`
-`   uid_t        st_uid;     /* user ID of owner */`
-`   gid_t        st_gid;     /* group ID of owner */`
-`   off_t        st_size;    /* total size, in bytes */`
-`   off_t        st_ptr;     /* Current ptr of FILE */`
-`   blksize_t    st_blksize; /* blocksize for blob within bucket */`
-`   time_t       st_atime;   /* time of last access */`
-`   time_t       st_mtime;   /* time of last modification */`
-`   time_t       st_ctime;   /* time of last status change */`
-` };`
+```
+struct AdapterStat {
+  BucketID     st_bkid;    /* bucket associated with the file */
+  i32          ref_count;  /* # of time process opens a file */
+  mode_t       st_mode;    /* protection */
+  uid_t        st_uid;     /* user ID of owner */
+  gid_t        st_gid;     /* group ID of owner */
+  off_t        st_size;    /* total size, in bytes */
+  off_t        st_ptr;     /* Current ptr of FILE */
+  blksize_t    st_blksize; /* blocksize for blob within bucket */
+  time_t       st_atime;   /* time of last access */
+  time_t       st_mtime;   /* time of last modification */
+  time_t       st_ctime;   /* time of last status change */
+};
+```
 
 The proposed mapping of STDIO to Hermes constructs is as follows
 
