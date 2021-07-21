@@ -40,24 +40,22 @@ the concatenation of conforming tier assignments.
 
 **Input:**
 
-  - Vector of BLOBs \((b_1, b_2,\ldots, b_B)\)
-  - Vector of destinations \((d_1, d_2,\ldots, d_D)\)
-  - Vector of destination remaining capacities \(Rem[d_k]\),
-    \(1\leq k\leq D\)
-  - Vector of destination speeds \(Speed[d_k]\), \(1\leq k\leq D\)
+  - Vector of BLOBs $`(b_1, b_2,\ldots, b_B)`$
+  - Vector of destinations $`(d_1, d_2,\ldots, d_D)`$
+  - Vector of destination remaining capacities $`Rem[d_k]`$, $`1\leq k\leq D`$
+  - Vector of destination speeds $`Speed[d_k]`$, $`1\leq k\leq D`$
 
 **Output:**
 
   - A (sparse) placement matrix
-    \(X = (x_{ik})_{1\leq i\leq B,1\leq k\leq D}\) where \(x_{ik}\)
-    represents the fraction of \(b_i\) that is placed on destination
-    \(d_k\).
+    $`X = (x_{ik})_{1\leq i\leq B,1\leq k\leq D}\) where \(x_{ik}`$
+    represents the fraction of $`b_i`$ that is placed on destination $`d_k`$.
 
 # Objectives
 
 ## Round-robin
 
-1\. Do we split? (coin flip)
+1. Do we split? (coin flip)
 
   - Blob split distribution (Uniform split distribution)
       - Do not split blob, if its size is \<= 64KB
@@ -67,7 +65,7 @@ the concatenation of conforming tier assignments.
       - Blob size (4MB, infinity) -\> \[2, 4, 8, 16, 32, 64, 128, 256,
         512, 1024\]
 
-2\. Assign to "next" target
+2. Assign to "next" target
 
 question: do we check total target capacity against blob size? (If not
 enough capacity, what is the possible error handling? going to node
@@ -87,14 +85,13 @@ roll the dice
 
 **Constraints:**
 
-  - The matrix entries must be non-negative, i.e., \(x_{ik}\geq 0\)
+  - The matrix entries must be non-negative, i.e., $`x_{ik}\geq 0`$
   - Each blob must be placed in full, i.e.,
-    \(\sum_{1\leq k\leq D}x_{ik} = 1\) for all \(1\leq i\leq B\)
+    $`\sum_{1\leq k\leq D}x_{ik} = 1`$ for all $`1\leq i\leq B`$
   - The placement must not exceed the remaining capacity, i.e.,
-    \(\sum_{1\leq i\leq B}b_i x_{ik} \leq Rem[d_k]\) for all
-    \(1\leq k\leq D\)
+    $`\sum_{1\leq i\leq B}b_i x_{ik} \leq Rem[d_k]`$ for all $`1\leq k\leq D`$
 
-**Cost Function:** \(\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}\)
+**Cost Function:** $`\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}`$
 
 **Problem:** Minimize the cost function\!
 
