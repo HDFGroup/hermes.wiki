@@ -39,7 +39,7 @@ the number of open buckets.
 
 **Typical operations**
 
-\- bucket,  - unicode string,  - byte arrray,  - context
+`bkt` - bucket, `name` - unicode string, `data`  - byte arrray, `ctx`  - context
 
 <table>
 <thead>
