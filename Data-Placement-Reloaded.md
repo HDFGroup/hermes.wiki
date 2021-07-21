@@ -7,15 +7,14 @@ The storage resources set aside by the user for Hermes are *tiered*.
 A *destination* is a buffering resource that can be identified by a pair
 of node + tier "coordinates".
 
-Each destination \(d_k\) has characteristics such as the following:
+Each destination $`d_k`$ has characteristics such as the following:
 
-  - A capacity \(Cap[d_k]\)
-  - A remaining capacity \(Rem[d_k]\)
-  - A speed (or throughput) \(Speed[.,d_k]\)
-      - This is the mean of the throughputs of all ranks associated with
-        the destination's node
-      - **Fix this\!** Speed is really a function of the origin.
-  - ...
+* A capacity $`Cap[d_k]`$
+* A remaining capacity $`Rem[d_k]`$
+* A speed (or throughput) $`Speed[.,d_k]`$
+  * This is the mean of the throughputs of all ranks associated with the destination's node
+  * **Fix this\!** Speed is really a function of the origin.
+* ...
 
 **Note:** At any point in time, there's a degree of *uncertainty* to
 some of the destination characteristics. For example, the remaining
