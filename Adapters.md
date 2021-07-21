@@ -79,7 +79,7 @@ Hermes File to Object Mapping
 [[/images/file2object.png|Hermes File to Object Mapping]]
 
 Hermes Balanced File Mapping
-[<File:balanced-mapping.png>](/File:balanced-mapping.png "wikilink")
+[[/images/balanced-mapping.png|Hermes Balanced File Mapping]]
 
 Mapping of Operations to Hermes structure is as follows
 
