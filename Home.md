@@ -5,8 +5,7 @@ permalink: /Main_Page/
 
 # Main Scenario
 
-[200px|thumb|right|Deep Distributed Storage Hierarchy
-(DDSH)](/File:Hermes_hierachy.jpg "wikilink")
+[[/images/Hermes_hierachy.jpg|Deep Distributed Storage Hierarchy (DDSH)]]
 
 Consider an HPC cluster equipped with a deep, distributed [storage
 hierarchy](/Storage_Hierarchy "wikilink") (DDSH), the bottom layer of
