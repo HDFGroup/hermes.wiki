@@ -210,17 +210,19 @@ int open(const char *pathname, int flags);
 int open(const char *pathname, int flags, mode_t mode);
 ```
 
- Open/create the file, obtain new file descriptor
- - Compute File ID
- - IF File ID in FT:
-   - Increment Reference Count
- - ELSE:
-   - Call flock and place an exclusive lock on the file
-   - Acquire a Hermes bucket
-   - Create a new entry in FT
-   - Release the lock`
-- Add entry to FDT`
-- RETURN file descriptor
+```
+   - Open/create the file, obtain new file descriptor
+   - Compute File ID
+   - IF File ID in FT:
+     - Increment Reference Count
+   - ELSE:
+     - Call flock and place an exclusive lock on the file
+     - Acquire a Hermes bucket
+     - Create a new entry in FT
+     - Release the lock
+   - Add entry to FDT
+   - RETURN file descriptor
+```
 
 ### write
 
@@ -228,24 +230,26 @@ int open(const char *pathname, int flags, mode_t mode);
 ssize_t write(int fd, const void *buf, size_t count);
 ```
 
-- Compute File Page Key Range
-  - IF File Desc. IN Append Mode:
-   - Move Cursor to end of file`
-   - FORALL File Page Key IN File Page Key Range:
-     - IF writing full page:
-       - Call `hermes::put` on file bucket w/ File Page Key and user buffer`
-     - ELSE:`
-       - IF File Page Key in WS:`
-         - Call `hermes::get` to retrieve buffer associated with File Page Key`
-       - ELSE:`
-         - Call client_read to retrieve the data
-       - Merge w/ user buffer`
-       - Call `hermes::put`
-     - UNLESS File Page Key in WSS:`
-       - Add (File Page Key, (0,0)) to WSS
-     - Increment write count for File Page Key
-- Advance Cursor for this File Desc.
-- RETURN the number of bytes written
+```
+    - Compute File Page Key Range
+    - IF File Desc. IN Append Mode:
+      - Move Cursor to end of file
+    - FORALL File Page Key IN File Page Key Range:
+      - IF writing full page:
+        - Call hermes::put on file bucket w/ File Page Key and user buffer
+      - ELSE:
+        - IF File Page Key in WS:
+          - Call hermes::get to retrieve buffer associated with File Page Key
+        - ELSE:
+          - Call client_read to retrieve the data
+        - Merge w/ user buffer
+        - Call hermes::put
+      - UNLESS File Page Key in WSS:
+        - Add (File Page Key, (0,0)) to WSS
+      - Increment write count for File Page Key
+    - Advance Cursor for this File Desc.
+    - RETURN the number of bytes written
+```
 
 ### read
 
@@ -253,22 +257,24 @@ ssize_t write(int fd, const void *buf, size_t count);
 ssize_t read(int fd, void *buf, size_t count);
 ```
 
-- Compute File Page Key Range
-- FORALL File Page Key in Page Key Range:
-  - IF File Page Key in WS:
-    - `hermes::get the data`
-  - ELSE:
-    - Call client_read to retrieve the data
-    - `hermes::put` the data (optional?)
-  - IF reading full page:
-    - Copy data to user buffer
-  - ELSE:
-    - Merge data into user buffer
-  - UNLESS File Page Key in WSS:
-    - Add (File Page Key, (0,0)) to WSS
-  - Increment read count for File Page Key
-- Advance Cursor for this File Desc.
-- RETURN the number of bytes read
+```
+    - Compute File Page Key Range
+    - FORALL File Page Key in Page Key Range:
+      - IF File Page Key in WS:
+        - hermes::get the data
+      - ELSE:
+        - Call client_read to retrieve the data
+        - hermes::put the data (optional?)
+      - IF reading full page:
+        - Copy data to user buffer
+      - ELSE:
+        - Merge data into user buffer
+      - UNLESS File Page Key in WSS:
+        - Add (File Page Key, (0,0)) to WSS
+      - Increment read count for File Page Key
+    - Advance Cursor for this File Desc.
+    - RETURN the number of bytes read
+```
 
 ### lseek
 
@@ -276,9 +282,11 @@ ssize_t read(int fd, void *buf, size_t count);
 off_t lseek(int fd, off_t offset, int whence);
 ```
 
-`    - Call lseek`
-`    - Update the Cursor for File Desc. fd`
-`    - RETURN the new offset`
+```
+    - Call lseek
+    - Update the Cursor for File Desc. fd
+    - RETURN the new offset
+```
 
 ### posix_fallocate
 
@@ -292,14 +300,16 @@ off_t lseek(int fd, off_t offset, int whence);
      int close(int fd);
 ```
 
-- Call client_close
-- Remove the corresponding entry from FDT
-- Decrement the Reference Count
-- IF Reference Count == 0:
-  - Call client_flock and place an exclusive lock on the file
-  - Release the Hermes bucket
-  - Remove the entry from FT
-  - Release the lock
+```
+    - Call client_close
+    - Remove the corresponding entry from FDT
+    - Decrement the Reference Count
+    - IF Reference Count == 0:
+      - Call client_flock and place an exclusive lock on the file
+      - Release the Hermes bucket
+      - Remove the entry from FT
+      - Release the lock
+```
 
 ## System calls in [`H5FDsec2.c`](https://github.com/HDFGroup/hdf5/blob/develop/src/H5FDsec2.c)
 
