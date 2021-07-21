@@ -20,7 +20,6 @@ available.
 <td><ul>
 <li>... (other statements)</li>
 </ul></td>
-<td></td>
 <td><p>StatementN</p>
 <ul>
 <li>ResourceN</li>
