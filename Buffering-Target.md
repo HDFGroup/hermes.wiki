@@ -7,13 +7,13 @@ underlying physical resources.
 
 A buffering target consists of two components:
 
-  - Virtual Device
-    This represents a way to get to the actual storage. It could be a
-    file handle and an offset, a memory address, a partition of a drive,
-    etc.
-  - NodeID
-    The identifier of the node that is responsible for the virtual
-    device.
+###### Virtual Device
+
+This represents a way to get to the actual storage. It could be a file handle and an offset, a memory address, a partition of a drive, etc.
+
+###### NodeID
+
+The identifier of the node that is responsible for the virtual device.
 
 **Tiers** are the partitions of a partitioned set of targets order by a
 score, which is calculated based on a set of prioritized
