@@ -53,79 +53,79 @@ the number of open buckets.
 <tbody>
 <tr class="odd">
 <td><tt>(CREATE name ctx)</tt></td>
-<td><p>Creates bucket name in </p></td>
+<td><p>Creates bucket name in <tt>ctx</tt></p></td>
 <td><p>Bucket handle or status</p></td>
 <td></td>
 </tr>
 <tr class="even">
 <td><tt>(OPEN name ctx)</tt></td>
-<td><p>Opens bucket  in </p></td>
+<td><p>Opens bucket <tt>name</tt> in <tt>ctx</tt></p></td>
 <td><p>Bucket handle or status</p></td>
 <td></td>
 </tr>
 <tr class="odd">
 <td><tt>(PUT bkt name data ctx)</tt></td>
-<td><p>Creates a new blob <tt>name</tt> or overwrites an existing blob on  from  in .</p></td>
+<td><p>Creates a new blob <tt>name</tt> or overwrites an existing blob on <tt>bkt</tt> from <tt>data</tt> in <tt>ctx</tt></p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="even">
 <td><tt>(GET bkt name ctx)</tt></td>
-<td><p>Retrieves a copy of the content of blob  on  as a byte array (in memory) in </p></td>
+<td><p>Retrieves a copy of the content of blob <tt>name</tt> on <tt>bkt</tt> as a byte array (in memory) in <tt>ctx</tt> </p></td>
 <td><p>Status</p></td>
 <td><p>Caller provides buffer</p></td>
 </tr>
 <tr class="odd">
-<td><tt><(GETV bkt pred ctx)/tt></td>
-<td><p>"Vectorized"  <tt>GET</tt> predicated by .  drives if single or multiple dest. buffers, or lazy version.</p></td>
+<td><tt>(GETV bkt pred ctx)</tt></td>
+<td><p>"Vectorized"  <tt>GET</tt> predicated by <tt>pred</tt>. <tt>ctx</tt> drives if single or multiple dest. buffers, or lazy version.</p></td>
 <td><p>Status, iterator</p></td>
 <td><p>Caller provides buffer</p></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Deletes blob  from  in ,  controls error behavior.</p></td>
+<td><tt>(DELETE bkt name ctx)</tt></td>
+<td><p>Deletes blob <tt>name</tt> from <tt>bkt</tt>  in <tt>ctx</tt>, <tt>ctx</tt> controls error behavior.</p></td>
 <td><p>Status</p></td>
 <td><p>Maintain a linkage count on blobs. Defer dangling link removal to vBuckets.</p></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Transfers blob  from  to  as  in </p></td>
+<td><tt>(TRANSFER bkt name bkt1 name1 ctx)</tt></td>
+<td><p>Transfers blob <tt>name</tt> from <tt>bkt</tt> to <tt>bkt1</tt> as <tt>name</tt> in  <tt>ctx</tt></p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Renames blob  on  in </p></td>
+<td><tt>(RENAME bkt old-name new-name ctx)</tt></td>
+<td><p>Renames blob  <tt>old-name</tt> on <tt>bkt</tt> in <tt>ctx</tt> </p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Returns a list of blob names filtered by  in .</p></td>
+<td><tt>(GET-BLOB-NAMES bkt pred ctx)</tt></td>
+<td><p>Returns a list of blob names  filtered by <tt>pred</tt> in <tt>ctx</tt>.</p></td>
 <td><p>List of strings or iterator</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Returns bucket info at level-of-detail (LOD) in </p></td>
+<td><tt>(GET-INFO bkt ctx)</tt></td>
+<td><p>Returns bucket info at level-of-detail (LOD) in <tt>ctx</tt></p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Renames bucket  in </p></td>
+<td><tt>(RENAME old-name new-name ctx)</tt></td>
+<td><p>Renames bucket <tt>old-name</tt> in <tt>ctx</tt></p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Closes  along with all its associated resources (?) in .</p></td>
+<td><tt>(CLOSE bkt ctx)</tt></td>
+<td><p>Closes <tt>bkt</tt> along with all its associated resources (?) in <tt>ctx</tt>.</p></td>
 <td><p>Status</p></td>
 <td><p>Invalidates handle</p></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Destroys  in ,  controls "aggressiveness"</p></td>
+<td><tt>(DESTROY bkt ctx)</tt></td>
+<td><p>Destroys <tt>bkt</tt> in <tt>ctx</tt>, <tt>ctx</tt> controls "aggressiveness"</p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
@@ -162,50 +162,50 @@ To link (a second time) a previously linked blob has no effect.
 </thead>
 <tbody>
 <tr class="odd">
-<td></td>
-<td><p>Creates a vBucket  in </p></td>
+<td><tt>(CREATE name ctx)</tt></td>
+<td><p>Creates a vBucket <tt>name</tt> in <tt>ctx</tt> </p></td>
 <td><p>vBucket handle or status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Links  to  in </p></td>
+<td><tt>(LINK vbkt blob ctx)</tt></td>
+<td><p>Links <tt>blob</tt> to <tt>vbkt</tt>  in <tt>ctx</tt> </p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Unlinks  from  in </p></td>
+<td><tt>(UNLINK vbkt blob ctx)</tt></td>
+<td><p>Unlinks <tt>blob</tt> from <tt>vbkt</tt>  in <tt>ctx</tt></p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Retrieves the subset of links satisfying  in </p></td>
+<td><tt>(GET-LINKS vbkt pred ctx)</tt></td>
+<td><p>Retrieves the subset of links satisfying <tt>pred</tt> in <tt>ctx</tt> </p></td>
 <td><p>List of strings or iterator</p></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Attaches  to  in </p></td>
+<td><tt>(ATTACH vbkt trt ctx)</tt></td>
+<td><p>Attaches <tt>trt</tt> to <tt>vbkt</tt>  in <tt>ctx</tt> </p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Detaches  from  in </p></td>
+<td><tt>(DETACH vbkt trt ctx)</tt></td>
+<td><p>Detaches <tt>trt</tt> from <tt>vbkt</tt>  in <tt>ctx</tt></p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Retrieves the subset of attached traits satisfying  in </p></td>
+<td><tt>(GET-TRAITS vbkt pred ctx)</tt></td>
+<td><p>Retrieves the subset of attached traits satisfying <tt>pred</tt> in <tt>ctx</tt> </p></td>
 <td><p>List of strings or iterator</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Deletes a vBucket in </p></td>
+<td><tt>(DELETE vbkt ctx)</tt></td>
+<td><p>Deletes a vBucket in <tt>ctx</tt></p></td>
 <td><p>Status</p></td>
 <td><p>Decrements the links counts of blobs in buckets.</p></td>
 </tr>
@@ -261,26 +261,26 @@ Specific traits, such as vBucket traits, have *required* and
 </thead>
 <tbody>
 <tr class="odd">
-<td></td>
-<td><p>Creates a trait  in </p></td>
+<td><tt>(CREATE name ctx)</tt></td>
+<td><p>Creates a trait <tt>name</tt>  in <tt>ctx</tt></p></td>
 <td><p>Trait handle or status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Retrieves the the value of attribute  in </p></td>
+<td><tt>(GET trt name ctx)</tt></td>
+<td><p>Retrieves the value of attribute <tt>name</tt>  in <tt>ctx</tt> </p></td>
 <td><p>Value</p></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td></td>
-<td><p>Sets the value of attribute  of  in </p></td>
+<td><tt>(SET trt name value ctx)</tt></td>
+<td><p>Sets the value of attribute <tt>name</tt> of <tt>trt</tt> in <tt>ctx</tt> </p></td>
 <td><p>Status</p></td>
 <td></td>
 </tr>
 <tr class="even">
-<td></td>
-<td><p>Deletes a trait in </p></td>
+<td><tt>(DELETE trt ctx)</tt></td>
+<td><p>Deletes a trait in <tt>ctx</tt> </p></td>
 <td><p>Status</p></td>
 <td><p>Deletion has no side-effects on vBuckets that have copies of this trait attached.</p></td>
 </tr>
