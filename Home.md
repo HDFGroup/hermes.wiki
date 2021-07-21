@@ -1,8 +1,3 @@
----
-title: Main Page
-permalink: /Main_Page/
----
-
 # Main Scenario
 
 [[/images/Hermes_hierachy.jpg|Deep Distributed Storage Hierarchy (DDSH)]]
