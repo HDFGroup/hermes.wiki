@@ -17,32 +17,40 @@ metadata as we do for distributing `BufferID`s, which is to encode a
 node and an index into the ID. Then, each metadata operation looks like
 this:
 
-`  `
-`if ID is on same node as calling process:`
-`    LocalCall(ID)`
-`else:`
-`    RPC(ID)`
+```
+if ID is on same node as calling process:
+    LocalCall(ID)
+else:
+    RPC(ID)
+```
 
 To achieve the goal of distributing metadata in this way while still
 making the API easy to use, we introduce two views of user primitives.
 
-  - User View
-    User primitives are referred to by unicode strings (names).
-  - System View
-    User primitives are referred to by unsigned 64 bit integers (IDs).
+###### User View
+
+User primitives are referred to by unicode strings (names).
+
+###### System View
+
+User primitives are referred to by unsigned 64 bit integers (IDs).
 
 Each ID encodes the data it needs to access its metadata.
 
-  - BucketID
-    Node ID
-    BucketInfo array index
-  - VBucketID
-    Node ID
-    VBucketInfo array index
-  - BlobID
-    Node ID
-    Offset into the ID List memory where this `Blob`'s list of
-    `BufferID`s begins.
+###### BucketID
+
+* Node ID
+* BucketInfo array index
+
+###### VBucketID
+
+* Node ID
+* VBucketInfo array index
+
+###### BlobID
+
+* Node ID
+* Offset into the ID List memory where this `Blob`'s list of `BufferID`s begins.
 
 This requires a mapping from `name -> ID`. Three such maps exist in the
 metadata shared memory segment
