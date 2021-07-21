@@ -22,18 +22,13 @@
 <li>1x 1 Gbps ethernet</li>
 <li>200Gbps uplink switch</li>
 </ul></td>
-<td><ul>
+<td rownspan="2"><ul>
 <li>Seagate 1TB SATA HDD</li>
 <li>Samsung 860 Evo 250GB SATA SSD</li>
 </ul></td>
 </tr>
 <tr class="even">
 <td><p>24x <strong>C2</strong> nodes w/ Toshiba OCZ RD400 256GB NVMe SSD</p></td>
-<td></td>
-<td></td>
-</tr>
-<tr class="odd">
-<td></td>
 <td></td>
 <td></td>
 </tr>
