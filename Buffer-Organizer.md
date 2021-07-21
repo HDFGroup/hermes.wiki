@@ -152,7 +152,7 @@ The period can be controlled by a configuration variable.
     bool EnqueueBoTask(BoTask task, Priority priority);
     ```
 
-[<File:bo_rpc.png>](/File:bo_rpc.png "wikilink")
+[[/images/bo_rpc.png]]
 
 ### Buffer Organizer
 
@@ -181,14 +181,14 @@ The period can be controlled by a configuration variable.
   - Bound to a **processing element** (CPU core or hyperthread), and
     shouldn't be oversubscribed.
 
-[<File:bo.png>](/File:bo.png "wikilink")
+[[/images/bo.png]]
 
 ## Example Flows
 
 ### Hot Put
 
-[<File:hot_put.png>](/File:hot_put.png "wikilink")
+[[/images/hot_put.png]]
 
 ### BO Eviction Flow
 
-[<File:bo_evict.png>](/File:bo_evict.png "wikilink")
+[[/images/bo_evict.png]]
