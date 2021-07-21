@@ -15,7 +15,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><p>8x <strong>C1</strong> nodes w/ Samsung 960 Evo 250GB NVMe SSD</p></td>
 <td rowspan="2"><ul>
 <li>1x 40 Gbps ethernet port</li>
@@ -27,7 +27,7 @@
 <li>Samsung 860 Evo 250GB SATA SSD</li>
 </ul></td>
 </tr>
-<tr class="even">
+<tr>
 <td><p>24x <strong>C2</strong> nodes w/ Toshiba OCZ RD400 256GB NVMe SSD</p></td>
 <td></td>
 <td></td>
