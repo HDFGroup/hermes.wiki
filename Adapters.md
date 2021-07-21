@@ -66,15 +66,17 @@ struct AdapterStat {
 
 The proposed mapping of STDIO to Hermes constructs is as follows
 
-` FILE -> Bucket`
-` FILE Pages -> Blobs`
+```
+FILE -> Bucket
+FILE Pages -> Blobs
+```
 
 Where each file is a bucket (linked through bucket id). Each File
 contains pages where each page is referred through a key (corresponds to
 blob id). An illustration of the idea is presented below.
 
 Hermes File to Object Mapping
-[<File:file2object.png>](/File:file2object.png "wikilink")
+[[//images/file2object.png|Hermes File to Object Mapping]]
 
 Hermes Balanced File Mapping
 [<File:balanced-mapping.png>](/File:balanced-mapping.png "wikilink")
