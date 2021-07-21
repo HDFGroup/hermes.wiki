@@ -29,8 +29,7 @@ considered custom, i.e., application-specific, I/O buffering systems.)
 
 # How We Do It
 
-[200px|thumb|right|Hermes
-Core](/File:Hermes_Core_Lib_internals.jpg "wikilink")
+[[/images/Hermes_Core_Lib_internals.jpg|Hermes Core]]
 
 We implement an [*I/O buffering system*](/Buffering_System "wikilink")
 with the following characteristics:
