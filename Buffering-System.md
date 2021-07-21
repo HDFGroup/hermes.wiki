@@ -4,7 +4,7 @@ consumption rates and the latencies of an application and permanent
 storage. In the absence of permanent storage, it can act as transient
 storage. (See Model 0.)
 
-[600px|Model 0](/File:Model_0.png "wikilink")
+[[/images/Model_0.png|Model 0]]
 
 The internals of the buffering system are hidden (black box) from the
 application and the permanent storage. There is a fixed number A of
