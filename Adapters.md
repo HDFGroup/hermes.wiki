@@ -132,10 +132,7 @@ std::unordered_map<FileID, AdapterStat> stat;
 
 ## Multi-Threading support
 
-In most cases, we assume we don't need multi-threading support as we
-will be employing process-level parallelism using MPI. However, if we
-are supporting Multi-Threading in the adapter, each critical path would
-be locked using `flockfile` on the in-memory file.
+In most cases, we assume we don't need multi-threading support as we will be employing process-level parallelism using MPI. However, if we are supporting Multi-Threading in the adapter, each critical path would be locked using `flockfile` on the in-memory file.
 
 ## Questions/Considerations
 
@@ -202,8 +199,7 @@ The set of page keys currently present in file buckets.
 File Page Key -> (read count, write count)
 ```
 
-**WARNING:** Generally, the key sets of WS and WSS will be different.
-The former is a subset of the latter.
+**WARNING:** Generally, the key sets of WS and WSS will be different. The former is a subset of the latter.
 
 ## Supported APIs
 
