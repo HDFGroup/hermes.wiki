@@ -48,7 +48,7 @@ the concatenation of conforming tier assignments.
 **Output:**
 
   - A (sparse) placement matrix
-    $`X = (x_{ik})_{1\leq i\leq B,1\leq k\leq D}\) where \(x_{ik}`$
+    $`X = (x_{ik})_{1\leq i\leq B,1\leq k\leq D}`$ where $`x_{ik}`$
     represents the fraction of $`b_i`$ that is placed on destination $`d_k`$.
 
 # Objectives
@@ -73,13 +73,11 @@ level or trigger buffer organizer? No decision required right now)
 
 ## Random
 
-1\. Do we split? (coin flip) Split distribution refers to Round-robin
+1. Do we split? (coin flip) Split distribution refers to Round-robin
 
-2\. Sort the targets by remaining capacity and construct a multimap by
-\<remaining_capacity, target\> pair
+2. Sort the targets by remaining capacity and construct a multimap by \<remaining_capacity, target\> pair
 
-3\. Choose a destination that can accommodate the input at random =\>
-roll the dice
+3. Choose a destination that can accommodate the input at random =\> roll the dice
 
 ## Minimize I/O Time
 
@@ -111,17 +109,17 @@ roll the dice
 
 **Constraints:**
 
-  - The matrix entries must be non-negative, i.e., \(x_{ik}\geq 0\)
+  - The matrix entries must be non-negative, i.e., $`x_{ik}\geq 0`$
   - Each blob must be placed in full, i.e.,
-    \(\sum_{1\leq k\leq D}x_{ik} = 1\) for all \(1\leq i\leq B\)
+    $`\sum_{1\leq k\leq D}x_{ik} = 1`$ for all $`1\leq i\leq B`$
   - The placement must not exceed the remaining capacity, i.e.,
-    \(\sum_{1\leq i\leq B}x_{ik} \leq Rem[d_k]\) for all
-    \(1\leq k\leq D\)
+    $`\sum_{1\leq i\leq B}x_{ik} \leq Rem[d_k]`$ for all
+    $`1\leq k\leq D`$
 
 **Cost Function:**
-\(\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}}\)
+$`\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}}`$
 
-\(\Big(\sum_{i,k} b_ix_{ik} = \sum_ib_i\Big)\)
+$`\Big(\sum_{i,k} b_ix_{ik} = \sum_ib_i\Big)`$
 
 **Problem:** Maximize the cost function\!
 
@@ -135,21 +133,26 @@ programming. See [Ratio Objectives](/Ratio_Objectives "wikilink").
 There must be at least 10% of the total capacity remaining in each
 destination.
 
-\(\sum_{i} b_ix_{ik} \leq Rem[d_k] - 0.1\cdot Cap[d_k]\;\; \forall k=1,\ldots,D\)
+```math
+\sum_{i} b_ix_{ik} \leq Rem[d_k] - 0.1\cdot Cap[d_k]\;\; \forall k=1,\ldots,D
+```
 
 ## Remaining Capacity Change Threshold
 
 The placement must not exceed 20% of the remaining capacity in each
 destination.
 
-\(\sum_{i} b_ix_{ik} \leq 0.2\cdot Rem[d_k]\;\; \forall k=1,\ldots,D\)
+```math
+\sum_{i} b_ix_{ik} \leq 0.2\cdot Rem[d_k]\;\; \forall k=1,\ldots,D
+```
 
 ## Placement Ratio
 
-Place at least 10 times as much data in destination \(d_{k_2}\) as in
-\(d_{k_1}\)
+Place at least 10 times as much data in destination $`d_{k_2}`$ as in $`d_{k_1}`$
 
-\(10\sum_{i} b_ix_{ik_1} \leq \sum_{i} b_ix_{ik_2}\)
+```math
+10\sum_{i} b_ix_{ik_1} \leq \sum_{i} b_ix_{ik_2}
+```
 
 # Other Potential Objectives
 
