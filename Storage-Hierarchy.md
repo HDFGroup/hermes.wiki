@@ -7,14 +7,11 @@
 [[/images/Network_topology.png|Ares - network topology]]
 
 <table>
-<thead>
-<tr class="header">
+<tr>
 <th><p>Compute Rack</p></th>
 <th><p>Interconnect</p></th>
 <th><p>Storage Rack</p></th>
 </tr>
-</thead>
-<tbody>
 <tr>
 <td><p>8x <strong>C1</strong> nodes w/ Samsung 960 Evo 250GB NVMe SSD</p></td>
 <td rowspan="2"><ul>
@@ -29,10 +26,7 @@
 </tr>
 <tr>
 <td><p>24x <strong>C2</strong> nodes w/ Toshiba OCZ RD400 256GB NVMe SSD</p></td>
-<td></td>
-<td></td>
 </tr>
-</tbody>
 </table>
 
   - What kind of CPU(s)?
