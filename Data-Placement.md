@@ -100,7 +100,7 @@ level or trigger buffer organizer? No decision required right now)
 
 **Input:**
 
-  - Vector of BLOBs `$(b_1, b_2,\ldots, b_B)`$
+  - Vector of BLOBs $`(b_1, b_2,\ldots, b_B)`$
   - Vector of destinations $`(d_1, d_2,\ldots, d_D)`$
   - Vector of destination remaining capacities $`Rem[d_k]`$, $`1\leq k\leq D`$
   - Vector of destination speeds $`Speed[d_k]`$, $`1\leq k\leq D`$
@@ -120,8 +120,9 @@ level or trigger buffer organizer? No decision required right now)
 
 **Cost Function:**
 ```math
-\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}},\:\:\Big(\sum_{i,k} b_ix_{ik} = \sum_ib_i\Big)
+\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}}
 ```
+where $`\sum_{i,k} b_ix_{ik} = \sum_ib_i`$
 
 **Problem:** Maximize the cost function\!
 
