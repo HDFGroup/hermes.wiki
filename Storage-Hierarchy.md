@@ -2,9 +2,9 @@
 
 ## Ares (IIT)
 
-|                                                                                                |                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [400px|thumb|left|Ares - simplified structure](/File:Ares_simplified_structure.png "wikilink") | [500px|thumb|right|Ares - network topology](/File:Network_topology.png "wikilink") |
+[[/images/Ares_simplified_structure.png|Ares - simplified structure]]
+
+[[/images/Network_topology.png|Ares - network topology]]
 
 <table>
 <thead>
