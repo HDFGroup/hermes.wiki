@@ -81,7 +81,7 @@ determine the node, then hashing again to determine the slot.
 
 ## Metadata Shared Memory Segment
 
-[[/images/MDMSharedMemorySegment.png]](/File:MDMSharedMemorySegment.png "wikilink")
+[[/images/MDMSharedMemorySegment.png]]
 
 ### MetadataManager (MDM)
 
