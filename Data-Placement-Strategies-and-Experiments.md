@@ -5,11 +5,11 @@ Every Hermes system instance includes one or more Hermes *nodes*.
 A *destination* is a buffering resource that can be identified by a pair
 of node + target "coordinates".
 
-Each target \(d_k\) has characteristics such as the following:
+Each target $`d_k`$ has characteristics such as the following:
 
-  - A capacity \(Cap[t_k]\)
-  - A remaining capacity \(Rem[t_k]\)
-  - A speed (or throughput) \(Speed[...,t_k]\)
+  - A capacity $`Cap[t_k]`$
+  - A remaining capacity $`Rem[t_k]`$
+  - A speed (or throughput) $`Speed[...,t_k]`$
       - This is the mean of the throughputs of all ranks associated with
         the destination's node
       - **Fix this\!** Speed is really a function of the origin.
@@ -49,19 +49,19 @@ in HERMES.
 
 # The Data Placement Loop
 
-A *placement schema* \(PS(b)\) of a BLOB \(b (>0)\) is a decompostion
-\(b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}\) together with a
-target mapping \((s_1,\ldots,s_k)\mapsto(t_1(s_1),\ldots,t_k(s_k))\).
+A *placement schema* $`PS(b)`$ of a BLOB $`b (>0)`$ is a decompostion
+$`b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}`$ together with a
+target mapping $`(s_1,\ldots,s_k)\mapsto(t_1(s_1),\ldots,t_k(s_k))`$.
 
-A sequence of buffer IDs \((ID_1,\ldots,ID_A)\) *conforms* to a target
-assignment \((s, t)\), iff \(s = \sum_{i=1}^A Size(ID_i)\) and
-\(\forall i\;Target(ID_i) = t\).
+A sequence of buffer IDs $`(ID_1,\ldots,ID_A)`$ *conforms* to a target
+assignment $`(s, t)`$, iff $`s = \sum_{i=1}^A Size(ID_i)`$ and
+$`\forall i\;Target(ID_i) = t`$.
 
 An *allocation of a placement schema* is a sequence of buffer IDs which
 is the concatenation of conforming target assignments.
 
-1.  Given: a vector of BLOBs \((b_1, b_2,\ldots, b_B)\)
-2.  The DPE creates placement schemas \(PS(b_i),\;1\leq i\leq B\)
+1.  Given: a vector of BLOBs $`(b_1, b_2,\ldots, b_B)`$
+2.  The DPE creates placement schemas $`PS(b_i),\;1\leq i\leq B`$
 3.  The placement schemas are presented to the buffer manager, which,
     for each placement schema, returns an allocation of that schema (or
     an error), and updates the underlying metadata structures.
@@ -71,17 +71,17 @@ is the concatenation of conforming target assignments.
 
 Input:
 
-  - Vector of BLOBs \((b_1, b_2,\ldots, b_B)\).
-  - Vector of targets \((t_1, t_2,\ldots, t_D)\).
-  - Vector of target remaining capacities \(Rem[t_k], \;1\leq k\leq D\).
-  - Vector of target speed \(Speed[t_k], \;1\leq k\leq D\).
+  - Vector of BLOBs $`(b_1, b_2,\ldots, b_B)`$.
+  - Vector of targets $`(t_1, t_2,\ldots, t_D)`$.
+  - Vector of target remaining capacities $`Rem[t_k], \;1\leq k\leq D`$.
+  - Vector of target speed $`Speed[t_k], \;1\leq k\leq D`$.
 
 OutputL
 
   - Placement schema
-    \((s_1,\ldots,s_k)\mapsto(t_1(s_1),\ldots,t_k(s_k))\), where
-    \(b (>0)\) is a decompostion
-    \(b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}\)
+    $`(s_1,\ldots,s_k)\mapsto(t_1(s_1),\ldots,t_k(s_k))`$, where
+    $`b (>0)`$ is a decompostion
+    $`b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}`$
 
 # Data Placement Solution
 
