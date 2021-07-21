@@ -24,7 +24,7 @@ utilizes DDSH without or requiring only minor application changes.
 
 (Even without a deep DDSH, determined users have created original
 solutions to overcome I/O performance challenges. See [use
-cases](/Use_Cases "wikilink") for an example. Many of them can be
+cases](User-Cases) for an example. Many of them can be
 considered custom, i.e., application-specific, I/O buffering systems.)
 
 # How We Do It
