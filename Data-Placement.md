@@ -1,6 +1,6 @@
 # Data Placement Modeling
 
-See [Destinations](Buffering-Targets) for destination definition and characteristics.
+See [Destinations](Buffering-Target) for destination definition and characteristics.
 
 **The Data Placement Problem:** Given N storage tiers, a data placement
 policy P, a cost function F, and a BLOB, a data placement consists of a
