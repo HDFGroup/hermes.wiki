@@ -65,7 +65,7 @@ with the following characteristics:
         **not** directly exposed to applications. There is a set of
         intermediate [primitives](Primitives) targeted by
         [adapters](Adapters) for different I/O libraries. A
-        generic [metadata manager](Metadata_Manager) (MDM),
+        generic [metadata manager](Metadata-Manager) (MDM),
         supports the bookkeeping needs of the various components.
   - The whole system is deployed in a server-less fashion
 
