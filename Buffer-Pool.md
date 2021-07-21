@@ -96,14 +96,14 @@ Here we have merged the yellow 4-block slab into the green 16-block
 slab. We can also see that fewer headers are in use because we now have
 fewer buffers.
 
-[<File:buffer_pool_visualizer_merge.png>](/File:buffer_pool_visualizer_merge.png "wikilink")
+[[/images/buffer_pool_visualizer_merge.png]]
 
 Here we have split all slabs into the smallest possible buffers,
 resulting in one slab of 1-block buffers. Here every header is used, and
 this is the maximum number of buffers the system can support for this
 particular configuration.
 
-[<File:buffer_pool_visualizer_split.png>](/File:buffer_pool_visualizer_split.png "wikilink")
+[[/images/buffer_pool_visualizer_split.png]]
 
 Development on the visualizer occurs on an as-needed basis, but should
 the need arise, it would be great to be able to zoom in and out, and
