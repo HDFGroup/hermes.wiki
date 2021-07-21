@@ -132,8 +132,7 @@ from](https://docs.google.com/spreadsheets/d/1bngw2dXIamtT7rvPcultBxF5lyhubNCmK2
 The Chameleon architecture consists of a set of standard cloud units
 (SCUs).
 
-[400px|thumb|none|Chameleon - One Unit of SCU Hardware
-Summary](/File:Chameleon_Hardware_Summary.png "wikilink")
+[[/images/Chameleon_Hardware_Summary.png|Chameleon - One Unit of SCU Hardware Summary]]
 
 ### Standard Cloud Units
 
