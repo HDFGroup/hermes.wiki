@@ -37,7 +37,7 @@ A `BufferID` of 0 (node id = 0 and header index = 0) signifies the NULL
     blocks for each slab is configurable through a Hermes configuration
     file so that it can be tailored to each application's I/O pattern.
 
-[<File:BufferPoolLayout.jpg>](/File:BufferPoolLayout.jpg "wikilink")
+[[/images/BufferPoolLayout.jpg|Buffer Pool Layout]]
 
 ### Initialization
 
