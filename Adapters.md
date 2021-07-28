@@ -144,6 +144,10 @@ be locked using `flockfile` on the in-memory file.
 `   - We need to either aggregate these requests in Adapter (?) or `
 `   - Optimize this special case within Hermes through hints.`
 
+## Eager, Asynchronous Flushing
+
+[[/images/eager_persist.png|Eager Persist Flow]]
+
 # POSIX Adapter
 
 # Unix Adapter
