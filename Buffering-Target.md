@@ -7,13 +7,13 @@ underlying physical resources.
 
 A buffering target consists of two components:
 
-  - Virtual Device
-    This represents a way to get to the actual storage. It could be a
-    file handle and an offset, a memory address, a partition of a drive,
-    etc.
-  - NodeID
-    The identifier of the node that is responsible for the virtual
-    device.
+###### Virtual Device
+
+This represents a way to get to the actual storage. It could be a file handle and an offset, a memory address, a partition of a drive, etc.
+
+###### NodeID
+
+The identifier of the node that is responsible for the virtual device.
 
 **Tiers** are the partitions of a partitioned set of targets order by a
 score, which is calculated based on a set of prioritized
@@ -50,29 +50,29 @@ defined based on the characteristics of the underlying targets.
 
 Each buffering target has the following characteristics.
 
-  - Targets \(d_i, i=1,\ldots,D\)
+  - Targets $`d_i, i=1,\ldots,D`$
       - Target configuration/specs.
-          - \(Cap[d_i]\) - the total capacity of target \(d_i\)
-          - \(Wbw[d_i]\) - the HW max. write bandwidth of target \(d_i\)
-          - \(Rbw[d_i]\) - the HW max. read bandwidth of target \(d_i\)
-          - \(Alat[d_i]\) - the average HW access latency of target
-            \(d_i\) (measured as time)
-          - \(Pwr[d_i]\) - the energy consumption of target \(d_i\)
+          - $`Cap[d_i]`$ - the total capacity of target $`d_i`$
+          - $`Wbw[d_i]`$ - the HW max. write bandwidth of target $`d_i`$
+          - $`Rbw[d_i]`$ - the HW max. read bandwidth of target $`d_i`$
+          - $`Alat[d_i]`$ - the average HW access latency of target
+            $`d_i`$ (measured as time)
+          - $`Pwr[d_i]`$ - the energy consumption of target $`d_i`$
             (measured in Watts)
-          - \(Concy[d_i]\) - the HW concurrency of target \(d_i\)
+          - $`Concy[d_i]`$ - the HW concurrency of target $`d_i`$
             (measured in lane count)
-          - \(End[d_i]\) - the endurance (wear and tear) of target
-            \(d_i\) (measured as percentage of the expected storage
+          - $`End[d_i]`$ - the endurance (wear and tear) of target
+            $`d_i`$ (measured as percentage of the expected storage
             cycles over the life time)
-          - \(Rrat[d_i]\) - the reliability rating of target \(d_i\)
+          - $`Rrat[d_i]`$ - the reliability rating of target $`d_i`$
             (measured in Trumps)
-          - \(Speed[d_i]\) - the average I/O speed of target \(d_i\)
+          - $`Speed[d_i]`$ - the average I/O speed of target $`d_i`$
             (measured as MB/s)
       - Variables
-          - \(Avail[d_i]\) - the availability of target \(d_i\)
+          - $`Avail[d_i]`$ - the availability of target $`d_i`$
             (Boolean)
-          - \(Rem[d_i]\) - the remaining capacity of target \(d_i\)
-          - \(Load[d_i]\) - the expected completion time of outstanding
+          - $`Rem[d_i]`$ - the remaining capacity of target $`d_i`$
+          - $`Load[d_i]`$ - the expected completion time of outstanding
             requests on target
 
 ## Example

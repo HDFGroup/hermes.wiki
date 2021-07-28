@@ -1,7 +1,6 @@
 # Data Placement Modeling
 
-See [Destinations](/Destinations "wikilink") for destination definition
-and characteristics.
+See [Destinations](Buffering-Target) for destination definition and characteristics.
 
 **The Data Placement Problem:** Given N storage tiers, a data placement
 policy P, a cost function F, and a BLOB, a data placement consists of a
@@ -40,24 +39,22 @@ the concatenation of conforming tier assignments.
 
 **Input:**
 
-  - Vector of BLOBs \((b_1, b_2,\ldots, b_B)\)
-  - Vector of destinations \((d_1, d_2,\ldots, d_D)\)
-  - Vector of destination remaining capacities \(Rem[d_k]\),
-    \(1\leq k\leq D\)
-  - Vector of destination speeds \(Speed[d_k]\), \(1\leq k\leq D\)
+  - Vector of BLOBs $`(b_1, b_2,\ldots, b_B)`$
+  - Vector of destinations $`(d_1, d_2,\ldots, d_D)`$
+  - Vector of destination remaining capacities $`Rem[d_k]`$, $`1\leq k\leq D`$
+  - Vector of destination speeds $`Speed[d_k]`$, $`1\leq k\leq D`$
 
 **Output:**
 
   - A (sparse) placement matrix
-    \(X = (x_{ik})_{1\leq i\leq B,1\leq k\leq D}\) where \(x_{ik}\)
-    represents the fraction of \(b_i\) that is placed on destination
-    \(d_k\).
+    $`X = (x_{ik})_{1\leq i\leq B,1\leq k\leq D}`$ where $`x_{ik}`$
+    represents the fraction of $`b_i`$ that is placed on destination $`d_k`$.
 
 # Objectives
 
 ## Round-robin
 
-1\. Do we split? (coin flip)
+1. Do we split? (coin flip)
 
   - Blob split distribution (Uniform split distribution)
       - Do not split blob, if its size is \<= 64KB
@@ -67,7 +64,7 @@ the concatenation of conforming tier assignments.
       - Blob size (4MB, infinity) -\> \[2, 4, 8, 16, 32, 64, 128, 256,
         512, 1024\]
 
-2\. Assign to "next" target
+2. Assign to "next" target
 
 question: do we check total target capacity against blob size? (If not
 enough capacity, what is the possible error handling? going to node
@@ -75,26 +72,26 @@ level or trigger buffer organizer? No decision required right now)
 
 ## Random
 
-1\. Do we split? (coin flip) Split distribution refers to Round-robin
+1. Do we split? (coin flip) Split distribution refers to Round-robin
 
-2\. Sort the targets by remaining capacity and construct a multimap by
-\<remaining_capacity, target\> pair
+2. Sort the targets by remaining capacity and construct a multimap by \<remaining_capacity, target\> pair
 
-3\. Choose a destination that can accommodate the input at random =\>
-roll the dice
+3. Choose a destination that can accommodate the input at random =\> roll the dice
 
 ## Minimize I/O Time
 
 **Constraints:**
 
-  - The matrix entries must be non-negative, i.e., \(x_{ik}\geq 0\)
+  - The matrix entries must be non-negative, i.e., $`x_{ik}\geq 0`$
   - Each blob must be placed in full, i.e.,
-    \(\sum_{1\leq k\leq D}x_{ik} = 1\) for all \(1\leq i\leq B\)
+    $`\sum_{1\leq k\leq D}x_{ik} = 1`$ for all $`1\leq i\leq B`$
   - The placement must not exceed the remaining capacity, i.e.,
-    \(\sum_{1\leq i\leq B}b_i x_{ik} \leq Rem[d_k]\) for all
-    \(1\leq k\leq D\)
+    $`\sum_{1\leq i\leq B}b_i x_{ik} \leq Rem[d_k]`$ for all $`1\leq k\leq D`$
 
-**Cost Function:** \(\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}\)
+**Cost Function:**
+```math
+\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}
+```
 
 **Problem:** Minimize the cost function\!
 
@@ -102,11 +99,10 @@ roll the dice
 
 **Input:**
 
-  - Vector of BLOBs \((b_1, b_2,\ldots, b_B)\)
-  - Vector of destinations \((d_1, d_2,\ldots, d_D)\)
-  - Vector of destination remaining capacities \(Rem[d_k]\),
-    \(1\leq k\leq D\)
-  - Vector of destination speeds \(Speed[d_k]\), \(1\leq k\leq D\)
+  - Vector of BLOBs $`(b_1, b_2,\ldots, b_B)`$
+  - Vector of destinations $`(d_1, d_2,\ldots, d_D)`$
+  - Vector of destination remaining capacities $`Rem[d_k]`$, $`1\leq k\leq D`$
+  - Vector of destination speeds $`Speed[d_k]`$, $`1\leq k\leq D`$
 
 **Output:**
 
@@ -114,17 +110,18 @@ roll the dice
 
 **Constraints:**
 
-  - The matrix entries must be non-negative, i.e., \(x_{ik}\geq 0\)
+  - The matrix entries must be non-negative, i.e., $`x_{ik}\geq 0`$
   - Each blob must be placed in full, i.e.,
-    \(\sum_{1\leq k\leq D}x_{ik} = 1\) for all \(1\leq i\leq B\)
+    $`\sum_{1\leq k\leq D}x_{ik} = 1`$ for all $`1\leq i\leq B`$
   - The placement must not exceed the remaining capacity, i.e.,
-    \(\sum_{1\leq i\leq B}x_{ik} \leq Rem[d_k]\) for all
-    \(1\leq k\leq D\)
+    $`\sum_{1\leq i\leq B}x_{ik} \leq Rem[d_k]`$ for all
+    $`1\leq k\leq D`$
 
 **Cost Function:**
-\(\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}}\)
-
-\(\Big(\sum_{i,k} b_ix_{ik} = \sum_ib_i\Big)\)
+```math
+\frac{\sum_{i,k} b_ix_{ik}}{\sum_{i,k}\frac{b_i x_{ik}}{Speed[d_k]}}
+```
+where $`\sum_{i,k} b_ix_{ik} = \sum_ib_i`$
 
 **Problem:** Maximize the cost function\!
 
@@ -138,21 +135,26 @@ programming. See [Ratio Objectives](/Ratio_Objectives "wikilink").
 There must be at least 10% of the total capacity remaining in each
 destination.
 
-\(\sum_{i} b_ix_{ik} \leq Rem[d_k] - 0.1\cdot Cap[d_k]\;\; \forall k=1,\ldots,D\)
+```math
+\sum_{i} b_ix_{ik} \leq Rem[d_k] - 0.1\cdot Cap[d_k]\;\; \forall k=1,\ldots,D
+```
 
 ## Remaining Capacity Change Threshold
 
 The placement must not exceed 20% of the remaining capacity in each
 destination.
 
-\(\sum_{i} b_ix_{ik} \leq 0.2\cdot Rem[d_k]\;\; \forall k=1,\ldots,D\)
+```math
+\sum_{i} b_ix_{ik} \leq 0.2\cdot Rem[d_k]\;\; \forall k=1,\ldots,D
+```
 
 ## Placement Ratio
 
-Place at least 10 times as much data in destination \(d_{k_2}\) as in
-\(d_{k_1}\)
+Place at least 10 times as much data in destination $`d_{k_2}`$ as in $`d_{k_1}`$
 
-\(10\sum_{i} b_ix_{ik_1} \leq \sum_{i} b_ix_{ik_2}\)
+```math
+10\sum_{i} b_ix_{ik_1} \leq \sum_{i} b_ix_{ik_2}
+```
 
 # Other Potential Objectives
 

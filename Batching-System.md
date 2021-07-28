@@ -33,10 +33,9 @@
 
 ## Synchronous Put
 
-\<syntaxhighlight lang="cpp\>Status Bucket::Put(const std::string
-\&blob_name, Blob \&blob)
-
-</syntaxhighlight>
+```cpp
+Status Bucket::Put(const std::string& blob_name, Blob& blob)
+```
 
 1\. Every `Put` will incur an additional copy.
 

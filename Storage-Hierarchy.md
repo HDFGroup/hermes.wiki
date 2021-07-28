@@ -2,42 +2,31 @@
 
 ## Ares (IIT)
 
-|                                                                                                |                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| [400px|thumb|left|Ares - simplified structure](/File:Ares_simplified_structure.png "wikilink") | [500px|thumb|right|Ares - network topology](/File:Network_topology.png "wikilink") |
+[[/images/Ares_simplified_structure.png|Ares - simplified structure]]
+
+[[/images/Network_topology.png|Ares - network topology]]
 
 <table>
-<thead>
-<tr class="header">
+<tr>
 <th><p>Compute Rack</p></th>
 <th><p>Interconnect</p></th>
 <th><p>Storage Rack</p></th>
 </tr>
-</thead>
-<tbody>
-<tr class="odd">
+<tr>
 <td><p>8x <strong>C1</strong> nodes w/ Samsung 960 Evo 250GB NVMe SSD</p></td>
-<td><ul>
+<td rowspan="2"><ul>
 <li>1x 40 Gbps ethernet port</li>
 <li>1x 1 Gbps ethernet</li>
 <li>200Gbps uplink switch</li>
 </ul></td>
-<td><ul>
+<td rowspan="2"><ul>
 <li>Seagate 1TB SATA HDD</li>
 <li>Samsung 860 Evo 250GB SATA SSD</li>
 </ul></td>
 </tr>
-<tr class="even">
+<tr>
 <td><p>24x <strong>C2</strong> nodes w/ Toshiba OCZ RD400 256GB NVMe SSD</p></td>
-<td></td>
-<td></td>
 </tr>
-<tr class="odd">
-<td></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
 </table>
 
   - What kind of CPU(s)?
@@ -70,8 +59,7 @@
 
 RDMA max bandwidth is around 37 Gb/s.
 
-[300px|thumb|none|ARES RDMA
-Bandwidth](/File:RDMA_bandwidth.png "wikilink")
+[[/images/RDMA_bandwidth.png|ARES RDMA Bandwidth]]
 
 Memory bandwidth ([STREAM
 benchmark](https://www.cs.virginia.edu/stream/)):
@@ -133,8 +121,7 @@ from](https://docs.google.com/spreadsheets/d/1bngw2dXIamtT7rvPcultBxF5lyhubNCmK2
 The Chameleon architecture consists of a set of standard cloud units
 (SCUs).
 
-[400px|thumb|none|Chameleon - One Unit of SCU Hardware
-Summary](/File:Chameleon_Hardware_Summary.png "wikilink")
+[[/images/Chameleon_Hardware_Summary.png|Chameleon - One Unit of SCU Hardware Summary]]
 
 ### Standard Cloud Units
 
