@@ -9,4 +9,6 @@ Here providing Hermes VFD, the HDF5 application can take advantage of deep, dist
 
 We use paged mapping to map between the HDF5 format address space and Hermes space. The user can choose desired page size in the provided API `H5Pset_fapl_hermes(hid_t fapl_id, hbool_t persistence, size_t page_size)`. The contiguous address is mapped to multiple pages. The page number is calculated by address/page_size. Such that the first and last page may not be fully occupied by useful data. The page number is used as blob name in Hermes system. In this paged size mapping method, each blob is of the same size.
 
+If the HDF5 applications would like to use Hermes buffering system, they can simply add the API `H5Pset_fapl_hermes(hid_t fapl_id, hbool_t persistence, size_t page_size)`. The first parameter `fapl_id` is the output of `H5Pcreate(H5P_FILE_ACCESS)`. The second parameter `persistence` indicates user's intention of generated .h5 file. The third parameter `page_size` is the size of each page/blob. 
+
 
