@@ -9,6 +9,15 @@ Here providing Hermes VFD, the HDF5 application can take advantage of deep, dist
 
 We use paged mapping to map between the HDF5 format address space and Hermes space. The user can choose desired page size in the provided API `H5Pset_fapl_hermes(hid_t fapl_id, hbool_t persistence, size_t page_size)`. The contiguous address is mapped to multiple pages. The page number is calculated by address/page_size. Such that the first and last page may not be fully occupied by useful data. The page number is used as blob name in Hermes system. In this paged size mapping method, each blob is of the same size.
 
+## How to use Hermes buffering system by HDF5 application
 If the HDF5 applications would like to use Hermes buffering system, they can simply add the API `H5Pset_fapl_hermes(hid_t fapl_id, hbool_t persistence, size_t page_size)`. The first parameter `fapl_id` is the output of `H5Pcreate(H5P_FILE_ACCESS)`. The second parameter `persistence` indicates user's intention of generated .h5 file. The third parameter `page_size` is the size of each page/blob. 
+
+### Split metadata and data
+HDF5 provide the capability to split data and metadata by the API `H5Pset_fapl_split`, and different VFD can be used for metadata and data. For example, metadata and data can use different page size due to performance optimization, or metadata uses core VFD and data uses Hermes VFD. We show the performance results of [hdf5-iotest](https://github.com/jya-kmu/hdf5-iotest/tree/hermes-vfd). All of the results outperforms the baseline execution time of 21,024 seconds. From different combinations of page size for metadata and data, and with different VFDs, using core VFD for metadata achieves better performance.
+
+[[/images/VFD_perf.png|Hermes VFD Performance of hdf5-iotest]]
+
+### How to use Hermes VFD in hdf5-iotest
+[Detail](https://github.com/HDFGroup/hermes/tree/kimmy/vfd_doc/benchmarks/HermesVFD)
 
 
