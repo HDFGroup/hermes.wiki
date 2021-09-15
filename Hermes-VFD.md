@@ -13,11 +13,11 @@ We use paged mapping to map between the HDF5 format address space and Hermes spa
 If the HDF5 applications would like to use Hermes buffering system, they can simply add the API `H5Pset_fapl_hermes(hid_t fapl_id, hbool_t persistence, size_t page_size)`. The first parameter `fapl_id` is the output of `H5Pcreate(H5P_FILE_ACCESS)`. The second parameter `persistence` indicates user's intention of generated .h5 file or not. The third parameter `page_size` is the size of each page/blob. 
 
 ### Split metadata and data
-HDF5 provide the capability to split data and metadata by the API `H5Pset_fapl_split`, and different VFD can be used for metadata and data. For example, metadata and data can use different page size due to performance optimization, or metadata uses core VFD and data uses Hermes VFD. We show the performance results of [hdf5-iotest](https://github.com/jya-kmu/hdf5-iotest/tree/hermes-vfd) with different VFD and configurations. All of the results outperform the baseline execution time of 21,024 seconds. From different combinations of page size for metadata and data, and with different VFDs, using core VFD for metadata achieves better performance.
+HDF5 provide the capability to split data and metadata by the API `H5Pset_fapl_split`, and different VFD can be used for metadata and data. For example, metadata and data can use different page size due to performance optimization, or metadata uses core VFD and data uses Hermes VFD. We show the performance results of [hdf5-iotest](https://github.com/jya-kmu/hdf5-iotest/tree/hermes-vfd) with different VFD and configurations. All of the results outperform the baseline execution time of 21,024 seconds writing to parallel file system. From different combinations of page size for metadata and data, and with different VFDs, using core VFD for metadata achieves better performance in our test. The test is done on the IIT cluster Ares.
 
 [[/images/VFD_perf.png|Hermes VFD Performance of hdf5-iotest]]
 
 ### How to use Hermes VFD in hdf5-iotest
-[Detail](https://github.com/HDFGroup/hermes/tree/kimmy/vfd_doc/benchmarks/HermesVFD)
+[Detail](https://github.com/HDFGroup/hermes/tree/master/vfd_doc/benchmarks/HermesVFD)
 
 
