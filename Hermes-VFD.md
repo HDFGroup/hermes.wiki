@@ -2,7 +2,7 @@ The HDF5 file format describes how HDF5 data structures and dataset raw data are
 
 Since early versions of HDF5 it became apparent that users want the ability to map the format address space onto different types of storage (a single file, multiple files, local memory, global memory, network distributed global memory, a network protocol, etc.) with various types of maps. Therefore, a **Virtual File Layer** API is being implemented which will allow application teams or departments to design and implement their own mapping between the HDF5 format address space and storage, with each mapping being a separate **file driver** (possibly written in terms of other file drivers).
 
-Here providing Hermes VFD, the HDF5 application can take advantage of deep, distributed storage hierarchies by using Hermes buffering system. To map between the HDF5 format address space and Hermes space, Hermes VFD achieves: 1. Leverage Metadata/data of VFL for better performance; 2. providing hierarchical buffering system to HDF5 users without interception (no LD_PROLOAD); 3. the capability to build .h5 file as user intended.
+Here providing Hermes VFD (Virtual File Driver), the HDF5 application can take advantage of deep, distributed storage hierarchies by using Hermes buffering system. To map between the HDF5 format address space and Hermes space, Hermes VFD achieves: 1. Leverage Metadata/data of VFL for better performance; 2. Providing hierarchical buffering system to HDF5 users without interception (no LD_PRELOAD); 3. The capability to build *.h5 file at file close time as user intended.
 
 ## Mapping in Hermes VFD
 [[/images/Hermes_VFD.png|Hermes VFD Paged Mapping]]
