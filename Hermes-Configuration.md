@@ -40,7 +40,6 @@ max_vbuckets_per_node = 8;
 `system_view_state_update_interval_ms` is the interval in milliseconds at which
 Hermes updates the global system view state. For example:
 ```
-#
 system_view_state_update_interval_ms = 1000;
 ```
 
@@ -177,45 +176,87 @@ desired_slab_percentages = {
 
 ### Hermes Memory Management
 
+The following 4 values must add up to 1.
+
+`buffer_pool_arena_percentage` is the percentage of Hermes memory to reserve for
+RAM buffers. For example:
 ```
-# Hermes memory management. The following 4 values should add up to 1.
-# The percentage of Hermes memory to reserve for RAM buffers.
 buffer_pool_arena_percentage = 0.85;
-# The percentage of Hermes memory to reserve for metadata.
+```
+
+`metadata_arena_percentage` is the percentage of Hermes memory to reserve
+for metadata. For example:
+```
 metadata_arena_percentage = 0.04;
-# The percentage of Hermes memory to reserve for data transfers.
+```
+
+`transfer_window_arena_percentage` is the percentage of Hermes memory to reserve
+for data transfers between devices.
+```
 transfer_window_arena_percentage = 0.08;
-# The percentage of Hermes memory to reserve for short term storage.
+```
+
+`transient_arena_percentage` is the percentage of Hermes memory to reserve for
+short term storage. For example:
+```
 transient_arena_percentage = 0.03;
 ```
 
 ### RPC Management
 
+`rpc_server_base_name` is the base hostname for the RPC servers.
+For example:
 ```
-# Base hostname for the RPC servers.
 rpc_server_base_name = "localhost";
-# RPC server name suffix. This is appended to the the base name plus host
-# number.
+```
+
+`rpc_server_suffix` is the RPC server name suffix. This is appended to the
+base name plus host number.
+```
 rpc_server_suffix = "";
-# The RPC protocol. This must come from the documentation of the specific RPC
-# library in use.
+```
+
+`rpc_protocol` is the RPC protocol to be used. Consult the documentation of the
+specific RPC library! For example:
+```
 rpc_protocol = "ofi+sockets";
-# RPC domain name for verbs transport. Blank for tcp.
+```
+
+`rpc_domain` is the RPC domain name for verbs transport. Leave empty for TCP!
+For example:
+```
 rpc_domain = "";
-# Desired RPC port number.
+```
+
+`rpc_port` is the desired RPC port number. For example:
+```
 rpc_port = 8080;
-# Desired RPC port number for buffer organizer.
+```
+
+`buffer_organizer_port` is the desired RPC port number for the buffer organizer.
+For example:
+```
 buffer_organizer_port = 8081;
-# An inclusive range of the first and last server numbers. This is a convenience
-# feature for generating long lists of server names. For example, if your
-# servers are called server-1-40g, server-2-40g, server-3-40g, all the way to
-# server-100-40g, then you would set rpc_server_base_name to 'server',
-# rpc_server_suffix to '-40g', and rpc_host_number_range to {1, 100}.
-# TODO(chogan): Support reading server names from file.
+```
+
+`rpc_host_number_range` is an inclusive range of the first and last server
+numbers. This is a convenience feature for generating long lists of server
+names. For example, if your servers are called `server-1-40g`, `server-2-40g`,
+`server-3-40g`, all the way to `server-100-40g`, then you would set
+`rpc_server_base_name` to `"server"`, `rpc_server_suffix` to `"-40g"`, and
+`rpc_host_number_range` to {1, 100}. For example:
+```
 rpc_host_number_range = {0, 0};
-# The number of handler threads for each RPC server.
+```
+
+`rpc_num_threads` is the number of handler threads for each RPC server.
+```
 rpc_num_threads = 1;
-# The shared memory prefix for the hermes shared memory segment. A user name
-# will be automatically appended.
+```
+
+`buffer_pool_shmem_name` is the shared memory prefix for the hermes shared
+memory segment. A user name will be automatically appended.
+
+```
 buffer_pool_shmem_name = "/hermes_buffer_pool_";
 ```
