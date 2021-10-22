@@ -1,4 +1,4 @@
-A sample configuration can be found [here](test/data/hermes.conf).
+A sample configuration can be found [here](https://github.com/HDFGroup/hermes/blob/master/test/data/hermes.conf).
 
 There is a single configuration file, but we have broken it up into sections for
 legibility.  A Hermes configuration file consists of a set of parameter/value
@@ -9,18 +9,24 @@ parameter = value;
 
 Most values are scalars, but there are a few list values among them.
 
-**Q:** Is the order of the parameters arbitrary?
+The parameters can be supplied in any order as long as there is no
+conflict due to parameter interdependencies. For example, if the length of
+a list-valued parameter depends on the value of another parameter,
+then this parameter must precede the list-valued parameter.
 
-**Q:** Are all parameters mandatory (at the moment) or will Hermes use defaults
-for missing parameters?
+Hermes will attempt to use default values for any unspecified parameters
+and return an error if the supplied configuration is inconsistent with
+the defaults.
+
+**TODO:** Document the default values.
 
 For parameters that have units, the unit is usually indicated in the parameter
 name.
 
-### Devices and Targets
+### Devices
 
-`num_devices` is the number of buffering tiers available. For example, RAM, NVMe,
-burst buffer, and parallel file system would be 4 tiers, e.g.,
+`num_devices` is the number of buffering tiers available. For example, RAM,
+NVMe, burst buffer, and parallel file system would be 4 tiers, e.g.,
 ```
 num_devices = 4;
 ```
@@ -47,11 +53,26 @@ block_sizes_kb = {4, 4, 4, 4};
 system for byte-addressable storage or the block size of the storage device for
 block addressable storage.
 
-**Q:** I suggest we suppress/eliminate this one for now, or give the reader a
-clear idea of the distinction.
+`mount_points` is a list of length `num_devices` of device mount points.
+RAM should be the empty string. For block devices, this is the directory
+where Hermes will create buffering files. For object storage or cloud targets,
+this will be a URL. For example:
 ```
-For now this should be the same as num_devices.
-num_targets = 4;
+mount_points = {"", "./", "./", "./"};
+```
+
+`is_shared_device` is a list of length `num_devices` indicating if
+a given device is shared among nodes, value `1`, (e.g., burst buffers), or
+value `0`, if it is node-local (e.g., local NVMe). For example:
+```
+is_shared_device = {0, 0, 0, 1};
+```
+
+`swap_mount` is the mount point of a PFS or object store for swap space, in
+the event that Hermes buffering capacity is exhausted.
+```
+
+swap_mount = "./";
 ```
 
 ### Buffer Management
@@ -123,20 +144,6 @@ max_vbuckets_per_node = 8;
 system_view_state_update_interval_ms = 1000;
 ```
 
-### Device Management
-
-```
-# The mount point of each device. RAM should be the empty string. For block
-# devices, this is the directory where Hermes will create buffering files. For
-# object storage or cloud targets, this will be a url.
-mount_points = {"", "./", "./", "./"};
-# For each device, indicate '1' if it is shared among nodes (e.g., burst
-# buffers), or '0' if it is per node (e.g., local NVMe).
-is_shared_device = {0, 0, 0, 1};
-# The mount point of a PFS or object store for swap space, in the event that
-# Hermes buffers become full.
-swap_mount = "./";
-```
 
 ### RPC Management
 
