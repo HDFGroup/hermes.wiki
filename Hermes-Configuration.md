@@ -54,7 +54,7 @@ For now this should be the same as num_devices.
 num_targets = 4;
 ```
 
-### Slabbing
+### Buffering Management
 
 For each device, we must choose buffer granularities, i.e., how the available
 buffering capacity is split into pools of fixed-size buffers. A slab is a set of
