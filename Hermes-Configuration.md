@@ -100,7 +100,6 @@ desired_slab_percentages = {
 
 ### Hermes Memory Management
 
-
 ```
 # Hermes memory management. The following 4 values should add up to 1.
 # The percentage of Hermes memory to reserve for RAM buffers.
@@ -113,6 +112,8 @@ transfer_window_arena_percentage = 0.08;
 transient_arena_percentage = 0.03;
 ```
 
+### Resources
+
 ```
 # The maxiumum number of buckets that can be created.
 max_buckets_per_node = 16;
@@ -120,7 +121,11 @@ max_buckets_per_node = 16;
 max_vbuckets_per_node = 8;
 # The interval in milliseconds at which to update the global system view.
 system_view_state_update_interval_ms = 1000;
+```
 
+### Device Management
+
+```
 # The mount point of each device. RAM should be the empty string. For block
 # devices, this is the directory where Hermes will create buffering files. For
 # object storage or cloud targets, this will be a url.
@@ -131,9 +136,11 @@ is_shared_device = {0, 0, 0, 1};
 # The mount point of a PFS or object store for swap space, in the event that
 # Hermes buffers become full.
 swap_mount = "./";
-# The number of times the buffer organizer will attempt to place a blob from
-# swap space into the hierarchy before giving up.
-num_buffer_organizer_retries = 3;
+```
+
+### RPC Management
+
+```
 # Base hostname for the RPC servers.
 rpc_server_base_name = "localhost";
 # RPC server name suffix. This is appended to the the base name plus host
@@ -157,11 +164,19 @@ buffer_organizer_port = 8081;
 rpc_host_number_range = {0, 0};
 # The number of handler threads for each RPC server.
 rpc_num_threads = 1;
-# The number of threads used in the background organization of internal Hermes buffers.
-buffer_organizer_num_threads = 4;
 # The shared memory prefix for the hermes shared memory segment. A user name
 # will be automatically appended.
 buffer_pool_shmem_name = "/hermes_buffer_pool_";
+```
+
+### BORG
+
+```
+# The number of times the buffer organizer will attempt to place a blob from
+# swap space into the hierarchy before giving up.
+num_buffer_organizer_retries = 3;
+# The number of threads used in the background organization of internal Hermes buffers.
+buffer_organizer_num_threads = 4;
 ```
 
 ### DPE
