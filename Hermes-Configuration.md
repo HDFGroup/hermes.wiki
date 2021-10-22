@@ -162,7 +162,11 @@ buffer_organizer_num_threads = 4;
 # The shared memory prefix for the hermes shared memory segment. A user name
 # will be automatically appended.
 buffer_pool_shmem_name = "/hermes_buffer_pool_";
+```
 
+### DPE
+
+```
 # Choose Random, RoundRobin, or MinimizeIoTime
 default_placement_policy = "MinimizeIoTime";
 
