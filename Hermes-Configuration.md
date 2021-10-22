@@ -51,30 +51,28 @@ For each device, we must choose buffer granularities, i.e., how the available bu
 num_slabs = {4, 4, 4, 4};
 ```
 
-
+For each device and slab, the list `slab_unit_sizes` contains the buffer size for that slab, specified as a multiple of the device's block size, `block_sizes_kb`. `slab_unit_sizes` is a list of lists. The length of the outer list is `num_devices`, the length of the slab sizes for an individual device is the value of `num_slabs` for that device. For example:
 ```
-# The number of blocks (the size of which is chosen in block_sizes_kb) that each
-# device should contain for each slab (controlled by num_slabs). This allows for
-# precise control of the distibution of buffer sizes.
 slab_unit_sizes = {
   {1, 4, 16, 32},
   {1, 4, 16, 32},
   {1, 4, 16, 32},
   {1, 4, 16, 32},
 };
+```
 
-# The percentage of buffering capacity per device to allocate for each slab.
-# Each row should add up to 1. In this example, we have 4 devices, each with 4
-# slabs, and each slab is allotted 25% of the device's total buffering capacity.
+Finally, we need to specify what portions of a device's buffering capacity should be assigned to slabs of different buffer sizes. This is done through the `desired_slab_percentages` list. This is again a list of lists with the same structure as `slab_unit_sizes`. For each device and slab, the list `desired_slab_percentages` contains the portion of that slab of total device capacity. Portions must be non-negative and, for each device, their sum must be equal to 1. For example:
+
+```
 desired_slab_percentages = {
   {0.25, 0.25, 0.25, 0.25},
   {0.25, 0.25, 0.25, 0.25},
   {0.25, 0.25, 0.25, 0.25},
   {0.25, 0.25, 0.25, 0.25},
 };
+```
 
-
-
+```
 # Hermes memory management. The following 4 values should add up to 1.
 # The percentage of Hermes memory to reserve for RAM buffers.
 buffer_pool_arena_percentage = 0.85;
