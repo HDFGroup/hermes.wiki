@@ -23,6 +23,62 @@ the defaults.
 For parameters that have units, the unit is usually indicated in the parameter
 name.
 
+### Resource Limits
+
+`max_buckets_per_node` is the maxiumum number of buckets that can be created
+per node. For example,
+```
+max_buckets_per_node = 16;
+```
+
+`max_vbuckets_per_node` is the maxiumum number of virtual buckets that can be
+created per node. For example:
+```
+max_vbuckets_per_node = 8;
+```
+
+`system_view_state_update_interval_ms` is the interval in milliseconds at which
+Hermes updates the global system view state. For example:
+```
+#
+system_view_state_update_interval_ms = 1000;
+```
+
+Setting this value too small will create substantial synchronization overhead.
+Setting this value too large will give nodes a false sense of available
+resources, and, for example, lead to poorly-informed data placement decisions.
+
+### Data Placement
+
+`default_placement_policy` is the default data placement policy. Valid string
+values include `"Random"`, `"RoundRobin"`, and `"MinimizeIoTime"`.
+For example:
+```
+default_placement_policy = "MinimizeIoTime";
+```
+
+If the default data placement policy is `"RoundRobin"`, Hermes can be
+instructed, via the `default_rr_split` parameter, to split blobs into a random
+number of smaller blobs. Use a value of `1` (true) to enable this behavior,
+and `0` (false) to disable. For example:
+```
+default_rr_split = 0;
+```
+
+### Buffer Organizer
+
+`num_buffer_organizer_retries` is the number of times the buffer organizer will
+attempt to place a blob from swap space into the hierarchy before giving up.
+```
+num_buffer_organizer_retries = 3;
+```
+
+`buffer_organizer_num_threads` is the positive number of threads used in the
+background organization of internal Hermes buffers.
+```
+buffer_organizer_num_threads = 4;
+```
+
 ### Devices
 
 `num_devices` is the number of buffering tiers available. For example, RAM,
@@ -133,18 +189,6 @@ transfer_window_arena_percentage = 0.08;
 transient_arena_percentage = 0.03;
 ```
 
-### Resources
-
-```
-# The maxiumum number of buckets that can be created.
-max_buckets_per_node = 16;
-# The maxiumum number of virtual buckets that can be created.
-max_vbuckets_per_node = 8;
-# The interval in milliseconds at which to update the global system view.
-system_view_state_update_interval_ms = 1000;
-```
-
-
 ### RPC Management
 
 ```
@@ -174,25 +218,4 @@ rpc_num_threads = 1;
 # The shared memory prefix for the hermes shared memory segment. A user name
 # will be automatically appended.
 buffer_pool_shmem_name = "/hermes_buffer_pool_";
-```
-
-### BORG
-
-```
-# The number of times the buffer organizer will attempt to place a blob from
-# swap space into the hierarchy before giving up.
-num_buffer_organizer_retries = 3;
-# The number of threads used in the background organization of internal Hermes buffers.
-buffer_organizer_num_threads = 4;
-```
-
-### DPE
-
-```
-# Choose Random, RoundRobin, or MinimizeIoTime
-default_placement_policy = "MinimizeIoTime";
-
-# If true (1) the RoundRobin placement policy algorithm will split each Blob
-# into a random number of smaller Blobs.
-default_rr_split = 0;
 ```
