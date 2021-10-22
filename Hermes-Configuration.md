@@ -1,25 +1,52 @@
 A sample configuration can be found [here](test/data/hermes.conf).
 
 There is a single configuration file, but we have broken it up into sections for legibility.
+A Hermes configuration file consists of a set of parameter/value assignments terminated by
+a semicolon `;` character:
+```
+parameter = value;
+```
+Most values are scalars, but there are a few list values among them.
+
+**Q:** Is the order of the parameters arbitrary?
+
+**Q:** Are all parameters mandatory (at the moment) or will Hermes use defaults for missing parameters?
+
+For parameters that have units, the unit is usually indicated in the parameter name.
+
+### Devices and Targets
+
+`num_devices` is the number of buffering tiers available. For example, RAM, NVMe, burst buffer, and parallel file system would be 4 tiers, e.g.,
+```
+num_devices = 4;
+```
+Devices are characterized by the following parameters:
+1. `bandwidths_mbps` - the Maximum theoretical bandwidth in MiB/sec (as advertised by the manufacturer)
+2. `latencies_us` - the Latency  in microseconds (as advertised by the manufacturer)
+3. `capacities_mb` - the maximum buffering capacity in MiB
+4. `block_sizes_kb` - the size of the smallest available buffer in KiB.
+
+The values must be lists of length `num_devices`, and the device order is assumed to be consistent between the lists. For example, for 4 devices the values might be the following:
+```
+bandwidths_mbps = {6000, 300, 150, 70};
+latencies_us = {15, 250000, 500000, 1000000};
+capacities_mb = {50, 50, 50, 50};
+block_sizes_kb = {4, 4, 4, 4};
+```
+
+**Recommendation:** In general, `block_size_kb` should be the page size of your system for byte-addressable storage or the block size of the storage device for block addressable storage.
+
+**Q:** I suggest we suppress/eliminate this one for now, or give the reader a clear idea of the distinction.
+```
+For now this should be the same as num_devices.
+num_targets = 4;
+````
+
+
+
+### Slabbing
 
 ```
-# Example Hermes configuration file
-
-# TODO(chogan): Allow specifying capacity values in bytes, KiB, or GiB.
-
-# The number of buffering tiers available. For example, RAM, NVMe, burst
-# buffer, and parallel file system would be 4 tiers.
-num_devices = 4;
-# For now this should be the same as num_devices.
-num_targets = 4;
-
-# The maximum buffering capacity in MiB of each device. Here we say that all 4
-# devices get 50 MiB of buffering capacity.
-capacities_mb = {50, 50, 50, 50};
-# The size of the smallest available buffer in KiB. In general this should be
-# the page size of your system for byte addressable storage, and the block size
-# of the storage device for block addressable storage.
-block_sizes_kb = {4, 4, 4, 4};
 # The nummber of size categories for each device. Here we say that each of our 4
 # devices should have 4 different sizes of buffers.
 num_slabs = {4, 4, 4, 4};
@@ -44,11 +71,7 @@ desired_slab_percentages = {
   {0.25, 0.25, 0.25, 0.25},
 };
 
-# The maximum theoretical bandwidth (as advertised by the manufacturer) in
-# MiB/sec. of each device.
-bandwidths_mbps = {6000, 300, 150, 70};
-# The latency in microseconds of each device (as advertised by the manufactuerer).
-latencies_us = {15, 250000, 500000, 1000000};
+
 
 # Hermes memory management. The following 4 values should add up to 1.
 # The percentage of Hermes memory to reserve for RAM buffers.
