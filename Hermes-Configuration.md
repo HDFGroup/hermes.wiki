@@ -1,32 +1,41 @@
 A sample configuration can be found [here](test/data/hermes.conf).
 
-There is a single configuration file, but we have broken it up into sections for legibility.
-A Hermes configuration file consists of a set of parameter/value assignments terminated by
-a semicolon `;` character:
+There is a single configuration file, but we have broken it up into sections for
+legibility.  A Hermes configuration file consists of a set of parameter/value
+assignments terminated by a semicolon `;` character:
 ```
 parameter = value;
 ```
+
 Most values are scalars, but there are a few list values among them.
 
 **Q:** Is the order of the parameters arbitrary?
 
-**Q:** Are all parameters mandatory (at the moment) or will Hermes use defaults for missing parameters?
+**Q:** Are all parameters mandatory (at the moment) or will Hermes use defaults
+for missing parameters?
 
-For parameters that have units, the unit is usually indicated in the parameter name.
+For parameters that have units, the unit is usually indicated in the parameter
+name.
 
 ### Devices and Targets
 
-`num_devices` is the number of buffering tiers available. For example, RAM, NVMe, burst buffer, and parallel file system would be 4 tiers, e.g.,
+`num_devices` is the number of buffering tiers available. For example, RAM, NVMe,
+burst buffer, and parallel file system would be 4 tiers, e.g.,
 ```
 num_devices = 4;
 ```
+
 Devices are characterized by the following parameters:
-1. `bandwidths_mbps` - the Maximum theoretical bandwidth in MiB/sec (as advertised by the manufacturer)
-2. `latencies_us` - the Latency  in microseconds (as advertised by the manufacturer)
+1. `bandwidths_mbps` - the Maximum theoretical bandwidth in MiB/sec (as
+                       advertised by the manufacturer)
+2. `latencies_us` - the Latency  in microseconds (as advertised by the
+                    manufacturer)
 3. `capacities_mb` - the maximum buffering capacity in MiB
 4. `block_sizes_kb` - the size of the smallest available buffer in KiB.
 
-The values must be lists of length `num_devices`, and the device order is assumed to be consistent between the lists. For example, for 4 devices the values might be the following:
+The values must be lists of length `num_devices`, and the device order is
+assumed to be consistent between the lists. For example, for 4 devices the
+values might be the following:
 ```
 bandwidths_mbps = {6000, 300, 150, 70};
 latencies_us = {15, 250000, 500000, 1000000};
@@ -34,9 +43,12 @@ capacities_mb = {50, 50, 50, 50};
 block_sizes_kb = {4, 4, 4, 4};
 ```
 
-**Recommendation:** In general, `block_size_kb` should be the page size of your system for byte-addressable storage or the block size of the storage device for block addressable storage.
+**Recommendation:** In general, `block_size_kb` should be the page size of your
+system for byte-addressable storage or the block size of the storage device for
+block addressable storage.
 
-**Q:** I suggest we suppress/eliminate this one for now, or give the reader a clear idea of the distinction.
+**Q:** I suggest we suppress/eliminate this one for now, or give the reader a
+clear idea of the distinction.
 ```
 For now this should be the same as num_devices.
 num_targets = 4;
@@ -44,14 +56,22 @@ num_targets = 4;
 
 ### Slabbing
 
-For each device, we must choose buffer granularities, i.e., how the available buffering capacity is split into pools of fixed-size buffers. A slab is a set of buffers of a given size and is measured in multiples of the device block size. Typically, there are multiple slabs per device.
+For each device, we must choose buffer granularities, i.e., how the available
+buffering capacity is split into pools of fixed-size buffers. A slab is a set of
+buffers of a given size and is measured in multiples of the device block size.
+Typically, there are multiple slabs per device.
 
-`num_slabs` is a list of size `num_devices` and lists the number of slabs per device. For example:
+`num_slabs` is a list of size `num_devices` and lists the number of slabs per
+device. For example:
 ```
 num_slabs = {4, 4, 4, 4};
 ```
 
-For each device and slab, the list `slab_unit_sizes` contains the buffer size for that slab, specified as a multiple of the device's block size, `block_sizes_kb`. `slab_unit_sizes` is a list of lists. The length of the outer list is `num_devices`, the length of the slab sizes for an individual device is the value of `num_slabs` for that device. For example:
+For each device and slab, the list `slab_unit_sizes` contains the buffer size
+for that slab, specified as a multiple of the device's block size,
+`block_sizes_kb`. `slab_unit_sizes` is a list of lists. The length of the outer
+list is `num_devices`, the length of the slab sizes for an individual device is
+the value of `num_slabs` for that device. For example:
 ```
 slab_unit_sizes = {
   {1, 4, 16, 32},
@@ -61,7 +81,13 @@ slab_unit_sizes = {
 };
 ```
 
-Finally, we need to specify what portions of a device's buffering capacity should be assigned to slabs of different buffer sizes. This is done through the `desired_slab_percentages` list. This is again a list of lists with the same structure as `slab_unit_sizes`. For each device and slab, the list `desired_slab_percentages` contains the portion of that slab of total device capacity. Portions must be non-negative and, for each device, their sum must be equal to 1. For example:
+Finally, we need to specify what portions of a device's buffering capacity should
+be assigned to slabs of different buffer sizes. This is done through the
+`desired_slab_percentages` list. This is again a list of lists with the same
+structure as `slab_unit_sizes`. For each device and slab, the list
+`desired_slab_percentages` contains the portion of that slab of total device
+capacity. Portions must be non-negative and, for each device, their sum must be
+equal to 1. For example:
 
 ```
 desired_slab_percentages = {
@@ -71,6 +97,9 @@ desired_slab_percentages = {
   {0.25, 0.25, 0.25, 0.25},
 };
 ```
+
+### Hermes Memory Management
+
 
 ```
 # Hermes memory management. The following 4 values should add up to 1.
@@ -82,7 +111,9 @@ metadata_arena_percentage = 0.04;
 transfer_window_arena_percentage = 0.08;
 # The percentage of Hermes memory to reserve for short term storage.
 transient_arena_percentage = 0.03;
+```
 
+```
 # The maxiumum number of buckets that can be created.
 max_buckets_per_node = 16;
 # The maxiumum number of virtual buckets that can be created.
