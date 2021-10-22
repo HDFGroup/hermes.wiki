@@ -42,14 +42,15 @@ For now this should be the same as num_devices.
 num_targets = 4;
 ````
 
-
-
 ### Slabbing
 
+For each device, we must choose buffer granularities, i.e., how the available buffer capacity is split into fixed-size buffers. A slab is a set of buffers of a given size measured as a multiple of the device block size. Typically, there are multiple slabs per device.
+
+`num_slabs` is a list of size `num_devices` and lists the number of slabs per device. For example:
 ```
-# The nummber of size categories for each device. Here we say that each of our 4
-# devices should have 4 different sizes of buffers.
 num_slabs = {4, 4, 4, 4};
+```
+
 
 # The number of blocks (the size of which is chosen in block_sizes_kb) that each
 # device should contain for each slab (controlled by num_slabs). This allows for
