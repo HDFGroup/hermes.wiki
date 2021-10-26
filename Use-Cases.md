@@ -1,3 +1,9 @@
+# Benchmarks
+
+- [HPC IO Benchmark Repository](https://github.com/hpc/ior)
+- [VPIC](https://github.com/lanl/vpic)
+- [DLIO Benchmark](https://github.com/hariharan-devarajan/dlio_benchmark)
+
 # By Hand I/O Buffering
 
   - [Simulation and visualization of thunderstorms, tornadoes, and
