@@ -34,7 +34,7 @@ substantial synchronization overhead. Setting this value too large will give
 nodes a false sense of available resources, and, for example, lead to
 poorly-informed data placement decisions.
 
-### Defaults
+#### Defaults
 ```
 max_buckets_per_node = 16;
 max_vbuckets_per_node = 8;
