@@ -18,8 +18,6 @@ Hermes will attempt to use default values for any unspecified parameters
 and return an error if the supplied configuration is inconsistent with
 the defaults.
 
-**TODO:** Document the default values.
-
 For parameters that have units, the unit is usually indicated in the parameter
 name.
 
@@ -38,86 +36,37 @@ poorly-informed data placement decisions.
 
 ### Data Placement
 
-`default_placement_policy` is the default data placement policy. Valid string
-values include `"Random"`, `"RoundRobin"`, and `"MinimizeIoTime"`.
-For example:
-```
-default_placement_policy = "MinimizeIoTime";
-```
-
-If the default data placement policy is `"RoundRobin"`, Hermes can be
-instructed, via the `default_rr_split` parameter, to split blobs into a random
-number of smaller blobs. Use a value of `1` (true) to enable this behavior,
-and `0` (false) to disable. For example:
-```
-default_rr_split = 0;
-```
+| Parameter                  | Description                                                                                                        | Default            |
+|----------------------------|--------------------------------------------------------------------------------------------------------------------|--------------------|
+| `default_placement_policy` | The default data placement policy. Valid string values include `"Random"`, `"RoundRobin"`, and `"MinimizeIoTime"`. | `"MinimizeIoTime"` |
+| `default_rr_split`         | If the default data placement policy is `"RoundRobin"`, instruct Hermes to split blobs into a random number of smaller blobs. Use a value of `1` (true) to enable this behavior, and `0` (false) to disable.  | 0 |
 
 ### Buffer Organizer
 
-`num_buffer_organizer_retries` is the number of times the buffer organizer will
-attempt to place a blob from swap space into the hierarchy before giving up.
-```
-num_buffer_organizer_retries = 3;
-```
-
-`buffer_organizer_num_threads` is the positive number of threads used in the
-background organization of internal Hermes buffers.
-```
-buffer_organizer_num_threads = 4;
-```
+| Parameter                      | Description                                                                                                                | Default |
+|--------------------------------|----------------------------------------------------------------------------------------------------------------------------|---------|
+| `num_buffer_organizer_retries` | The number of times the buffer organizer will attempt to place a blob from swap space into the hierarchy before giving up. | 3       |
+| `buffer_organizer_num_threads` | The positive number of threads used in the background organization of internal Hermes buffers.                             | 4       |
 
 ### Devices
 
-`num_devices` is the number of buffering tiers available. For example, RAM,
-NVMe, burst buffer, and parallel file system would be 4 tiers, e.g.,
-```
-num_devices = 4;
-```
+| Parameter          | Description                                                                                                                                                                                                                         | Default                                 |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------|
+| `num_devices`      | The number of buffering tiers available. For example, RAM, NVMe, burst buffer, and parallel file system would be 4 tiers.                                                                                                           | 4                                       |
+| `bandwidths_mbps`  | The Maximum theoretical bandwidth in MiB/sec (as advertised by the manufacturer) for each device                                                                                                                                    | `{6000.0, 300.0, 150.0, 70.0}`          |
+| `latencies_us`     | The Latency in microseconds (as advertised by the manufacturer) for each device                                                                                                                                                     | `{15.0, 250000.0, 500000.0, 1000000.0}` |
+| `capacities_mb`    | The maximum buffering capacity in MiB for each device                                                                                                                                                                               | `{50, 50, 50, 50}`                      |
+| `block_sizes_kb`   | The size of the smallest available buffer in KiB for each device                                                                                                                                                                    | `{4, 4, 4, 4}`                          |
+| `mount_points`     | The device mount point for each device. The RAM mount point should be the empty string. For block devices, this is the directory where Hermes will create buffering files. For object storage or cloud targets, this will be a URL. | `{"", "./", "./", "./"}`                |
+| `is_shared_device` | A list of length `num_devices` indicating if a given device is shared among nodes, value `1`, (e.g., burst buffers), or value `0`, if it is node-local (e.g., local NVMe).                                                          | `{0, 0, 0, 1}`                          |
+| `swap_mount`       | The mount point of a PFS or object store for swap space, in the event that Hermes buffering capacity is exhausted.                                                                                                                  | `"./"`                                  |
 
-Devices are characterized by the following parameters:
-1. `bandwidths_mbps` - the Maximum theoretical bandwidth in MiB/sec (as
-                       advertised by the manufacturer)
-2. `latencies_us` - the Latency  in microseconds (as advertised by the
-                    manufacturer)
-3. `capacities_mb` - the maximum buffering capacity in MiB
-4. `block_sizes_kb` - the size of the smallest available buffer in KiB.
-
-The values must be lists of length `num_devices`, and the device order is
-assumed to be consistent between the lists. For example, for 4 devices the
-values might be the following:
-```
-bandwidths_mbps = {6000, 300, 150, 70};
-latencies_us = {15, 250000, 500000, 1000000};
-capacities_mb = {50, 50, 50, 50};
-block_sizes_kb = {4, 4, 4, 4};
-```
+Note that the values must be lists of length `num_devices`, and the device order is
+assumed to be consistent between the lists.
 
 **Recommendation:** In general, `block_size_kb` should be the page size of your
 system for byte-addressable storage or the block size of the storage device for
 block addressable storage.
-
-`mount_points` is a list of length `num_devices` of device mount points.
-RAM should be the empty string. For block devices, this is the directory
-where Hermes will create buffering files. For object storage or cloud targets,
-this will be a URL. For example:
-```
-mount_points = {"", "./", "./", "./"};
-```
-
-`is_shared_device` is a list of length `num_devices` indicating if
-a given device is shared among nodes, value `1`, (e.g., burst buffers), or
-value `0`, if it is node-local (e.g., local NVMe). For example:
-```
-is_shared_device = {0, 0, 0, 1};
-```
-
-`swap_mount` is the mount point of a PFS or object store for swap space, in
-the event that Hermes buffering capacity is exhausted.
-```
-
-swap_mount = "./";
-```
 
 ### Buffer Management
 
