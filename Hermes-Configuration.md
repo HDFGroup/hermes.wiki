@@ -25,11 +25,9 @@ name.
 
 ### Resource Limits
 
-`max_buckets_per_node` is the maxiumum number of buckets that can be created
-per node. For example,
-```
-max_buckets_per_node = 16;
-```
+Parameter | Description | Default
+----------|-------------|---------
+`max_buckets_per_node` | The maximum number of buckets that can be created per node. | 16
 
 `max_vbuckets_per_node` is the maxiumum number of virtual buckets that can be
 created per node. For example:
