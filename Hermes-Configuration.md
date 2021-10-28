@@ -78,7 +78,7 @@ Typically, there are multiple slabs per device.
 | Parameter | Description | Default |
 |-----------|-------------|---------|
 | `num_slabs` | A list of size `num_devices` that lists the number of slabs per device. | `{4, 4, 4, 4}` |
-| `slab_unit_sizes` | For each device and slab, the list `slab_unit_sizes` contains the buffer size for that slab, specified as a multiple of the device's block size, `block_sizes_kb`. `slab_unit_sizes` is a list of lists. The length of the outer list is `num_devices`, the length of the slab sizes for an individual device is the value of `num_slabs` for that device. | `{{1, 4, 16, 32}, {1, 4, 16, 32}, {1, 4, 16, 32}, {1, 4, 16, 32}}` |
+| `slab_unit_sizes` | For each device and slab, the list `slab_unit_sizes` contains the buffer size for that slab, specified as a multiple of the device's block size, `block_sizes_kb`. `slab_unit_sizes` is a list of lists. The length of the outer list is `num_devices`, the length of the slab sizes for an individual device is the value of `num_slabs` for that device. | ```{{1, 4, 16, 32}, {1, 4, 16, 32}, {1, 4, 16, 32}, {1, 4, 16, 32}}``` |
 
 Finally, we need to specify what portions of a device's buffering capacity should
 be assigned to slabs of different buffer sizes. This is done through the
