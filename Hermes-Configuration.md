@@ -28,20 +28,10 @@ name.
 Parameter | Description | Default
 ----------|-------------|---------
 `max_buckets_per_node` | The maximum number of buckets that can be created per node. | 16
+`max_vbuckets_per_node` | The maximum number of virtual buckets that can be created per node. | 8
+`system_view_state_update_interval_ms` | The interval in milliseconds at which Hermes updates the global system view state. | 100
 
-`max_vbuckets_per_node` is the maxiumum number of virtual buckets that can be
-created per node. For example:
-```
-max_vbuckets_per_node = 8;
-```
-
-`system_view_state_update_interval_ms` is the interval in milliseconds at which
-Hermes updates the global system view state. For example:
-```
-system_view_state_update_interval_ms = 1000;
-```
-
-Setting this value too small will create substantial synchronization overhead.
+Setting `system_view_state_update_interval_ms` value too small will create substantial synchronization overhead.
 Setting this value too large will give nodes a false sense of available
 resources, and, for example, lead to poorly-informed data placement decisions.
 
