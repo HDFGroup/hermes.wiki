@@ -1,5 +1,15 @@
 A sample configuration can be found [here](https://github.com/HDFGroup/hermes/blob/master/test/data/hermes.conf).
 
+We also provide Hermes configurations we use with a few systems to which you
+might have access:
+
+- [Ares (IIT)](https://github.com/HDFGroup/hermes/blob/master/test/data/ares.conf)
+- [Frontera (TACC)](https://github.com/HDFGroup/hermes/tree/master/test/data)
+
+Bear in mind that a suitable Hermes configuration also depends on
+applications' I/O workload and not just the configuration of the 
+underlying machine.
+
 There is a single configuration file, but we have broken it up into sections for
 legibility.  A Hermes configuration file consists of a set of parameter/value
 assignments terminated by a semicolon `;` character:
@@ -29,17 +39,23 @@ name.
 | `max_vbuckets_per_node`                | The maximum number of virtual buckets that can be created per node.                |
 | `system_view_state_update_interval_ms` | The interval in milliseconds at which Hermes updates the global system view state. |
 
-Setting `system_view_state_update_interval_ms` value too small will create
-substantial synchronization overhead. Setting this value too large will give
-nodes a false sense of available resources, and, for example, lead to
-poorly-informed data placement decisions.
-
 #### Defaults
 ```
 max_buckets_per_node = 16;
 max_vbuckets_per_node = 8;
 system_view_state_update_interval_ms = 100;
 ```
+
+When using a Hermes adapter, such as POSIX or UNIX STDIO, files are mapped to
+buckets, and `max_buckets_per_node` will limit the number of files that
+can be mapped. In other words, setting this number to a value smaller than the
+anticipated number of simultaneously opened files (in a node) is likely
+to produce erroneous application behavior.
+
+Setting `system_view_state_update_interval_ms` value too small will create
+substantial synchronization overhead. Setting this value too large will give
+nodes a false sense of available resources, and, for example, lead to
+poorly-informed data placement decisions.
 
 ### Data Placement
 
@@ -83,10 +99,6 @@ buffer_organizer_num_threads = 4;
 Note that the values must be lists of length `num_devices`, and the device order is
 assumed to be consistent between the lists.
 
-**Recommendation:** In general, `block_size_kb` should be the page size of your
-system for byte-addressable storage or the block size of the storage device for
-block addressable storage.
-
 #### Defaults
 ```
 num_devices = 4;
@@ -98,6 +110,12 @@ mount_points = {"", "./", "./", "./"};
 is_shared_device = {0, 0, 0, 1};
 swap_mount = "./";
 ```
+
+**Recommendation:** In general, `block_size_kb` should be the page size of your
+system for byte-addressable storage or the block size of the storage device for
+block addressable storage.
+
+
 
 ### Buffer Management
 
@@ -128,6 +146,17 @@ desired_slab_percentages = {
   {0.25, 0.25, 0.25, 0.25},
 };
 ```
+
+The number and sizing of slabs can be related to an application's I/O request
+sizes. I/O profiling tools, such as [Darshan](https://www.mcs.anl.gov/research/projects/darshan/),
+can be used to obtain a size vs. frequency distribution of I/O requests.
+Using this distribution as the basis for determining the number and size
+of slabs is a good starting point. 100% accuracy is not required.
+We like coin-selection as a metaphor to describe the challenge.
+Given a total amount (device buffering capacity), how should this amount be
+broken down into pennies, nickels, quarters, etc., so that we can
+"conveniently" express the prices (I/O access) of a basket of purchases
+(total application I/O)?
 
 ### Hermes Memory Management
 
@@ -163,7 +192,6 @@ transient_arena_percentage = 0.03;
 | `buffer_pool_shmem_name` | The shared memory prefix for the hermes shared memory segment. A user name will be automatically appended.                                                                                                                                                                                                                                                                                     |
 
 #### Defaults
-
 ```
 rpc_server_base_name = "localhost";
 rpc_server_suffix = "";
