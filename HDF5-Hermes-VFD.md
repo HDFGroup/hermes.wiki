@@ -18,6 +18,6 @@ HDF5 provide the capability to split data and metadata by the API `H5Pset_fapl_s
 [[/images/VFD_perf.png|Hermes VFD Performance of hdf5-iotest]]
 
 ### How to use Hermes VFD in hdf5-iotest
-[Detail](https://github.com/HDFGroup/hermes/tree/master/vfd_doc/benchmarks/HermesVFD)
+[Detail](https://github.com/HDFGroup/hermes/tree/master/benchmarks/HermesVFD)
 
 
