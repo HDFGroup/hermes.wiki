@@ -107,7 +107,7 @@ latencies_us = {15.0, 250000.0, 500000.0, 1000000.0};
 capacities_mb = {50, 50, 50, 50};
 block_sizes_kb = {4, 4, 4, 4};
 mount_points = {"", "./", "./", "./"};
-is_shared_device = {0, 0, 0, 1};
+is_shared_device = {0, 0, 0, 0};
 swap_mount = "./";
 ```
 
