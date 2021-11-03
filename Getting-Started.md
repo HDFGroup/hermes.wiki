@@ -6,15 +6,29 @@
   - We don't repeat ourselves
   - See INSTALL.txt
 
-# Deploying Hermes
+# Deploying Resources
 
-- Configuring Hermes
-  - [Details](./Hermes-Configuration)
-- The role of MPI
-- Adapters
-- HDF5 Hermes VFD
-- Native Hermes
-  - Daemon mode
+Hermes is an *application extension*. Storage resources are deployed under
+Hermes control by
+
+1. Configuring Hermes for your system *and* application
+   - [Details](./Hermes-Configuration)
+2. Making your application "Hermes-aware"
+
+An application can be made aware of Hermes in at three different ways:
+
+- Through Hermes *adapters*, `LD_PRELOAD`-able shared libraries which intercept
+  common I/O middleware calls such as UNIX STDIO, POSIX, and MPI-IO
+- Through an HDF5 virtual file driver (VFD)
+- By directly targeting the Hermes native API
+
+These options represent different use cases and trade-offs, for example, with
+respect to expected performance gains and required code change.
+
+
+## The role of MPI
+
+## Hermes Daemon Mode
 
 # Using Hermes
 
