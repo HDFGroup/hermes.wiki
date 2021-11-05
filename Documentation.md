@@ -4,7 +4,7 @@ An online version is available at [https://docs.hdfgroup.org/hermes/](https://do
 
 The [Doxygen ](https://www.doxygen.nl/index.html) portion of the Hermes documentation can be built as follows:
 ```
-cmake -DHERMES_ENABLE_DOXYGEN=ON ../
+cmake -D ... -DHERMES_ENABLE_DOXYGEN=ON ../
 make dox
 ```
 The HTML version of the documentation will be placed into the `_build/html` subfolder of the build directory.
