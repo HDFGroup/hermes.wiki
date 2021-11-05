@@ -19,14 +19,14 @@ utilizes DDSH without or requiring only minor application changes.
 
 (Even without a deep DDSH, determined users have created original
 solutions to overcome I/O performance challenges. See [use
-cases](User-Cases) for an example. Many of them can be
+cases](Use-Cases) for an example. Many of them can be
 considered custom, i.e., application-specific, I/O buffering systems.)
 
 # How We Do It
 
 [[/images/Hermes_Core_Lib_internals.jpg|Hermes Core]]
 
-We implement an [*I/O buffering system*](Buffering-System)
+We implement an *I/O buffering system*
 with the following characteristics:
 
   - Being seamless, it's a go-between by-and-large unmodified
@@ -44,28 +44,24 @@ with the following characteristics:
     where in DDSH a given data item is *best/well/optimally-*placed at
     that point in time.
   - To that end, the system consists of the following major components:
-      - Strategies and algorithms that implement policies and facilitate
-        data placement decisions: see [Data Placement
-        Reloaded](Data-Placement-Reloaded), [Data
-        Placement](/Data-Placement), [Data Placement
-        Strategies and
-        Experiments](/Data-Placement-Strategies-and-Experiments),
-        [Optimization](Optimization). Speculative data
+      - [Strategies and algorithms](./Data-Placement-Strategies) that
+        implement policies and facilitate
+        data placement decisions. Speculative data
         placement for read operations is also known as
-        [prefetching](Prefetcher).
+        [prefetching](/Prefetcher).
       - These strategies work with (dynamic) sets of [buffering
         targets](Buffering-Target) and are applicable more
         broadly
       - The physical buffering resources are managed in a distributed
         [buffer pool](Buffer-Pool) (see also [Batching
         System](Batching-System)).
-      - [Buffer Organizer](Buffer-Organizer)
-      - [Profiler](Profiler)
+      - [Buffer Organizer](./Buffer-Organizer)
+      - [Profiler](./Profiler)
       - To separate concerns and for portability, system buffers are
         **not** directly exposed to applications. There is a set of
         intermediate [primitives](Primitives) targeted by
-        [adapters](Adapters) for different I/O libraries. A
-        generic [metadata manager](Metadata-Manager) (MDM),
+        [adapters](./Adapters) for different I/O libraries. A
+        generic [metadata manager](./Metadata-Manager) (MDM),
         supports the bookkeeping needs of the various components.
   - The whole system is deployed in a server-less fashion
 
