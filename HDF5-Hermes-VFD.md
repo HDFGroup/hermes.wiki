@@ -16,9 +16,10 @@ If the HDF5 application would like to use Hermes buffering system, they can simp
 HDF5 provides the capability to split data and metadata by the API `H5Pset_fapl_split`, and different VFD can be used for metadata and data. For example, metadata and data can use different page size for performance optimization, or metadata uses core VFD and data uses Hermes VFD. 
 
 ### Performance evaluation by [hdf5-iotest](https://github.com/jya-kmu/hdf5-iotest/tree/hermes-vfd)
-We show the performance results of [hdf5-iotest](https://github.com/jya-kmu/hdf5-iotest/tree/hermes-vfd) with different VFDs and configurations. We used Hermes **SCRATCH** mode in the test, which means all data is written to and read from Hermes buffering system, without touching parallel file system(PFS). All of the results greatly outperform the baseline execution time of 21,024 seconds by PFS. From different combinations of page size for metadata and data, and with different VFDs, using core VFD for metadata achieves better performance in our tests. The test is done on the IIT cluster Ares.
+We show the performance results of [hdf5-iotest](https://github.com/jya-kmu/hdf5-iotest/tree/hermes-vfd) with different VFDs and configurations. We used Hermes **SCRATCH** mode in the test, which means all data is written to and read from Hermes buffering system, without touching parallel file system(PFS). All of the results greatly outperform the baseline execution time of 21,024 seconds by PFS. If we zoom into the figure and compare the performance between different combinations of page size for metadata and data, and with different VFDs, it shows that using core VFD for metadata achieves better performance in our tests. The experiment is done on the IIT cluster Ares.
 
-[[/images/VFD_perf.png|Hermes VFD Performance of hdf5-iotest]]
+[[/images/VFD_perf.png|Hermes VFD Performance (with baseline) of hdf5-iotest]]
+[[/images/VFD_perf2.png|Hermes VFD Performance of hdf5-iotest]]
 
 ### How to use Hermes VFD in hdf5-iotest
 [Detail](https://github.com/HDFGroup/hermes/tree/master/benchmarks/HermesVFD)
