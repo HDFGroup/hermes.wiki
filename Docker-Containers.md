@@ -11,4 +11,17 @@ docker run --rm -it -v <host mount point1>:<container mount point1> \
            --entrypoint bash <container image ID>
 ```
 
+![Emacs](https://img.shields.io/badge/Emacs-%237F5AB6.svg?&style=for-the-badge&logo=gnu-emacs&logoColor=white)
+
+Editing files in a running container in Emacs on a host is rather convenient with [Tramp](https://www.emacswiki.org/emacs/TrampAndDocker) and [`docker-tramp.el`](https://github.com/emacs-pe/docker-tramp.el). For example:
+
+```
+C-x C-f /docker:user@container:/path/to/file
+
+where
+  user           is the user that you want to use inside the container (optional)
+  container      is the id or name of the container
+```
+Multiple hops are supported as well.
+
 
