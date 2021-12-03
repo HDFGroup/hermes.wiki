@@ -187,7 +187,7 @@ transient_arena_percentage = 0.03;
 | `rpc_domain`             | the RPC domain name for verbs transport. Leave empty for TCP!                                                                                                                                                                                                                                                                                                                                  |
 | `rpc_port`               | The desired RPC port number.                                                                                                                                                                                                                                                                                                                                                                   |
 | `buffer_organizer_port`  | The desired RPC port number for the buffer organizer.                                                                                                                                                                                                                                                                                                                                          |
-| `rpc_host_number_range`  | The inclusive range of the first and last server numbers. This is a convenience feature for generating long lists of server names. For example, if your servers are called `server-1-40g`, `server-2-40g`, `server-3-40g`, all the way to `server-100-40g`, then you would set `rpc_server_base_name` to `"server"`, `rpc_server_suffix` to `"-40g"`, and `rpc_host_number_range` to {1, 100}. |
+| `rpc_host_number_range`  | A list of host numbers. Host names are constructed as "`rpc_server_base_name` + `host_number` + `rpc_server_suffix`." Each entry in the `rpc_host_number_range` list can be either a single number, or a range, which is 2 numbers separated by a hyphen (-). For example, the list `{1, 3-5, 7, 8-10}` will be expanded to `{1, 3, 4, 5, 7, 8, 9, 10}`. This can be the empty list `{}` if you are using `localhost` as the server name. |
 | `rpc_num_threads`        | The number of handler threads for each RPC server.                                                                                                                                                                                                                                                                                                                                             |
 | `buffer_pool_shmem_name` | The shared memory prefix for the hermes shared memory segment. A user name will be automatically appended.                                                                                                                                                                                                                                                                                     |
 
@@ -199,7 +199,7 @@ rpc_protocol = "ofi+sockets";
 rpc_domain = "";
 rpc_port = 8080;
 buffer_organizer_port = 8081;
-rpc_host_number_range = {0, 0};
+rpc_host_number_range = {};
 rpc_num_threads = 1;
 buffer_pool_shmem_name = "/hermes_buffer_pool_";
 ```
