@@ -90,23 +90,20 @@ buffer_organizer_num_threads = 4;
 
 | Parameter          | Description                                                                                                                                                                                                                         |
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `num_devices`      | The number of buffering tiers available. For example, RAM, NVMe, burst buffer, and parallel file system would be 4 tiers.                                                                                                           |
-| `bandwidths_mbps`  | The Maximum theoretical bandwidth in MiB/sec (as advertised by the manufacturer) for each device                                                                                                                                    |
-| `latencies_us`     | The Latency in microseconds (as advertised by the manufacturer) for each device                                                                                                                                                     |
-| `capacities_bytes` | The maximum buffering capacity in bytes for each device
-|
-| `capacities_kb` | The maximum buffering capacity in KiB for each device
-|
-| `capacities_mb`    | The maximum buffering capacity in MiB for each device                                                                                                                                                                               |
-| `capacities_gb` | The maximum buffering capacity in GiB for each device
-|
-| `block_sizes_bytes`   | The size of the smallest available buffer in bytes for each device                                                                                                                                                                    |
-| `block_sizes_kb`   | The size of the smallest available buffer in KiB for each device                                                                                                                                                                    |
-| `block_sizes_mb`   | The size of the smallest available buffer in MiB for each device                                                                                                                                                                    |
-| `block_sizes_gb`   | The size of the smallest available buffer in GiB for each device                                                                                                                                                                    |
+| `num_devices`      | The number of buffering tiers available. For example, RAM, NVMe, burst buffer, and parallel file system would be 4 tiers.|
+| `bandwidths_mbps`  | The Maximum theoretical bandwidth in MiB/sec (as advertised by the manufacturer) for each device |                                  
+| `latencies_us`     | The Latency in microseconds (as advertised by the manufacturer) for each device|                                                                                                             
+| `capacities_bytes` | The maximum buffering capacity in bytes for each device|
+| `capacities_kb` | The maximum buffering capacity in KiB for each device|
+| `capacities_mb`    | The maximum buffering capacity in MiB for each device|                                                                                                                           
+| `capacities_gb` | The maximum buffering capacity in GiB for each device|
+| `block_sizes_bytes`   | The size of the smallest available buffer in bytes for each device|                                                                                                  
+| `block_sizes_kb`   | The size of the smallest available buffer in KiB for each device|                                                                                                                                
+| `block_sizes_mb`   | The size of the smallest available buffer in MiB for each device|                                                                                                                      
+| `block_sizes_gb`   | The size of the smallest available buffer in GiB for each device|                                                                                                                         
 | `mount_points`     | The device mount point for each device. The RAM mount point should be the empty string. For block devices, this is the directory where Hermes will create buffering files. For object storage or cloud targets, this will be a URL. |
 | `is_shared_device` | A list of length `num_devices` indicating if a given device is shared among nodes, value `1`, (e.g., burst buffers), or value `0`, if it is node-local (e.g., local NVMe).                                                          |
-| `swap_mount`       | The mount point of a PFS or object store for swap space, in the event that Hermes buffering capacity is exhausted.                                                                                                                  |
+| `swap_mount`       | The mount point of a PFS or object store for swap space, in the event that Hermes buffering capacity is exhausted.|                                                                                                          
 
 Note that the values must be lists of length `num_devices`, and the device order is
 assumed to be consistent between the lists.
@@ -172,21 +169,19 @@ broken down into pennies, nickels, quarters, etc., so that we can
 
 ### Hermes Memory Management
 
-The following 4 values must add up to 1.
+The following 4 values must add up to 1 (with a tolerence of `1e-7`).
 
 | Parameter                          | Description                                                                    |
 |------------------------------------|--------------------------------------------------------------------------------|
 | `buffer_pool_arena_percentage`     | The percentage of Hermes memory to reserve for RAM buffers.                    |
 | `metadata_arena_percentage`        | The percentage of Hermes memory to reserve for metadata.                       |
-| `transfer_window_arena_percentage` | The percentage of Hermes memory to reserve for data transfers between devices. |
 | `transient_arena_percentage`       | The percentage of Hermes memory to reserve for short term storage.             |
 
 #### Defaults
 ```
 buffer_pool_arena_percentage = 0.85;
 metadata_arena_percentage = 0.04;
-transfer_window_arena_percentage = 0.08;
-transient_arena_percentage = 0.03;
+transient_arena_percentage = 0.11;
 ```
 
 ### RPC Management
