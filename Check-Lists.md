@@ -2,6 +2,7 @@
 
 - [ ] Create a GitHub Project for the _next_ release
 - [ ] Update the `HERMES_VERSION_*` variables in `CMakeLists.txt`
+- [ ] Update `PROJECT_NUMBER` in `Doxyfile.in`.
 - [ ] Tag the release
 - [ ] Draft a release on Github. Click `auto-generate release notes` and edit the result as necessary.
 - [ ] Rebuild the docker containers
