@@ -29,7 +29,10 @@ and return an error if the supplied configuration is inconsistent with
 the defaults.
 
 For parameters that have units, the unit is usually indicated in the parameter
-name.
+name. Parameters that represent sizes in bytes have multiple versions with different
+suffixes to simplify calculations (e.g., `capacities_bytes`, `capacities_kb`, `capacities_mb`,
+and `capacities_gb`). Only one of these version may be specified in a given configuration file. If 2
+or more are supplied, Hermes throws an error.
 
 ### Resource Limits
 
@@ -90,8 +93,17 @@ buffer_organizer_num_threads = 4;
 | `num_devices`      | The number of buffering tiers available. For example, RAM, NVMe, burst buffer, and parallel file system would be 4 tiers.                                                                                                           |
 | `bandwidths_mbps`  | The Maximum theoretical bandwidth in MiB/sec (as advertised by the manufacturer) for each device                                                                                                                                    |
 | `latencies_us`     | The Latency in microseconds (as advertised by the manufacturer) for each device                                                                                                                                                     |
+| `capacities_bytes` | The maximum buffering capacity in bytes for each device
+|
+| `capacities_kb` | The maximum buffering capacity in KiB for each device
+|
 | `capacities_mb`    | The maximum buffering capacity in MiB for each device                                                                                                                                                                               |
+| `capacities_gb` | The maximum buffering capacity in GiB for each device
+|
+| `block_sizes_bytes`   | The size of the smallest available buffer in bytes for each device                                                                                                                                                                    |
 | `block_sizes_kb`   | The size of the smallest available buffer in KiB for each device                                                                                                                                                                    |
+| `block_sizes_mb`   | The size of the smallest available buffer in MiB for each device                                                                                                                                                                    |
+| `block_sizes_gb`   | The size of the smallest available buffer in GiB for each device                                                                                                                                                                    |
 | `mount_points`     | The device mount point for each device. The RAM mount point should be the empty string. For block devices, this is the directory where Hermes will create buffering files. For object storage or cloud targets, this will be a URL. |
 | `is_shared_device` | A list of length `num_devices` indicating if a given device is shared among nodes, value `1`, (e.g., burst buffers), or value `0`, if it is node-local (e.g., local NVMe).                                                          |
 | `swap_mount`       | The mount point of a PFS or object store for swap space, in the event that Hermes buffering capacity is exhausted.                                                                                                                  |
