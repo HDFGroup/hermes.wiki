@@ -4,7 +4,8 @@
 - [ ] Update the `HERMES_VERSION_*` variables in `CMakeLists.txt`
 - [ ] Update `PROJECT_NUMBER` in `Doxyfile.in`.
 - [ ] Tag the release
-- [ ] Draft a release on Github. Click `auto-generate release notes` and edit the result as necessary.
+- [ ] To make release note generation as automated as possible, make sure relevant pull requests that are part of the release have proper labels and and titles, as that information will show up directly in the generated release notes in the next step.
+- [ ] Draft a release on Github. Click `auto-generate release notes` and edit the result as necessary. 
 - [ ] Rebuild the docker containers
 - [ ] Copy/move ideas to the project for the next release
 - [ ] Close and archive the project for the _current_ release
