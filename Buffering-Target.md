@@ -1,5 +1,5 @@
 A buffering target represents a logical target of data placement, i.e.,
-parts of or a full blob can be placed there by the DPE. Buffering
+parts of or a full BLOB can be placed there by the DPE. Buffering
 targets are logical constructs that are statically mapped by Hermes to
 underlying physical resources.
 
@@ -28,7 +28,7 @@ placement fails, it can request an extended list of targets
 (neighborhood or global).
 
 For now we map 1 `TargetID` to 1 (NodeID, VirtualDevice) pair, but the
-option is open for 1 to n and n to m.
+option is open for 1 to *n* and *n* to *m*.
 
 -----
 
