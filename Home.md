@@ -41,7 +41,7 @@ with the following characteristics:
     policies](Policies).
   - Given individual or batches of I/O operations (writes and reads),
     the **main challenge** for such a buffering system is to determine
-    where in DDSH a given data item is *best/well/optimally-*placed at
+    where in DDSH a given data item is **best/well/optimally-**placed at
     that point in time.
   - To that end, the system consists of the following major components:
       - [Strategies and algorithms](./Data-Placement-Strategies) that
@@ -65,14 +65,14 @@ with the following characteristics:
         supports the bookkeeping needs of the various components.
   - The whole system is deployed in a server-less fashion
 
-**Note**: A buffering system does *not* provide the same semantics as
+**Note**: A buffering system does **not** provide the same semantics as
 storage.
 
 # Other Scenarios and Use Cases
 
 Our main scenario, a parallel application running on an HPC system and
 writing files to a parallel file system, might be referred to as
-operating in Hermes *persistent mode.* This might be extended to
+operating in Hermes **persistent mode.** This might be extended to
 multiple applications "communicating" via the PFS. Another important
 scenario and set of use cases include applications that operate in a
 more 'transient mode'': they tend to produce massive amounts of
