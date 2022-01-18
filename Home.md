@@ -50,7 +50,7 @@ with the following characteristics:
         placement for read operations is also known as
         [prefetching](/Prefetcher).
       - These strategies work with (dynamic) sets of [buffering
-        targets](Buffering-Target) and are applicable more
+        target](Buffering-Target)s and are applicable more
         broadly.
       - The physical buffering resources are managed in a distributed
         [buffer pool](Buffer-Pool) (see also [Batching
