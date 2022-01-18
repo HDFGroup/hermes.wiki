@@ -29,7 +29,7 @@ considered custom, i.e., application-specific, I/O buffering systems.)
 We implement an *I/O buffering system*
 with the following characteristics:
 
-  - Being seamless, it's a go-between by-and-large unmodified
+  - Being seamless, it's a go-between for the by-and-large unmodified
     applications and the PFS. Applications will see a hopefully more
     performant PFS.
   - Users designate certain resources to be used for I/O buffering. Like
