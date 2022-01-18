@@ -1,9 +1,9 @@
 The main idea behind the **Buffer Pool** is to avoid the runtime
 overhead of memory allocation each time Hermes wishes to buffer data.
-Instead, we preallocate a pool of fixed sized (though the size groups
+Instead, we pre-allocate a pool of fixed sized (though the size groups
 are configurable) buffers that can be reused throughout an application
 run. We allocate memory and reserve file system space on startup and
-divide the available resources up into buffers which the system can
+divide the available resources into buffers which the system can
 request. We deploy one buffer pool per node for a given Hermes instance.
 
 ## Buffers and BufferIDs
