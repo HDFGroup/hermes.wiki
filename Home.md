@@ -41,7 +41,7 @@ with the following characteristics:
     policies](Policies).
   - Given individual or batches of I/O operations (writes and reads),
     the **main challenge** for such a buffering system is to determine
-    where in DDSH a given data item is **best/well/optimally-**placed at
+    where in DDSH a given data item is <b>best/well/optimally-</b>placed at
     that point in time.
   - To that end, the system consists of the following major components:
       - [Strategies and algorithms](./Data-Placement-Strategies) that
