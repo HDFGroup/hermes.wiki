@@ -3,7 +3,7 @@
 Every Hermes system instance includes one or more Hermes *nodes*.
 
 A *destination* is a buffering resource that can be identified by a pair
-of node + target "coordinates".
+of node + target "coordinates."
 
 Each target $`d_k`$ has characteristics such as the following:
 
