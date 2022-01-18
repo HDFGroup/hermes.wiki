@@ -23,12 +23,9 @@ management.
 
 # The Data Placement Problem
 
-Given *N* storage targets, a data placement policy *P*, a cost function
-*F*, and a *BLOB*.
-
-A data placement consists of a BLOB partitioning and an assignment of
-those parts to storage targets that satisfies the constraints of the
-data placement policy and that minimizes the cost function.
+Given *N* storage targets, a data placement policy *P*, a cost function *F*, and a *BLOB*, 
+a data placement consists of a BLOB partitioning and an assignment of those parts to storage targets 
+that satisfies the constraints of the data placement policy and that minimizes the cost function.
 
   - Epoch - interval within which we update targets (status).
       - Static (e.g., time interval or number of operations)
@@ -42,14 +39,14 @@ placement decisions.
   - Static (e.g., time interval or number of operations)
   - Dynamic, i.e., number of put operations
 
-Epoch and placement window could be aligned (static mode)
+Epoch and placement window could be aligned (static mode).
 
 The data placement is done within Data Placement Engine (DPE) component
 in HERMES.
 
 # The Data Placement Loop
 
-A *placement schema* $`PS(b)`$ of a BLOB $`b (>0)`$ is a decompostion
+A *placement schema* $`PS(b)`$ of a BLOB $`b (>0)`$ is a decomposition
 $`b = s_1+\cdots+s_k,\; s_i\in\mathbb{N}\setminus\{0\}`$ together with a
 target mapping $`(s_1,\ldots,s_k)\mapsto(t_1(s_1),\ldots,t_k(s_k))`$.
 
