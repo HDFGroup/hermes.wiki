@@ -79,7 +79,7 @@ Each buffering target has the following characteristics.
 
 Assume a system with 3 nodes, each with three targets (RAM, NVMe, and
 burst buffer). Assume a neighborhood is any 2 of the three nodes. This
-means a local target list will consist of 3 targets, a neighborhood of
+means a local target list will consist of 3 targets, a neighborhood target list of
 6, and the global target list of 9.
 
 ## Kitchen Sink
