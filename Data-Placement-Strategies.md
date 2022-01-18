@@ -16,7 +16,7 @@ Each target $`t_k`$ has characteristics such as the following:
 
 **Note:** At any point in time, there's a degree of *uncertainty* to
 some of the destination characteristics. For example, the remaining
-capacity of a destination is typically obtained from a global MD
+capacity of a destination is typically obtained from a global metadata (MD)
 structure that is updated asynchronously. Only the Hermes node buffer
 pool managers have the precise value(s) for the pool under their
 management.
