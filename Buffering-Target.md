@@ -73,7 +73,7 @@ Each buffering target has the following characteristics.
             (Boolean)
           - $`Rem[d_i]`$ - the remaining capacity of target $`d_i`$
           - $`Load[d_i]`$ - the expected completion time of outstanding
-            requests on target
+            requests on target $`d_i`$
 
 ## Example
 
