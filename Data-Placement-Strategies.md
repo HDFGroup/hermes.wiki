@@ -11,7 +11,7 @@ Each target $`t_k`$ has characteristics such as the following:
   - A remaining capacity $`Rem[t_k]`$
   - A speed (or throughput) $`Speed[...,t_k]`$
       - This is the mean of the throughputs of all ranks associated with
-        the destination's node
+        the destination's node.
       - **Fix this\!** Speed is really a function of the origin.
 
 **Note:** At any point in time, there's a degree of *uncertainty* to
