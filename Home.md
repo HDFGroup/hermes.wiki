@@ -7,8 +7,8 @@ hierarchy](Storage-Hierarchy) (DDSH), the bottom layer of
 which is typically a parallel file system (PFS). DDSH was introduced to
 boost or to at least improve the I/O (POSIX, MPI-IO, HDF5, ...)
 performance of applications performing poorly otherwise. Unfortunately,
-DDSH is not a turn-key solution and, from a developer's or user's
-perspective everything but seamless. It seems that users are expected to
+DDSH is not a turn-key solution and difficult to use from a developer's or user's
+perspective. It seems that users are expected to
 take control, to learn all the necessary DDSH details, and to make the
 necessary code changes. Even if successful, this is a distraction from
 solving domain problems and, worse, it will be harder to maintain and
@@ -51,7 +51,7 @@ with the following characteristics:
         [prefetching](/Prefetcher).
       - These strategies work with (dynamic) sets of [buffering
         targets](Buffering-Target) and are applicable more
-        broadly
+        broadly.
       - The physical buffering resources are managed in a distributed
         [buffer pool](Buffer-Pool) (see also [Batching
         System](Batching-System)).
