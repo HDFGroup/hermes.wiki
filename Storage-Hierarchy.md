@@ -187,11 +187,11 @@ To keep the terminology simple, we will refer to the storage devices of
 a certain tier class collectively as "the tier."
 
 Tiers are (pairwise) disjoint, i.e., no storage device can belong to
-more than one tier. (See SD)
+more than one tier.
 
 There are intra-tier and inter-tier connections (i.e., between tiers via
 suitable buses or interconnects). Data transfer via these connections
-may or may not require CPU intervention. (See IC)
+may or may not require CPU intervention.
 
 The grouping of storage devices into tiers has nothing to do with the
 physical distribution of the devices. For example, the fact that two
