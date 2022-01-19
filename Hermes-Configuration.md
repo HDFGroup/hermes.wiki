@@ -4,7 +4,7 @@ We also provide Hermes configurations we use with a few systems to which you
 might have access:
 
 - [Ares (IIT)](https://github.com/HDFGroup/hermes/blob/master/test/data/ares.conf)
-- [Frontera (TACC)](https://github.com/HDFGroup/hermes/tree/master/test/data)
+- [Frontera (TACC)](https://github.com/HDFGroup/hermes/tree/master/test/data) (Coming soon.)
 
 Bear in mind that a suitable Hermes configuration also depends on
 applications' I/O workload and not just the configuration of the 
