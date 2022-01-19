@@ -65,7 +65,7 @@ Each buffering target has the following characteristics.
             $`d_i`$ (measured as percentage of the expected storage
             cycles over the life time)
           - $`Rrat[d_i]`$ - the reliability rating of target $`d_i`$
-            (measured in Trumps)
+            (measured as test-retest reliability)
           - $`Speed[d_i]`$ - the average I/O speed of target $`d_i`$
             (measured as MB/s)
       - Variables
