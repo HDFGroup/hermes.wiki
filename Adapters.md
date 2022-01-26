@@ -407,7 +407,7 @@ hapi::Status publish(const std::string& topic,  const std::vector<unsigned char>
 ```
 
 ### Current limitations
-* Currently on Hermes, Blob deletions causes the latest Blob to be placed in it's place, this is intended to save memory space and provide an O(1) deletion complexity. Nevertheless, this destroys the ordering of messages expected bu the pub/sub API, as such, message/Blob deletions is not possible, currently.
+* Currently on Hermes, Blob deletions causes the latest Blob to be placed in it's place, this is intended to save memory space and provide an O(1) deletion complexity. Nevertheless, this destroys the ordering of messages expected but the pub/sub API, as such, message/Blob deletions is not possible, currently.
 * Multi-threaded suport of the API has not been fully tested. All tests have been performed under multi-process, MPI-driven tests.
 
 ### Future Work
