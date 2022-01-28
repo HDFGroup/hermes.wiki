@@ -213,18 +213,17 @@ File Page Key -> (read count, write count)
 int open(const char *pathname, int flags);
 int open(const char *pathname, int flags, mode_t mode);
 ```
-
-   - Open/create the file, obtain new file descriptor
-   - Compute File ID
-   - IF File ID in FT:
-     - Increment Reference Count
-   - ELSE:
-     - Call flock and place an exclusive lock on the file
-     - Acquire a Hermes bucket
-     - Create a new entry in FT
-     - Release the lock
-   - Add entry to FDT
-   - RETURN file descriptor
+- Open/create the file, obtain new file descriptor
+- Compute File ID
+- IF File ID in FT:
+  - Increment Reference Count
+- ELSE:
+  - Call flock and place an exclusive lock on the file
+  - Acquire a Hermes bucket
+  - Create a new entry in FT
+  - Release the lock
+- Add entry to FDT
+- RETURN file descriptor
 
 **`write`**
 
