@@ -82,7 +82,7 @@ Hermes Balanced File Mapping
 
 The mapping of Operations to Hermes structure is as follows:
 
-###### On `fopen`
+**On `fopen`**
 
 We create a **private bucket** with the same name as the filename and an in-memory FILE object. We map this `FILE*` to `AdapterStat`.
 
