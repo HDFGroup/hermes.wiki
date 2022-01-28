@@ -207,7 +207,7 @@ File Page Key -> (read count, write count)
 
 ## Supported APIs
 
-### `open`
+**`open`**
 
 ```c
 int open(const char *pathname, int flags);
@@ -226,13 +226,12 @@ int open(const char *pathname, int flags, mode_t mode);
    - Add entry to FDT
    - RETURN file descriptor
 
-### write
+**`write`**
 
 ```c
 ssize_t write(int fd, const void *buf, size_t count);
 ```
 
-```
     - Compute File Page Key Range
     - IF File Desc. IN Append Mode:
       - Move Cursor to end of file
@@ -251,15 +250,13 @@ ssize_t write(int fd, const void *buf, size_t count);
       - Increment write count for File Page Key
     - Advance Cursor for this File Desc.
     - RETURN the number of bytes written
-```
 
-### read
+**`read`**
 
 ```c
 ssize_t read(int fd, void *buf, size_t count);
 ```
 
-```
     - Compute File Page Key Range
     - FORALL File Page Key in Page Key Range:
       - IF File Page Key in WS:
@@ -276,33 +273,29 @@ ssize_t read(int fd, void *buf, size_t count);
       - Increment read count for File Page Key
     - Advance Cursor for this File Desc.
     - RETURN the number of bytes read
-```
 
-### lseek
+**`lseek`**
 
 ```c
 off_t lseek(int fd, off_t offset, int whence);
 ```
 
-```
     - Call lseek
     - Update the Cursor for File Desc. fd
     - RETURN the new offset
-```
 
-### posix_fallocate
+**`posix_fallocate`**
 
 ``` c
      int posix_fallocate(int fd, off_t offset, off_t len);
 ```
 
-### close
+**`close`**
 
 ``` c
      int close(int fd);
 ```
 
-```
     - Call client_close
     - Remove the corresponding entry from FDT
     - Decrement the Reference Count
@@ -311,7 +304,6 @@ off_t lseek(int fd, off_t offset, int whence);
       - Release the Hermes bucket
       - Remove the entry from FT
       - Release the lock
-```
 
 ## System calls in [`H5FDsec2.c`](https://github.com/HDFGroup/hdf5/blob/develop/src/H5FDsec2.c)
 
