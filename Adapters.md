@@ -214,7 +214,6 @@ int open(const char *pathname, int flags);
 int open(const char *pathname, int flags, mode_t mode);
 ```
 
-```
    - Open/create the file, obtain new file descriptor
    - Compute File ID
    - IF File ID in FT:
@@ -226,7 +225,6 @@ int open(const char *pathname, int flags, mode_t mode);
      - Release the lock
    - Add entry to FDT
    - RETURN file descriptor
-```
 
 ### write
 
