@@ -231,24 +231,24 @@ int open(const char *pathname, int flags, mode_t mode);
 ssize_t write(int fd, const void *buf, size_t count);
 ```
 
-    - Compute File Page Key Range
-    - IF File Desc. IN Append Mode:
-      - Move Cursor to end of file
-    - FORALL File Page Key IN File Page Key Range:
-      - IF writing full page:
-        - Call hermes::put on file bucket w/ File Page Key and user buffer
-      - ELSE:
-        - IF File Page Key in WS:
-          - Call hermes::get to retrieve buffer associated with File Page Key
-        - ELSE:
-          - Call client_read to retrieve the data
-        - Merge w/ user buffer
-        - Call hermes::put
-      - UNLESS File Page Key in WSS:
-        - Add (File Page Key, (0,0)) to WSS
-      - Increment write count for File Page Key
-    - Advance Cursor for this File Desc.
-    - RETURN the number of bytes written
+- Compute File Page Key Range
+- IF File Desc. IN Append Mode:
+  - Move Cursor to end of file
+- FORALL File Page Key IN File Page Key Range:
+  - IF writing full page:
+    - Call hermes::put on file bucket w/ File Page Key and user buffer
+  - ELSE:
+    - IF File Page Key in WS:
+      - Call hermes::get to retrieve buffer associated with File Page Key
+    - ELSE:
+      - Call client_read to retrieve the data
+    - Merge w/ user buffer
+    - Call hermes::put
+  - UNLESS File Page Key in WSS:
+    - Add (File Page Key, (0,0)) to WSS
+  - Increment write count for File Page Key
+- Advance Cursor for this File Desc.
+- RETURN the number of bytes written
 
 **`read`**
 
