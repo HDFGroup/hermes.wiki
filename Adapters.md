@@ -287,13 +287,13 @@ off_t lseek(int fd, off_t offset, int whence);
 **`posix_fallocate`**
 
 ``` c
-     int posix_fallocate(int fd, off_t offset, off_t len);
+int posix_fallocate(int fd, off_t offset, off_t len);
 ```
 
 **`close`**
 
 ``` c
-     int close(int fd);
+int close(int fd);
 ```
 
     - Call client_close
