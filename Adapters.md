@@ -256,22 +256,22 @@ ssize_t write(int fd, const void *buf, size_t count);
 ssize_t read(int fd, void *buf, size_t count);
 ```
 
-    - Compute File Page Key Range
-    - FORALL File Page Key in Page Key Range:
-      - IF File Page Key in WS:
-        - hermes::get the data
-      - ELSE:
-        - Call client_read to retrieve the data
-        - hermes::put the data (optional?)
-      - IF reading full page:
-        - Copy data to user buffer
-      - ELSE:
-        - Merge data into user buffer
-      - UNLESS File Page Key in WSS:
-        - Add (File Page Key, (0,0)) to WSS
-      - Increment read count for File Page Key
-    - Advance Cursor for this File Desc.
-    - RETURN the number of bytes read
+- Compute File Page Key Range
+- FORALL File Page Key in Page Key Range:
+  - IF File Page Key in WS:
+    - hermes::get the data
+  - ELSE:
+    - Call client_read to retrieve the data
+    - hermes::put the data (optional?)
+  - IF reading full page:
+    - Copy data to user buffer
+  - ELSE:
+    - Merge data into user buffer
+  - UNLESS File Page Key in WSS:
+    - Add (File Page Key, (0,0)) to WSS
+  - Increment read count for File Page Key
+- Advance Cursor for this File Desc.
+- RETURN the number of bytes read
 
 **`lseek`**
 
