@@ -279,9 +279,9 @@ ssize_t read(int fd, void *buf, size_t count);
 off_t lseek(int fd, off_t offset, int whence);
 ```
 
-    - Call lseek
-    - Update the Cursor for File Desc. fd
-    - RETURN the new offset
+- Call lseek
+- Update the Cursor for File Desc. fd
+- RETURN the new offset
 
 **`posix_fallocate`**
 
@@ -295,14 +295,14 @@ int posix_fallocate(int fd, off_t offset, off_t len);
 int close(int fd);
 ```
 
-    - Call client_close
-    - Remove the corresponding entry from FDT
-    - Decrement the Reference Count
-    - IF Reference Count == 0:
-      - Call client_flock and place an exclusive lock on the file
-      - Release the Hermes bucket
-      - Remove the entry from FT
-      - Release the lock
+- Call client_close
+- Remove the corresponding entry from FDT
+- Decrement the Reference Count
+- IF Reference Count == 0:
+  - Call client_flock and place an exclusive lock on the file
+  - Release the Hermes bucket
+  - Remove the entry from FT
+  - Release the lock
 
 ## System calls in [`H5FDsec2.c`](https://github.com/HDFGroup/hdf5/blob/develop/src/H5FDsec2.c)
 
