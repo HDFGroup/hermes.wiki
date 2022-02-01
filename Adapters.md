@@ -395,11 +395,11 @@ hapi::Status publish(const std::string& topic,  const std::vector<unsigned char>
     - returns: a pair of the return code/status and, if successful, the subscribed message.
 ```
 
-### Current limitations
+## Current Limitations
 * Currently on Hermes, Blob deletions causes the latest Blob to be placed in it's place, this is intended to save memory space and provide an O(1) deletion complexity. Nevertheless, this destroys the ordering of messages expected but the pub/sub API, as such, message/Blob deletions is not possible, currently.
-* Multi-threaded suport of the API has not been fully tested. All tests have been performed under multi-process, MPI-driven tests.
+* Multi-threaded support of the API has not been fully tested. All tests have been performed under multi-process, MPI-driven tests.
 
-### Future Work
+## Future Work
 * Current work is being focused in expanding the library to support the use of VBuckets and traits to support in-transit transformations of the data
 
 # References
