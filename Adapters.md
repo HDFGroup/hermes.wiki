@@ -317,7 +317,7 @@ int close(int fd);
 - `fallocate` (?)
 
 # PubSub Adapter
-The pubsub adapter for Hermes stands a bit different from other adapters due to the diverse nature of pub/sub APIs on the market. For example, here are two examples of starting programs for two different queue/broker systems.
+The PubSub adapter for Hermes stands a bit different from other adapters due to the diverse nature of pub/sub APIs on the market. For example, here are two examples of starting programs for two different queue/broker systems.
 
 A simple example of, one of, the ZeroMQ C++ API.
 ```
