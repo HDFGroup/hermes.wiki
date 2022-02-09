@@ -63,7 +63,7 @@ with the following characteristics:
         [adapters](./Adapters) for different I/O libraries. A
         generic [metadata manager](./Metadata-Manager) (MDM),
         supports the bookkeeping needs of the various components.
-  - The whole system is deployed in a server-less fashion
+  - The whole system is deployed in a server-less fashion.
 
 **Note**: A buffering system does **not** provide the same semantics as
 storage.
