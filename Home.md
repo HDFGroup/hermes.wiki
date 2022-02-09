@@ -75,7 +75,7 @@ writing files to a parallel file system, might be referred to as
 operating in Hermes **persistent mode.** This might be extended to
 multiple applications "communicating" via the PFS. Another important
 scenario and set of use cases include applications that operate in a
-more 'transient mode'': they tend to produce massive amounts of
+more **transient mode**: they tend to produce massive amounts of
 temporary data that need not be persisted in a PFS after the application
 completes. With DDSH, the use of PFS appears as a matter of last resort
 ("out-of-core"), and an I/O buffering system might offer a more
