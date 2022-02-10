@@ -167,7 +167,7 @@ independent files (MIF).
 
 ## Metadata structures
 
-We call them tables, but they are maps
+We call them tables, but they are maps.
 
 ### File table (FT)
 
