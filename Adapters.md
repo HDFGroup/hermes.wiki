@@ -174,11 +174,11 @@ We call them tables, but they are maps.
 The **File ID** is obtained from `fstat`. The first two fields of the
 returned `struct stat` uniquely identify a file.
 ```
-File ID := (st_dev, st_ino)`
+File ID := (st_dev, st_ino)
 ```
 
 ```
-File ID -> (Bucket ID, Page Size, Reference Count)`
+File ID -> (Bucket ID, Page Size, Reference Count)
 ```
 
 Do we need to track EOA/EOF?
