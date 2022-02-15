@@ -364,20 +364,20 @@ hapi::Status connect(const std::string &config_file);
 hapi::Status connect();    
     - Connects to the Hermes instance 
     - One option accepts, config_file: Path to the config file of Hermes
-    - The other, assumes that path is loaded into a env variable defined in constants.h under kHermesConf 
+    - The other, assumes that path is loaded into an environment variable defined in constants.h under kHermesConf 
 ```
 ###  attach
 ```
 hapi::Status attach(const std::string& topic);  
-    - Attaches to a topic, creating it if it doesnt exists
+    - Attaches to a topic, creating it if it doesn't exist
     - topic: The name of the topic
 ```
 ###   detach
 ```
 hapi::Status detach(const std::string& topic);
-    - Detaches from the topic. Cleaning up all client-local metadata 
+    - Detaches from the topic cleaning up all client-local metadata 
     - topic: The name of the topic
-    - Note, detaching doesnt delete the topic
+    - Note, detaching doesn't delete the topic
 ```
 ###   publish
 ```
@@ -385,7 +385,7 @@ hapi::Status publish(const std::string& topic,  const std::vector<unsigned char>
     - Puts a message to a topic
     - topic: The name of the topic
     - message: the data buffer
-    - Note, the function uses std::vector<unsigned char> which is equivalent to hermes::api::Blob * */
+    - Note, the function uses std::vector<unsigned char> which is equivalent to hermes::api::Blob
 ```
 ###  subscribe
 ```
