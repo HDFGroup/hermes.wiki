@@ -13,9 +13,23 @@ placements by moving data among buffers.
 
 ## Blob Scoring
 
-We attempt to meet the above objects via a `Blob` scoring system. Each `Blob` has two different scores associated with it.
+We attempt to meet the above objectives via a `Blob` scoring system. Each `Blob` has two different scores associated with it.
 
 ### Importance Score
+
+The importance score is a real number in the range [0, 1] where 0 represents a `Blob` that is not important to the user (i.e., it will not be accessed) and 1 represents a `Blob` that will be accessed either very frequently, very soon, or both.
+
+#### Variables that might contribute to the importance score
+
+* Blob Size
+* Blob Name
+* Recency of Blob access
+* Frequency of Blob access
+* Reference count of the Blob's `Bucket` (how processes currently have the `Bucket` open).
+* Number of times the Blob was linked to a `VBucket`
+
+User-supplied priority
+This is a hint
 
 ### Access Score
 
