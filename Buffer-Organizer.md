@@ -42,6 +42,10 @@ This is a real number in the range [0, 1] where 0 represents a `Blob` with the s
 
 The goal of the `BufferOrganizer` is to ensure that each `Blob`'s access score is closely aligned to its importance score.
 
+## Ideas
+
+* If a `Blob`'s `Bucket` has a reference count of 0 (i.e., no process has an open handle to the `Bucket`) then the importance score should be 0. The score is only calculated once at least one process open's the `Bucket`.
+
 ## Operations
 
 All `BufferOrganizer` operations are implemented in terms of 3 simple
