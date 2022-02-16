@@ -13,7 +13,7 @@ placements by moving data among buffers.
 
 ## Blob Scoring
 
-We attempt to meet the above objectives via a `Blob` scoring system. Each `Blob` has two different scores associated with it.
+We attempt to meet the above objectives via a `Blob` scoring system. Each `Blob` has two different scores associated with it: the **importance score** and the **access score**.
 
 ### Importance Score
 
