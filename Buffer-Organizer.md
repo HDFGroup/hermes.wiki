@@ -38,7 +38,9 @@ This is a real number in the range [0, 1] where 0 represents a `Blob` with the s
 * Bandwidth of the tiers that contain the `Blob`'s `Buffer`s.
 * The `Blob` distribution (is all the data in a single `Buffer`, or is it spread out among multiple `Buffer`s on multiple nodes?).
 
+### How the scores are used
 
+The goal of the `BufferOrganizer` is to ensure that each `Blob`'s access score is closely aligned to its importance score.
 
 ## Operations
 
