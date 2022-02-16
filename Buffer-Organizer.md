@@ -27,9 +27,7 @@ The importance score is a real number in the range [0, 1] where 0 represents a `
 * Frequency of Blob access
 * Reference count of the Blob's `Bucket` (how processes currently have the `Bucket` open).
 * Number of times the Blob was linked to a `VBucket`
-
-User-supplied priority
-This is a hint
+* User-supplied priority (this is only a hint, not a guarantee).
 
 ### Access Score
 
