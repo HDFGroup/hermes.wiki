@@ -11,6 +11,14 @@ placements by moving data among buffers.
       - When is the blob in equilibrium?
       - How do we eliminate unnecessary data movement?
 
+## Blob Scoring
+
+We attempt to meet the above objects via a `Blob` scoring system. Each `Blob` has two different scores associated with it.
+
+### Importance Score
+
+### Access Score
+
 ## Operations
 
 All `BufferOrganizer` operations are implemented in terms of 3 simple
