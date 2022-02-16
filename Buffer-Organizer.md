@@ -31,6 +31,15 @@ The importance score is a real number in the range [0, 1] where 0 represents a `
 
 ### Access Score
 
+This is a real number in the range [0, 1] where 0 represents a `Blob` with the slowest access time (i.e., all its `Buffer`s are in the slowest tier) and 1 represents a `Blob` with the quickest access time (all the `Buffer`s are in the fastest tier).
+
+#### Variables that contribute to the access score
+
+* Bandwidth of the tiers that contain the `Blob`'s `Buffer`s.
+* The `Blob` distribution (is all the data in a single `Buffer`, or is it spread out among multiple `Buffer`s on multiple nodes?).
+
+
+
 ## Operations
 
 All `BufferOrganizer` operations are implemented in terms of 3 simple
