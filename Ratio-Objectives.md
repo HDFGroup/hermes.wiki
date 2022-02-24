@@ -12,10 +12,10 @@ In some applications, the following non-linear objective arises:
 Rather surprisingly, the resultant model can be converted into a linear
 programming form by the following transformations.
 
-1.  . Replace the expression $`\frac{1}{\sum_j b_jx_j}`$ by a variable $`t`$.
-2.  . Represent the products $`x_jt`$ by variables $`w_j`$ The objective
+1.  Replace the expression $`\frac{1}{\sum_j b_jx_j}`$ by a variable $`t`$.
+2.  Represent the products $`x_jt`$ by variables $`w_j`$ The objective
     now becomes $`\mathrm{Maximize}\;\;\;\; \sum_j a_jw_j`$
-3.  . Introduce a constraint $`\sum_jb_jw_j=1`$ in order to satisfy
+3.  Introduce a constraint $`\sum_jb_jw_j=1`$ in order to satisfy
     condition 1. Convert the original constraints of the form
     $`\sum_jd_jx_j < = > e`$ to $`\sum_jd_jw_j - et < = > 0.`$
 
