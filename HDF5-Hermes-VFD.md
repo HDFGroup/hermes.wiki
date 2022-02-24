@@ -22,7 +22,7 @@ We show the performance results of [hdf5-iotest](https://github.com/jya-kmu/hdf5
 [[/images/VFD_perf2.png|Hermes VFD Performance of hdf5-iotest]]
 
 ### Pluggable Hermes VFD
-[Hermes VFD](https://github.com/jya-kmu/Hermes_VFD) is built as a plugin library that is external to HDF5.
+[Hermes VFD](https://github.com/HDFGroup/hermes/tree/master/adapter/vfd) is built as a plugin library that is external to HDF5.
 
 ### How to use Hermes VFD in hdf5-iotest
 It provides the [steps](https://github.com/HDFGroup/hermes/tree/master/benchmarks/HermesVFD) to setup hdf5-iotest with Hermes.
