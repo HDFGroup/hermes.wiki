@@ -17,3 +17,4 @@
 - [ ] Copy/move ideas to the project for the next release
 - [ ] Close and archive the project for the _current_ release
 - [ ] Merge the latest release branch of the wiki into the wiki `master` branch, and create a wiki branch for the next release.
+- [ ] Make an announcement in the Hermes topic of the HDF forum.
