@@ -2,6 +2,7 @@
 
 - [What is the minimum version for GCC?](#what-is-the-minmu-version-for-GCC)
 - [Spack installation fails. What should I do?](#spack-installation-fails-what-should-I-do)
+- [Does Spack install HDF5 VFD for Hermes?](#does-spack-install-hdf5-vfd-forhermes)
 
 ## What is the minimum version for GCC?
 
@@ -16,3 +17,6 @@
      * mochi-spack-packages/packages/flamestore
      * mochi-spack-packages/packages/py-mochi-tmci
 
+## Does Spack install HDF5 VFD for Hermes?
+  
+  No.
