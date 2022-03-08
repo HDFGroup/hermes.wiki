@@ -256,5 +256,5 @@ saturation (40 clients on each node).
   - Every `X` (configurable) milliseconds, a thread on each node wakes
     up and applies all changes in the local SVS to the global SVS.
   - When the DPE runs, it might grab the global SVS and make decisions
-    based on that snapshot, or it may decide it can make a decision
+    based on that snapshot, or it can make a decision
     without the global snapshot.
