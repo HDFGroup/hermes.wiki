@@ -1,6 +1,6 @@
 # Frequently Asked Questions
 
-- [What is the minimum version for GCC?](#what-is-the-minmu-version-for-GCC)
+- [What is the minimum version for GCC?](#what-is-the-minimum-version-for-GCC)
 - [Spack installation fails. What should I do?](#spack-installation-fails-what-should-I-do)
 - [Does Spack install HDF5 VFD for Hermes?](#does-spack-install-hdf5-vfd-forhermes)
 - [Will gortools version 8.0 or above work?](#will-gortools-version-8-0-or-above-work)
