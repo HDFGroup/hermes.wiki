@@ -4,6 +4,8 @@
 - [Spack installation fails. What should I do?](#spack-installation-fails-what-should-I-do)
 - [Does Spack install HDF5 VFD for Hermes?](#does-spack-install-hdf5-vfd-for-hermes)
 - [Will gortools version 8.0 or above work?](#will-gortools-version-8.0-or-above-work)
+- [Can I run Hermes on Mac?](#can-i-run-hermes-on-mac)
+
 ## What is the minimum version for GCC?
 
  Hermes requires C++17 features. C++17 features are available since GCC 5. This mode is the default in GCC 11; it can be explicitly selected with the -std=c++17 command-line flag, or -std=gnu++17 to enable GNU extensions as well. See [C++17 Support in GCC](https://gcc.gnu.org/projects/cxx-status.html#cxx17) for the details. Use `spack install gcc` first if your system has GCC 4. It will install GCC 11 by default. Then, run `spack compiler find` to use the newly installed gcc.
