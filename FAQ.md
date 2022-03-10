@@ -23,4 +23,12 @@
 
 ## Will gortools version 8.0 or above work?
 
-  No. See [why](https://github.com/HDFGroup/hermes/issues/323).
+  No. See [why](https://github.com/HDFGroup/hermes/issues/323). gortools Spack package is a special package that runs a [custom Makefile](https://github.com/google/or-tools/blob/v7.7/makefiles/Makefile.third_party.unix.mk). The package is not part of the official Spack, either.
+
+## Can I run Hermes on Mac?
+
+  No. macOS lacks several system calls that Hermes components use:
+
+  * fopen64 / fseeko64
+  * O_DIRECT / O_TMPFILE
+  * gethostbyname_r
