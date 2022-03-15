@@ -5,6 +5,7 @@
 - [Does Spack install HDF5 VFD for Hermes?](#does-spack-install-hdf5-vfd-for-hermes)
 - [Will gortools version 8.0 or above work?](#will-gortools-version-80-or-above-work)
 - [Can I run Hermes on Mac?](#can-i-run-hermes-on-mac)
+- [Can I run Hermes on Chameleon JupyterLab Server?](can-i-run-hermes-on-chameleon-jupyterlab-server)
 
 ## What is the minimum version for GCC?
 
