@@ -21,7 +21,9 @@
 
 ## Does Spack install HDF5 VFD for Hermes?
   
-  No. To build it with Spack, add `-DHERMES_ENABLE_VFD=ON` into  [ci/hermes/package.py](https://github.com/HDFGroup/hermes/blob/master/ci/hermes/packages/hermes/package.py). To use 1.13 version of HDF5, add `^hdf5@develop-1.13` (e.g., `$spack install ior+hermes+hdf5 ^hdf5@develop-1.13`).
+  No. To build it with Spack, add `-DHERMES_ENABLE_VFD=ON` into  [ci/hermes/package.py](https://github.com/HDFGroup/hermes/blob/master/ci/hermes/packages/hermes/package.py). 
+
+  To use 1.13 version of HDF5, add `^hdf5@develop-1.13` (e.g., `$spack install ior+hermes+hdf5 ^hdf5@develop-1.13`).
 
 ## Will gortools version 8.0 or above work?
 
