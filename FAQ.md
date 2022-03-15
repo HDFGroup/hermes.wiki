@@ -36,3 +36,7 @@
   * fopen64 / fseeko64
   * O_DIRECT / O_TMPFILE
   * gethostbyname_r
+
+## Can I run Hermes on Chameleon JupyterLab Server?
+
+  No. Installation will fail due to gortools, which occupies too much disk space.
