@@ -40,4 +40,14 @@
 
 ## Can I run Hermes on Chameleon JupyterLab Server?
 
-  No. Installation with Spack will fail due to gortools, which occupies too much disk space. There's no `pip` or `conda` package for Hermes, either.
+  No. Installation with Spack will fail due to gortools, which occupies too much disk space or resource. 
+Unfortunately, there's no `pip` or `conda` package for Hermes that works with the `pip` installation of gortools.
+Here's a typical output from Chameleon JupyterLab command line shell:
+```
+==> Installing gortools-7.7-hh4xx3x44bwbljgawm3lg7idkdh2lw6i
+==> No binary for gortools-7.7-hh4xx3x44bwbljgawm3lg7idkdh2lw6i found: installing from source
+==> Fetching https://github.com/google/or-tools/archive/v7.7.tar.gz
+==> No patches needed for gortools
+==> gortools: Executing phase: 'install'
+./spack/share/spack/setup-env.sh: line 194: 18880 Killed                  spack install gortools@7.7
+```
