@@ -55,4 +55,4 @@ Here's a typical output from Chameleon JupyterLab command line shell:
 
 ## Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?
 
-  `libfabric` is not compiled with `verbs` support. Try `spack install hermes ^libfabric fabrics=rxm,sockets,tcp,udp,verbs`.
+ Such error occurs when `libfabric` is not compiled with `verbs` support. Try `spack install hermes ^libfabric fabrics=rxm,sockets,tcp,udp,verbs`.
