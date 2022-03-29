@@ -5,7 +5,8 @@
 - [Does Spack install HDF5 VFD for Hermes?](#does-spack-install-hdf5-vfd-for-hermes)
 - [Will gortools version 8.0 or above work?](#will-gortools-version-80-or-above-work)
 - [Can I run Hermes on Mac?](#can-i-run-hermes-on-mac)
-- [Can I run Hermes on Chameleon JupyterLab Server?](can-i-run-hermes-on-chameleon-jupyterlab-server)
+- [Can I run Hermes on Chameleon JupyterLab Server?](#can-i-run-hermes-on-chameleon-jupyterlab-server)
+- [Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?](#why-do-i-get-mercury-fatal-error-when-i-use-rpc_protocol--ofiverbs-in-configuration-file)
 
 ## What is the minimum version for GCC?
 
@@ -51,3 +52,7 @@ Here's a typical output from Chameleon JupyterLab command line shell:
 ==> gortools: Executing phase: 'install'
 ./spack/share/spack/setup-env.sh: line 194: 18880 Killed                  spack install gortools@7.7
 ```
+
+## Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?
+
+  `libfabric` is not compiled with `verbs` support. Try `spack install hermes ^libfabric fabrics=rxm,sockets,tcp,udp,verbs`.
