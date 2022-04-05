@@ -17,6 +17,15 @@ This is the code that you need to modify.
 
 If you look at the line 206 `Status result;` in MinimizeIoTimePlacement(), the default value of result is always `HERMES_SUCCESS` as defined in [src/hermes_status.h](https://github.com/HDFGroup/hermes/blob/master/src/hermes_status.h).
 
+The goal is to assemble placement schema for BLOBs.
+```
+for (size_t i {0}; i < num_blobs; ++i) {
+    PlacementSchema schema;
+    // schema will have results from your problem solver.
+    output.push_back(schema);
+  }
+```
+
 ### Steps for replacing OR-Tools-based Problem Solver
 
 1. Replace the header file `#include "ortools/linear_solver/linear_solver.h"`.
