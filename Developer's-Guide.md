@@ -15,3 +15,4 @@ This is the code that you need to modify.
 
 * [src/data_placement_engine.cc](https://github.com/HDFGroup/hermes/blob/master/src/data_placement_engine.cc)
 
+If you look at the line 206 `Status result;` in MinimizeIoTimePlacement(), the default value of result is always `HERMES_SUCCESS` as defined in [src/hermes_status.h](https://github.com/HDFGroup/hermes/blob/master/src/hermes_status.h).
