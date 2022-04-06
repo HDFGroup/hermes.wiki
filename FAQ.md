@@ -3,7 +3,7 @@
 - [What is the minimum version for GCC?](#what-is-the-minimum-version-for-GCC)
 - [Spack installation fails. What should I do?](#spack-installation-fails-what-should-I-do)
 - [Does Spack install HDF5 VFD for Hermes?](#does-spack-install-hdf5-vfd-for-hermes)
-- [Will Google OR-Tools version 8.0 or above work?](#will-gortools-version-80-or-above-work)
+- [Will Google OR-Tools version 8.0 or above work?](#will-google-or-tools-version-80-or-above-work)
 - [Can I run Hermes on Mac?](#can-i-run-hermes-on-mac)
 - [Can I run Hermes on Chameleon JupyterLab Server?](#can-i-run-hermes-on-chameleon-jupyterlab-server)
 - [Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?](#why-do-i-get-mercury-fatal-error-when-i-use-rpc_protocol--ofiverbs-in-configuration-file)
