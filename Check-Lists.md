@@ -9,5 +9,5 @@
 - [ ] The docker containers will be automatically built and pushed to docker hub whenever a new tag is added. Check the CI actions to make sure there were no errors.
 - [ ] Copy/move ideas to the project for the next release
 - [ ] Close and archive the project for the _current_ release
-- [ ] Merge the latest release branch of the wiki into the wiki `master` branch, and create a wiki branch for the next release.
+- [ ] Merge the latest release branch (if one exists) of the wiki into the wiki `master` branch.
 - [ ] Make an announcement in the Hermes topic of the HDF forum.
