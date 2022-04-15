@@ -147,9 +147,7 @@ In most cases, we assume we don't need multi-threading support as we will be emp
 
 # POSIX Adapter
 
-# Unix Adapter
-
-The Unix adapter assumes a paged view of a logical file, a byte vector.
+The POSIX adapter assumes a paged view of a logical file, a byte vector.
 
 What's the relationship between the page size and the pre-defined buffer
 sizes in buffer pools?
