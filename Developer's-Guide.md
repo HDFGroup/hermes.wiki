@@ -1,3 +1,7 @@
+# Adding a new Heremes Adapter
+
+  1. Create a new directory under the `adapter` directory.
+ 
 # Customizing Data Placement Engine
 
   Data Placement Engine (DPE) is the heart of Hermes performance.
