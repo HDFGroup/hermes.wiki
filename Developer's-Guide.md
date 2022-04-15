@@ -1,4 +1,4 @@
-# Adding a new Heremes Adapter
+# Adding a New Adapter
 
   1. Create a new directory under the `adapter` directory.
  
