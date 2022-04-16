@@ -22,6 +22,7 @@
      * mochi-spack-packages/packages/flamestore
      * mochi-spack-packages/packages/py-mochi-tmci
   3. try `spack install or-tools  ^abseil-cpp@20200225.2` if OR-Tools installation fails.
+     * gcc-11.2 can't build abseil-cpp@20200225.2.
 
 ## Does Spack install HDF5 VFD for Hermes?
   
