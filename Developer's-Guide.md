@@ -29,8 +29,16 @@ for (size_t i {0}; i < num_blobs; ++i) {
     output.push_back(schema);
   }
 ```
+## Total Constraints
+
+The `-1` is for Placement Ratio constraint, which iterates 1 less than `num_targets`.
+
+```
+  const size_t total_constraints =
+      num_blobs + (num_targets * constraints_per_target) - 1; 
+```
 
 ### Steps for replacing OR-Tools-based Problem Solver
 
 1. Replace the header file `#include "ortools/linear_solver/linear_solver.h"`.
-
+2. Update CMakeLists.txt files to remove gortools dependendency.
