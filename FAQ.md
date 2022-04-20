@@ -8,7 +8,7 @@
 - [Can I run Hermes on Chameleon JupyterLab Server?](#can-i-run-hermes-on-chameleon-jupyterlab-server)
 - [Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?](#why-do-i-get-mercury-fatal-error-when-i-use-rpc_protocol--ofiverbs-in-configuration-file)
 - [Why doesn't VFD work with HDF5 applications written in C?](#why-doesnt-vfd-work-with-hdf5-applications-written-in-c)
-- [Why does CTest fail for Test #39 hermes_mpiio_adapter_test2_async?]()
+- [Why does CTest fail for Test #39 hermes_mpiio_adapter_test2_async?](#why-does-ctest-fail-for-test-39-hermes_mpiio_adapter_test2_async)
 
 ## What is the minimum version for GCC?
 
