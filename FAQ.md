@@ -7,7 +7,6 @@
 - [Can I run Hermes on Mac?](#can-i-run-hermes-on-mac)
 - [Can I run Hermes on Chameleon JupyterLab Server?](#can-i-run-hermes-on-chameleon-jupyterlab-server)
 - [Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?](#why-do-i-get-mercury-fatal-error-when-i-use-rpc_protocol--ofiverbs-in-configuration-file)
-- [Why doesn't VFD work with HDF5 applications written in C?](#why-doesnt-vfd-work-with-hdf5-applications-written-in-c)
 - [Why does CTest fail for Test #39 hermes_mpiio_adapter_test2_async?](#why-does-ctest-fail-for-test-39-hermes_mpiio_adapter_test2_async)
 
 ## What is the minimum version for GCC?
@@ -60,10 +59,6 @@ Here's a typical output from Chameleon JupyterLab command line shell:
 ## Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?
 
  Such error occurs when `libfabric` is not compiled with `verbs` support. Try `spack install hermes ^libfabric fabrics=rxm,sockets,tcp,udp,verbs`.
-
-## Why doesn't VFD work with HDF5 applications written in C?
-
-  We can't use `H5dont_atexit` because it must be the first HDF5 API call in the application. By the time we get to our VFD, it is too late. A temporary workaround is to set the environment variable `GLOG_minloglevel=2`. This will skip logging messages less severe than ERROR, and avoid the code paths that cause the reading of a deleted object. See issue [#385](https://github.com/HDFGroup/hermes/issues/385) for the details.
 
 ## Why does CTest fail for Test #39 hermes_mpiio_adapter_test2_async?
 
