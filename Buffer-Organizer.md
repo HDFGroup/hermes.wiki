@@ -227,3 +227,15 @@ The period can be controlled by a configuration variable.
 ### BO Eviction Flow
 
 [[/images/bo_evict.png]]
+
+## Ideas
+
+* An importance score of 0 could be the signal to flush a `Blob` to the PFS.
+* `StageIn` and `StageOut` APIs
+* Reverse "gravity" for read heavy workloads. `Blobs` trickle up to higher tiers.
+* Explicitly maintain Target capacity thresholds.
+* Introduce horizontal movement if Topology threshold is exceeded.
+
+## Experiments
+
+* Test the difference between flushing tier by tier vs skipping tiers. For example, a `Blob` moving from RAM to burst buffer could go through NVMe as an intermediate tier, or skip it altogether.
