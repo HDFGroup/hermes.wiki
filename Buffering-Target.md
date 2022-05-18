@@ -38,6 +38,10 @@ defined based on the characteristics of the underlying targets.
 
 -----
 
+## User View
+
+Buffering targets are exposed in the [[Hermes Configuration]] file as the variables `num_targets` and `num_devices`. Currently, the number of targets must equal the number of devices.
+
 ## Goals
 
   - Provide a way for the DPE to operate on a reduced (or custom) set of
