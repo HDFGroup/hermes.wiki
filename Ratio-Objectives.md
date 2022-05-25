@@ -5,9 +5,7 @@ Edition](https://www.wiley.com/en-us/Model+Building+in+Mathematical+Programming%
 
 In some applications, the following non-linear objective arises:
 
-```math
-\mathrm{Maximize\; (or\; Minimize)}\;\;\;\; \frac{\sum_j a_jx_j}{\sum_j b_jx_j}.
-```
+$$\mathrm{Maximize\; (or\; Minimize)}\;\;\;\; \frac{\sum_j a_jx_j}{\sum_j b_jx_j}.$$
 
 Rather surprisingly, the resultant model can be converted into a linear
 programming form by the following transformations.
