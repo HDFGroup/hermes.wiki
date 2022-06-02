@@ -48,7 +48,7 @@ with the following characteristics:
         implement policies and facilitate
         data placement decisions. Speculative data
         placement for read operations is also known as
-        [prefetching](/Prefetcher).
+        [prefetching](./Prefetcher).
       - These strategies work with (dynamic) sets of [buffering
         target](Buffering-Target)s and are applicable more
         broadly.
