@@ -11,7 +11,7 @@ It predicts the next BLOBs to get and place them in a queue.
 * Importance: Use the importance score set by user.
 
 For example, smaller size BLOB will require the fewer number of target buffers and can be prefetched with higher precedence.
-See [BLOB scoring](https://github.com/HDFGroup/hermes/wiki/Buffer-Organizer#blob-scoring).
+See also [BLOB scoring](https://github.com/HDFGroup/hermes/wiki/Buffer-Organizer#blob-scoring).
 
 ## Alogirthms - when to prefetch
 
