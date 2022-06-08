@@ -44,7 +44,7 @@ The goal of the `BufferOrganizer` is to ensure that each `Blob`'s access score i
 
 ## Ideas
 
-* If a `Blob`'s `Bucket` has a reference count of 0 (i.e., no process has an open handle to the `Bucket`) then the importance score should be 0. The score is only calculated once at least one process open's the `Bucket`.
+* If a `Blob`'s `Bucket` has a reference count of 0 (i.e., no process has an open handle to the `Bucket`) then the importance score should be 0. The score is only calculated once at least one process opens the `Bucket`.
 
 ## Operations
 
