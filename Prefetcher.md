@@ -15,4 +15,4 @@ See [BLOB scoring](https://github.com/HDFGroup/hermes/wiki/Buffer-Organizer#blob
 
 ## Alogirthms - when to prefetch
 
-* vBucket::Get() API call will trigger Prefetcher if and only if the vBucket has the prefetching `Trait`.
+* vBucket::Get() API call will trigger `Prefetcher` if and only if the vBucket has the prefetching `Trait`.
