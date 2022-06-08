@@ -36,7 +36,7 @@ This is a real number in the range [0, 1] where 0 represents a `Blob` with the s
 #### Variables that contribute to the access score
 
 * Bandwidth of the tiers that contain the `Blob`'s `Buffer`s.
-* The `Blob` distribution (is all the data in a single `Buffer`, or is it spread out among multiple `Buffer`s on multiple nodes?).
+* The `Blob` distribution (i.e., is all the data in a single `Buffer`, or is it spread out among multiple `Buffer`s on multiple nodes?).
 
 ### How the scores are used
 
