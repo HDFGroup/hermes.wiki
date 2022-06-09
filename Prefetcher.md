@@ -21,3 +21,10 @@ See also [BLOB scoring](https://github.com/HDFGroup/hermes/wiki/Buffer-Organizer
 
 * What will be the configuration settings in *hermes.conf* for prefetch options?
 * Can Hermes snapshot buffers and prefetch them after crash?
+* What does 11/12 mean?
+```
+#define HERMES_PERSIST_TRAIT 11
+#define HERMES_ORDER_TRAIT 12
+```
+
+
