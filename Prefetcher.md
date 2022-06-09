@@ -13,7 +13,7 @@ It predicts the next BLOBs to get and place them in a queue.
 For example, smaller size BLOB will require the fewer number of target buffers and can be prefetched with higher precedence.
 See also [BLOB scoring](https://github.com/HDFGroup/hermes/wiki/Buffer-Organizer#blob-scoring).
 
-## Alogirthms - when to prefetch
+## Algorithms - when to prefetch
 
 * vBucket::Get() API call will trigger `Prefetcher` if and only if the vBucket has the prefetching `Trait`.
 
