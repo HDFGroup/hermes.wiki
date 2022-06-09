@@ -16,3 +16,8 @@ See also [BLOB scoring](https://github.com/HDFGroup/hermes/wiki/Buffer-Organizer
 ## Alogirthms - when to prefetch
 
 * vBucket::Get() API call will trigger `Prefetcher` if and only if the vBucket has the prefetching `Trait`.
+
+## Questions
+
+* What will be the configuration settings in *hermes.conf* for prefetch options?
+* Can Hermes snapshot buffers and prefetch them after crash?
