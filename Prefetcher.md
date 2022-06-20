@@ -2,6 +2,9 @@
 
   Prefetcher promotes the BLOBs in Hermes to improve the I/O performance.
 It predicts the next BLOBs to get and place them in a queue.
+Prefetcher is not same as Stage-In/Stage-Out.
+Prefetcher is within Hermes.
+Stage-In/Stage-Out is data transfer between Hermes and other system.
 
 ## Algorithms - what to prefetch
 
