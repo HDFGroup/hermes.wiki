@@ -8,6 +8,15 @@ set(API_TESTS dpe_optimization_test dpe_random_test
     dpe_roundrobin_test end_to_end_test vbucket_test trait_order)
 ```  
 
+## Debugging Test Code
+
+  Insert `LOG(INFO) << "debug message for var=" << var;` or use `std::cerr << "temporary debug message" <<std::endl;`.
+Then, run a specific test to debug.
+```
+ctest --verbose -I 13,13
+```
+
+
 # Adding a New Adapter
 
   1. Create a new directory under the `adapter` directory.
@@ -17,13 +26,13 @@ set(API_TESTS dpe_optimization_test dpe_random_test
   Data Placement Engine (DPE) is the heart of Hermes performance.
 Developers may want to replace the default engine using different optimization algorithms.
 
-## Codes for testing DPE
+## Codes for Testing DPE
 
 You can quickly check how DPE is tested.
 
 * [test/dpe_optimization_test.cc](https://github.com/HDFGroup/hermes/blob/master/test/dpe_optimization_test.cc)
 
-## Codes for calling Problem Solver
+## Codes for Calling Problem Solver
 
 This is the code that you need to modify.
 
@@ -48,7 +57,7 @@ The `-1` is for Placement Ratio constraint, which iterates 1 less than `num_targ
       num_blobs + (num_targets * constraints_per_target) - 1; 
 ```
 
-### Steps for replacing OR-Tools-based Problem Solver
+### Steps for Replacing OR-Tools-based Problem Solver
 
 1. Replace the header file `#include "ortools/linear_solver/linear_solver.h"`.
 2. Update CMakeLists.txt files to remove gortools dependendency.
