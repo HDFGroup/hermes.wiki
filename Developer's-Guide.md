@@ -1,3 +1,13 @@
+# Adding a New Test
+## API Test
+
+ Update `test/CMakeLists.txt` with your new .cc test code name. 
+For example, if you add `trait_order.cc`, add `trait_order` as follows:
+```
+set(API_TESTS dpe_optimization_test dpe_random_test
+    dpe_roundrobin_test end_to_end_test vbucket_test trait_order)
+```  
+
 # Adding a New Adapter
 
   1. Create a new directory under the `adapter` directory.
