@@ -1,4 +1,6 @@
 # Adding a New Test
+
+
 ## API Test
 
  Update `test/CMakeLists.txt` with your new .cc test code name. 
@@ -9,6 +11,12 @@ set(API_TESTS dpe_optimization_test dpe_random_test
 ```  
 
 ## Debugging Test Code
+
+  First, make sure that you build testing codes with **Debug** option.
+
+```
+cmake .. -DCMAKE_BUILD_TYPE=Debug
+```
 
   Insert `LOG(INFO) << "debug message for var=" << var;` or use `std::cerr << "temporary debug message" <<std::endl;`.
 Then, run a specific test to debug.
