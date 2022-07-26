@@ -1,3 +1,7 @@
+# Changing Catch2 Version
+  Update `ci/install_deps.sh`, `test/catch_config.h`, and `adapter/test/catch_config.h`. 
+See this [pull request](https://github.com/HDFGroup/hermes/pull/437) for an example.
+
 # Adding a New Test
 
 
