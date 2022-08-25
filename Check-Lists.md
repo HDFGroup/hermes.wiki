@@ -10,3 +10,4 @@
 - [ ] Close and archive the project for the _current_ release
 - [ ] Merge the latest release branch (if one exists) of the wiki into the wiki `master` branch.
 - [ ] Make an announcement in the Hermes topic of the HDF forum.
+- [ ] Send Lori a note for the next HDF5 newsletter.
