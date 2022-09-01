@@ -73,3 +73,7 @@ The `-1` is for Placement Ratio constraint, which iterates 1 less than `num_targ
 
 1. Replace the header file `#include "ortools/linear_solver/linear_solver.h"`.
 2. Update CMakeLists.txt files to remove gortools dependendency.
+
+# GLOG VLOG(1)
+
+Use `export GLOG_v=7' to see the message that VLOG(1) generates.
