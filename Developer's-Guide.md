@@ -30,7 +30,7 @@ ctest --verbose -I 13,13
 
 ## GLOG VLOG(1)
 
-Use `export GLOG_v=7` to see the message that VLOG(1) generates.
+Use `export GLOG_v=1` to see the message that `VLOG(1)` generates. Change 1 to level *n* for `VLOG(n)` message.
 
 # Adding a New Adapter
 
