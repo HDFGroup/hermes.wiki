@@ -5,6 +5,7 @@
 - [Does Spack install HDF5 VFD for Hermes?](#does-spack-install-hdf5-vfd-for-hermes)
 - [Will Google OR-Tools version 8.0 or above work?](#will-google-or-tools-version-80-or-above-work)
 - [Can I run Hermes on Mac?](#can-i-run-hermes-on-mac)
+- [Does Hermes run on Linux only?](#does-hermes-run-on-linux-only)
 - [Can I run Hermes on Chameleon JupyterLab Server?](#can-i-run-hermes-on-chameleon-jupyterlab-server)
 - [Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?](#why-do-i-get-mercury-fatal-error-when-i-use-rpc_protocol--ofiverbs-in-configuration-file)
 - [Why does CTest fail for Test #39 hermes_mpiio_adapter_test2_async?](#why-does-ctest-fail-for-test-39-hermes_mpiio_adapter_test2_async)
@@ -41,6 +42,20 @@
   * fopen64 / fseeko64
   * O_DIRECT / O_TMPFILE
   * gethostbyname_r
+
+## Does Hermes run on Linux only?
+
+  Yes. Hermes uses the fixed `/proc` code:
+```
+inline std::string GetFilenameFromFD(int fd) {
+  char proclnk[kMaxPathLen];
+  char filename[kMaxPathLen];
+  snprintf(proclnk, kMaxPathLen, "/proc/self/fd/%d", fd);
+  size_t r = readlink(proclnk, filename, kMaxPathLen);
+  filename[r] = '\0';
+  return filename;
+}
+```
 
 ## Can I run Hermes on Chameleon JupyterLab Server?
 
