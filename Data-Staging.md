@@ -1,6 +1,10 @@
 Stage-in is the ability to load **external** datasets into Hermes.
 Stage-out is the ability export data out of Hermes. 
 
+# Use Case
+
+HPC high-performance storage resources are being severely underutilized. To incentivize users to provision these resources, job schedulers will provide the ability to load their datasets into Hermes **before** the job starts. This makes the time it takes for a user to execute their job significantly lower, saving them credits.
+
 # Current Status
 
 Currently, stage-in and stage-out can be applied to POSIX files. The ability to stage-in and stage-out HDF5 datasets (as opposed to the entire HDF5 file) is currently under development. Stage-in/stage-out can be used to load directories, specific files, or fractions of files into Hermes to be processed by the application. 
