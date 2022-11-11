@@ -7,7 +7,8 @@ HPC high-performance storage resources are being severely underutilized. To ince
 
 # Current Status
 
-Currently, stage-in and stage-out can be applied to POSIX files. The ability to stage-in and stage-out HDF5 datasets (as opposed to the entire HDF5 file) is currently under development. Stage-in/stage-out can be used to load directories, specific files, or fractions of files into Hermes to be processed by the application. 
+Currently, stage-in and stage-out can be applied to POSIX files. Stage-in/stage-out can be used to load directories, specific files, or fractions of files into Hermes to be processed by the application.
+Note: The ability to stage-in and stage-out HDF5 datasets (as opposed to the entire HDF5 file) is currently under development.
 
 # Utility Script
 
