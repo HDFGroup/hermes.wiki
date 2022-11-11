@@ -1,4 +1,5 @@
-Stage-in is the ability to load **external** datasets into Hermes and export out of Hermes. 
+Stage-in is the ability to load **external** datasets into Hermes.
+Stage-out is the ability export data out of Hermes. 
 
 # Current Status
 
@@ -6,7 +7,7 @@ Currently, stage-in and stage-out can be applied to POSIX files. The ability to 
 
 # Utility Script
 
-The stage-in utility script provides the following API:
+The stage-in / stage-out utility scripts provide the following API:
 ```bash
 ./stage-in [url] [offset] [size] [dpe]
 ./stage-out [url]
