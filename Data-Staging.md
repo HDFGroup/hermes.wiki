@@ -27,7 +27,14 @@ mpirun -n 4 ior -w -k -b 1048576 -o /tmp/hi.txt
 # Stage-in the entire 4GB file
 mpirun -n 4 ${HERMES_INSTALL}/stage_in /tmp/hi.txt 0 0 kRoundRobin
 # Read the 4GB file in IOR
-mpirun -n 4 -genv HERMES_CONF=${HERMES_CONF} ior -r -b 1048576 -o /tmp/hi.txt
+mpirun -n 4 
+-genv HERMES_CONF=${HERMES_CONF} 
+-genv LD_PRELOAD "${HERMES_INSTALL}/libhermes_posix.so" \
+-genv HERMES_STOP_DAEMON 0 \
+-genv ADAPTER_MODE WORKFLOW \
+-genv HERMES_CLIENT 1 \
+-genv HERMES_PAGE_SIZE 1048576 \
+ior -r -b 1048576 -o /tmp/hi.txt
 # Stage the file back out
 mpirun -n 4 ${HERMES_INSTALL/stage_out /tmp/hi.txt
 ```
