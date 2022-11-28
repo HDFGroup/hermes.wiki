@@ -3,7 +3,7 @@ Stage-out is the ability export data out of Hermes.
 
 # Use Case
 
-Data staging is frequently used by Data Warehouses for the extract-transform-load process. The data staging area is used for transforming and cleaning large datasets before moving them into the warehouse.
+Data staging is frequently used by Data Warehouses for the extract-transform-load process. The data staging area is used for transforming and cleaning large datasets before moving them into the warehouse. We also apply data staging to workflows to enable various transformations over the same data before finally persisting to the warehouse.
 
 # Current Status
 
@@ -17,7 +17,7 @@ The stage-in / stage-out utility scripts provide the following API:
 ./stage-in [url] [offset] [size] [dpe]
 ./stage-out [url]
 ```
-The [url] parameter for now is just a POSIX path (e.g., "/home/user/hi.txt"). When [size] is 0, the size of the file will be determine automatically. In the future, this parameter could represent an HDF5 dataset using a different schema (e.g., "hdf5::/[dataset-group1]/[dataset-name1]").
+The [url] parameter for now is just a POSIX path (e.g., "/home/user/hi.txt"). When [size] is 0, the size of the file will be determined automatically. In the future, this parameter could represent an HDF5 dataset using a different schema (e.g., "hdf5::/[dataset-group1]/[dataset-name1]").
 
 An example of a typical stage-in / stage-out workflow is as follows:
 ```bash
