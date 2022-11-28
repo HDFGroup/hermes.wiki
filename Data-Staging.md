@@ -21,9 +21,10 @@ The [url] parameter for now is just a POSIX path (e.g., "/home/user/hi.txt"). Wh
 
 An example of a typical stage-in / stage-out workflow is as follows:
 ```bash
-mpirun -n 1 ${HERMES_INSTALL}/hermes_daemon
 # Create a 4GB file (1GB / proc)
 mpirun -n 4 ior -w -k -b 1048576 -o /tmp/hi.txt
+# Start the Hermes Daemon
+mpirun -n 1 ${HERMES_INSTALL}/hermes_daemon
 # Stage-in the entire 4GB file
 mpirun -n 4 ${HERMES_INSTALL}/stage_in /tmp/hi.txt 0 0 kRoundRobin
 # Read the 4GB file in IOR
