@@ -3,7 +3,8 @@ Stage-out is the ability export data out of Hermes.
 
 # Use Case
 
-Data staging is frequently used by Data Warehouses for the extract-transform-load process. The data staging area is used for transforming and cleaning large datasets before moving them into the warehouse. We also apply data staging to workflows to enable various transformations over the same data before finally persisting to the warehouse.
+Data Staging is frequently used for extracting information from large datasets during scientific simulations and workflows.
+This approach shifts the burden of synchronization, aggregation, validation, cleaning, and processing from the PFS and main memory to the high-performance staging area. I/O stalls are reduced by overlapping compute phases with asynchronous I/O, utilizing the high-performance compute network, and leveraging storage tiering.
 
 # Current Status
 
