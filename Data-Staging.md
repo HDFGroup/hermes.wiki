@@ -3,7 +3,7 @@ Stage-out is the ability export data out of Hermes.
 
 # Use Case
 
-HPC high-performance storage resources are being severely underutilized. To incentivize users to provision these resources, job schedulers will provide the ability to load their datasets into Hermes **before** the job starts. This makes the time it takes for a user to execute their job significantly lower, saving them credits.
+Data staging is frequently used by Data Warehouses for the extract-transform-load process. The data staging area is used for transforming and cleaning large datasets before moving them into the warehouse.
 
 # Current Status
 
