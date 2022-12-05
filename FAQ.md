@@ -84,4 +84,4 @@ Here's a typical output from Chameleon JupyterLab command line shell:
 
   The MPI-IO adapter only supports MPICH. 
 Use `spack install mpi ^mpich` to install mpi.
-Load it with 'spack load mpi`.
+Load it with `spack load mpi`.
