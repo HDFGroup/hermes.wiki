@@ -9,6 +9,7 @@
 - [Can I run Hermes on Chameleon JupyterLab Server?](#can-i-run-hermes-on-chameleon-jupyterlab-server)
 - [Why do I get `mercury->fatal` error when I use `rpc_protocol = "ofi+verbs";` in configuration file?](#why-do-i-get-mercury-fatal-error-when-i-use-rpc_protocol--ofiverbs-in-configuration-file)
 - [Why does CTest fail for Test #39 hermes_mpiio_adapter_test2_async?](#why-does-ctest-fail-for-test-39-hermes_mpiio_adapter_test2_async)
+- [Why does MPI Adapter fail to compile?](https://github.com/HDFGroup/hermes/wiki/FAQ/_edit#why-does-mpi-adapter-fail-to-compile)
 
 ## What is the minimum version for GCC?
 
@@ -78,3 +79,9 @@ Here's a typical output from Chameleon JupyterLab command line shell:
 ## Why does CTest fail for Test #39 hermes_mpiio_adapter_test2_async?
 
   We don't know yet. It fails randomly 1 out of 10.
+
+## Why does MPI Adapter fail to compile?
+
+  The MPI-IO adapter only supports MPICH. 
+Use `spack install mpi ^mpich` to install mpi.
+Load it with 'spack load mpi`.
