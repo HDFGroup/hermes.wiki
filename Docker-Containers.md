@@ -1,3 +1,13 @@
+# Quick Start
+
+```
+docker pull hdfgroup/hermes
+docker run -it hdfgroup/hermes bash
+hermes@6bcfd7679b0a:~$ stage_in
+```
+
+# Dockerfiles
+
 There are three Dockerfiles at the top level of the Hermes repository. Three Docker images built from [these Dockerfiles](https://github.com/HDFGroup/hermes/tree/master/docker) are available on [Docker Hub](https://hub.docker.com/r/hdfgroup/hermes):
 - [`hdfgroup/hermes:latest`](https://hub.docker.com/repository/docker/hdfgroup/hermes) - Hermes pre-built & ready to go
 - [`hdfgroup/hermes-dev:latest`](https://hub.docker.com/repository/docker/hdfgroup/hermes-dev) - For Hermes developers; it clones Hermes repo.
