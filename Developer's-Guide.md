@@ -1,6 +1,6 @@
 # Preparing Pull Request
 
-  Please run these two stops and remove all warnings.
+  Please run these two steps and remove all warnings.
 ```
 make dox
 make lint
