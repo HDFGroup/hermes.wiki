@@ -2,7 +2,7 @@
 
 ```
 docker pull hdfgroup/hermes
-docker run -it hdfgroup/hermes bash
+docker run -it hdfgroup/hermes
 hermes@6bcfd7679b0a:~$ stage_in
 Usage: mpirun -n [nprocs] ./stage_in [url] [offset] [size] [dpe]
 ```
