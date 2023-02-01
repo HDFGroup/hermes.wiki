@@ -1,9 +1,10 @@
-# Quick Start
+# Quick Start Guide
 
 ```
 docker pull hdfgroup/hermes
 docker run -it hdfgroup/hermes bash
 hermes@6bcfd7679b0a:~$ stage_in
+Usage: mpirun -n [nprocs] ./stage_in [url] [offset] [size] [dpe]
 ```
 
 # Dockerfiles
@@ -23,6 +24,7 @@ docker run --rm -it -v <host mount point1>:<container mount point1> \
 
 **Developers:** Do a `git pull` and update the Git remotes if you want to keep your changes!
 
+# For Emacs Users
 ![Emacs](https://img.shields.io/badge/Emacs-%237F5AB6.svg?&style=for-the-badge&logo=gnu-emacs&logoColor=white)
 
 Editing files in a running container in Emacs (running on a host) is rather convenient with [Tramp](https://www.emacswiki.org/emacs/TrampAndDocker) and [`docker-tramp.el`](https://github.com/emacs-pe/docker-tramp.el). For example:
