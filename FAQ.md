@@ -32,7 +32,7 @@
 
   To use the latest 1.13 development version of HDF5, add `^hdf5@develop-1.13` (e.g., `$spack install hermes+vfd ^hdf5@develop-1.13`).
 
-## Will Google OR-Tools version 8.0 or above work?
+## Will Google OR-Tools version 8.0 or above work for the old (< 0.8) Hermes?
 
   No. See [why](https://github.com/HDFGroup/hermes/issues/323). The `gortools` Spack package is a special package that runs a [custom Makefile](https://github.com/google/or-tools/blob/v7.7/makefiles/Makefile.third_party.unix.mk). The package is not part of the official Spack, either.
 
@@ -43,6 +43,7 @@
   * fopen64 / fseeko64
   * O_DIRECT / O_TMPFILE
   * gethostbyname_r
+  * _STAT_VER
 
 ## Does Hermes run on Linux only?
 
