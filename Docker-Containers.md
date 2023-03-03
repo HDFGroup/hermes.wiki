@@ -6,6 +6,7 @@ docker run -it hdfgroup/hermes
 hermes@6bcfd7679b0a:~$ stage_in
 Usage: mpirun -n [nprocs] ./stage_in [url] [offset] [size] [dpe]
 ```
+CAUTION: The image from DockerHub may throw **Illegal Instruction** for Spack-installed binaries.
 
 # Dockerfiles
 
