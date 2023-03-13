@@ -4,7 +4,7 @@ Tags enable users to semantically define associations between blobs and provide 
 
 # The tagging API
 
-The tag API supports the ability to tag and untag a blob. There are two general use cases of tags: locating related blobs, and defining a set of operations to perform on a blob. In the below example, we show how to use tags to locate blobs. We discuss the use of tagging for operating on blobs.
+The tag API supports the ability to tag and untag a blob. There are two general use cases of tags: locating related blobs, and defining a set of operations to perform on a blob. In the below example, we show how to use tags to locate blobs. We discuss the use of tagging for operating on blobs through the use of Traits.
 
 ```c++
 int main() {
