@@ -1,10 +1,15 @@
-# Preparing Pull Request
+# Preparing Pull Request (PR)
 
   Please run these two steps and remove all warnings.
 ```
 make dox
 make lint
 ```
+
+## PR Check Failure
+
+  GitHub Actions for PR check may fail because it uses a Spack cache.
+PR check works best when it doesn't bring any cache.
 
 # Changing Catch2 Version
   Update `ci/install_deps.sh`, `test/catch_config.h`, and `adapter/test/catch_config.h`. 
