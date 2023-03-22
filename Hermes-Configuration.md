@@ -1,4 +1,5 @@
 A sample configuration can be found [here](https://github.com/HDFGroup/hermes/blob/master/test/data/hermes.yaml).
+You can test it with `ctest -I 8,8`.
 
 We also provide Hermes configurations we use with a few systems to which you
 might have access:
