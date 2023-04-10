@@ -15,7 +15,7 @@ https://drive.google.com/file/d/1wUl6hmrWiqr2FJnnTglaHoyn14mFqmHh/view?usp=share
 
 After benchmarking the individual storage, we benchmarked Hermes with each configuration. We used a 40GB total dataset size, and 12 ranks. 
 
-![](https://drive.google.com/file/d/1DNKK9TsAoatZa7g9xEMAwIbTXfl_n18v/view?usp=share_link)
+![image](https://drive.google.com/file/d/1DNKK9TsAoatZa7g9xEMAwIbTXfl_n18v/view?usp=share_link)
 
 This experiment was conducted on the Ares cluster at IIT. The script for this experiment is located [here](https://github.com/lukemartinlogan/hermes_scripts/blob/master/ares/ior_write_tiered.sh)
 
