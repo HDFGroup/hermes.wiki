@@ -1,33 +1,65 @@
 # Prefetcher
 
-  Prefetcher promotes the BLOBs in Hermes to improve the I/O performance.
-It predicts the next BLOBs to get and place them in a queue.
-Prefetcher is not same as Stage-In/Stage-Out.
-Prefetcher is within Hermes.
-Stage-In/Stage-Out is data transfer between Hermes and other system.
+The objective of the **Prefetcher** is to promote and demote content which is
+expected to be used in the near future or frequently. The prefetcher only
+applies to data which is already staged within Hermes. In order to activate
+prefetching, a Prefetcher Trait can be attached to a Tag (or Bucket)
+to indicate that prefetching should be enabled and which kind of prefetching
+should be applied.
 
-## Algorithms - what to prefetch
+# Usage
 
-* Size: Determine the size of a BLOB. 
-* Frequency: Count the number of times a BLOB has been read since its creation.
-* Recency: Calculate the interval between the present and the last access time of a BLOB.
-* Importance: Use the importance score set by user.
+To enable prefetching, attach the Prefetcher trait to a tag (or Bucket).
+In this example, we attach a DeterministicPrefetcherTrait to the
+SimulationBucket, which represents the data for the simulation workload.
 
-For example, smaller size BLOB will require the fewer number of target buffers and can be prefetched with higher precedence.
-See also [BLOB scoring](https://github.com/HDFGroup/hermes/wiki/Buffer-Organizer#blob-scoring).
-
-## Algorithms - when to prefetch
-
-* vBucket::Get() API call will trigger `Prefetcher` if and only if the vBucket has the prefetching `Trait`.
-
-## Questions
-
-* What will be the configuration settings in *hermes.conf* for prefetch options?
-* Can Hermes snapshot buffers and prefetch them after crash?
-* What does 11/12 mean?
-```
-#define HERMES_PERSIST_TRAIT 11
-#define HERMES_ORDER_TRAIT 12
+```cpp
+TagId bkt_id = HERMES->GetBucketId("SimulationBucket")
+TraitId trait_id = HERMES->GetTraitId("DeterministicPrefetcherTrait");
+HERMES->AttachTrait(trait_id, bkt_id);
 ```
 
+# Application Tracing
 
+In order to support prefetching, we implement a tracing system within Hermes.
+The tracer is called for every Put and Get operation within Hermes. It stores
+the information called for the Put or Get internally within a multiple-producer
+single-consumer (MPSC) shared-memory queue, which is asynchronously digested
+by the prefetcher.
+
+The tracer collects the following information:
+1. Operation (Put or Get)
+2. Blob Id
+3. Bucket Id
+4. Blob Size
+5. Timestamp (from program start)
+6. Rank (if MPI)
+
+In the binary file, we store the following information:
+1. Operation (Put or Get)
+2. Blob Name (64-bit Hash)
+3. Bucket Name (64-bit Hash)
+4. Blob Size (64-bit)
+5. Timestamp (from program start)
+6. Rank (if MPI)
+
+Note, we store hashes of Blob Name and Bucket Name to reduce the space
+complexity of the binary log file. There is no need to know the full file name,
+and the hashes will likely be unique enough. Note, we use the Blob Name
+and Bucket Name in the binary log output file instead of Blob Id and Bucket Id.
+This is because the IDs can change between application runs, whereas names
+will be consistent.
+
+# Deterministic Prefetcher
+
+Currently, we implement the deterministic prefetcher. Many applications exhibit
+completely deterministic I/O patterns. Deep Learning applications for example
+will have the same I/O pattern when the randomness seed is fixed and all other
+paramters remain the same. Many HPC workloads are executed repeatedly with the
+same parameters for reasons such as reproducability. This prefetcher assumes
+that the user will supply an I/O trace log.
+
+# Future Work
+
+1. Live Prefetcher: Use some sort of short-term memory models to ensure that
+data to a bucket
