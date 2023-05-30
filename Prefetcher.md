@@ -7,7 +7,11 @@ prefetching, a Prefetcher Trait can be attached to a Tag (or Bucket)
 to indicate that prefetching should be enabled and which kind of prefetching
 should be applied.
 
-# Usage
+# Usage (Configuration)
+
+To enable prefetching with configuration.
+
+# Usage (C++)
 
 To enable prefetching, attach the Prefetcher trait to a tag (or Bucket).
 In this example, we attach a DeterministicPrefetcherTrait to the
@@ -50,7 +54,7 @@ and Bucket Name in the binary log output file instead of Blob Id and Bucket Id.
 This is because the IDs can change between application runs, whereas names
 will be consistent.
 
-# Deterministic Prefetcher
+# Apriori Prefetcher
 
 Currently, we implement the deterministic prefetcher. Many applications exhibit
 completely deterministic I/O patterns. Deep Learning applications for example

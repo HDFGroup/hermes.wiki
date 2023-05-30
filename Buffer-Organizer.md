@@ -25,8 +25,6 @@ The importance score is a real number in the range [0, 1] where 0 represents a `
 * Blob Name
 * Recency of Blob access
 * Frequency of Blob access
-* Reference count of the Blob's `Bucket` (how processes currently have the `Bucket` open).
-* Number of times the Blob was linked to a `VBucket`
 * User-supplied priority (this is only a hint, not a guarantee).
 
 ### Access Score
@@ -83,26 +81,6 @@ location (could even be swap space).
   - DPE?
   - BO?
 
-## Swap Target
-
-When `GetBuffers` fails (because constraints can't be met or we are out
-of buffering space), we send blobs to **Swap Space**. We reserve a
-special **Buffering Target** for this purpose called the **Swap
-Target**. This special target is never considered by a DPE as a
-buffering target. It is only meant as a "dumping ground" for blobs that
-don't fit in our buffering space. It will usually be backed by a
-parallel file system, but could also be backed by AWS, or any other
-storage. From an API perspective, a blob in swap space is no different
-from a blob elsewhere in the hierarchy. You can **Get** it, ask for its
-metadata, **Delete** it, etc.
-
-### PFS Swap Target Assumptions
-
-  - For now we'll assume that the swap target is backed by a parallel
-    file system.
-  - We'll keep one swap file per node, assuming we stick with one buffer
-    organizer per node.
-
 #### Single shared file pros
 
   - Could theoretically reap performance benefits of collective IO
@@ -125,13 +103,6 @@ metadata, **Delete** it, etc.
       - Filter all swap traffic through the buffer organizer
       - Synchronize all access to the file
   - Won't overload the metadata servers as bad as file per rank.
-
-#### Do we go through the BPM? (No)
-
-  - \+ Can reuse a lot of code paths.
-  - \- Have to decide sizes ahead of time.
-  - \- Cuts into our RAM.
-  - \- Might run out of buffers.
 
 ## Triggers
 
@@ -216,17 +187,17 @@ The period can be controlled by a configuration variable.
   - Bound to a **processing element** (CPU core or hyperthread), and
     shouldn't be oversubscribed.
 
-[[/images/bo.png]]
+![](/images/bo.png)
 
 ## Example Flows
 
 ### Hot Put
 
-[[/images/hot_put.png]]
+![](/images/hot_put.png)
 
 ### BO Eviction Flow
 
-[[/images/bo_evict.png]]
+![](/images/bo_evict.png)
 
 ## Ideas
 
