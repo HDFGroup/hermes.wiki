@@ -37,12 +37,6 @@ The unique field is a 64-bit integer which is atomically incremented every time
 the program creates a new metadata object. 64-bit is large enough that the
 program should never be able to use all 2^64 combos.
 
-
-
-This trades space for speed, but we could easily combine all three maps
-into one if we decide that space efficiency is more important than
-speed.
-
 ## Storage Method
 
 ## Maps and ID Lists

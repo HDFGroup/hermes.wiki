@@ -13,14 +13,19 @@ To enable prefetching with configuration.
 
 # Usage (C++)
 
-To enable prefetching, attach the Prefetcher trait to a tag (or Bucket).
-In this example, we attach a DeterministicPrefetcherTrait to the
-SimulationBucket, which represents the data for the simulation workload.
+To enable prefetching, attach the Prefetcher trait to a tag (e.g., Bucket).
+In this example, we attach the PrefetcherTrait with the kApriori prefetcher
+constant to the SimulationBucket, which represents the data for
+the simulation workload.
 
 ```cpp
-TagId bkt_id = HERMES->GetBucketId("SimulationBucket")
-TraitId trait_id = HERMES->GetTraitId("DeterministicPrefetcherTrait");
-HERMES->AttachTrait(trait_id, bkt_id);
+auto bkt = HERMES->GetBucket("SimulationBucket");
+TagId bkt_id = bkt.GetId();
+hermes::TraitId apriori_trait =
+    HERMES->RegisterTrait<hermes::PrefetcherTrait>(
+      "apriori", hermes::PrefetcherType::kApriori);
+TraitId trait_id = HERMES->GetTraitId("apriori");
+bkt.AttachTrait(apriori_trait);
 ```
 
 # Application Tracing
@@ -47,23 +52,20 @@ In the binary file, we store the following information:
 5. Timestamp (from program start)
 6. Rank (if MPI)
 
-Note, we store hashes of Blob Name and Bucket Name to reduce the space
-complexity of the binary log file. There is no need to know the full file name,
-and the hashes will likely be unique enough. Note, we use the Blob Name
-and Bucket Name in the binary log output file instead of Blob Id and Bucket Id.
-This is because the IDs can change between application runs, whereas names
-will be consistent.
+The trace can be analyzed live within the prefetcher or be stored in a
+binary log (created using Cereal) and analyzed offline.
 
 # Apriori Prefetcher
 
-Currently, we implement the deterministic prefetcher. Many applications exhibit
+Currently, we implement the apriori prefetcher. Many applications exhibit
 completely deterministic I/O patterns. Deep Learning applications for example
 will have the same I/O pattern when the randomness seed is fixed and all other
 paramters remain the same. Many HPC workloads are executed repeatedly with the
 same parameters for reasons such as reproducability. This prefetcher assumes
-that the user will supply an I/O trace log.
+that the user will supply a schema with the exact momements of when to
+promote and demote content.
 
 # Future Work
 
-1. Live Prefetcher: Use some sort of short-term memory models to ensure that
-data to a bucket
+1. Live Prefetcher: Use some sort of short-term memory models to analyze I/O
+statistics generated live.
