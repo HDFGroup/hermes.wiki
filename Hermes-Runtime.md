@@ -351,7 +351,7 @@ the remote node. In this way, the task can store both the input
 and output of the operation performed. This avoids having a separate
 completion queue.
 
-There are three general kinds of tasks:
+There are a few kinds of tasks:
 1. TF_LOCAL: tasks that execute only on the local node. They cannot
 be shipped to remote nodes and they cannot be replicated.
 2. TF_SRL_SYM: tasks that execute potentially on a remote node. They
