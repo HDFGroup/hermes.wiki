@@ -400,11 +400,71 @@ of the same lane will be executed sequentially if necessary.
 ## 4.3. Modify compress.cc
 
 ```cpp
+void Compress(CompressTask *task, RunContext &rctx) {
+  task->SetModuleComplete();
+}
+
+void Decompress(DecompressTask *task, RunContext &rctx) {
+  task->SetModuleComplete();
+}
 ```
+
+Create the callback functions in the task server.
+task->SetModuleComplete() indicates that the task is completely finished.
+Long-running tasks should not use this function.
 
 ## 4.4. Modify compress.h
 
 ```cpp
+HSHM_ALWAYS_INLINE
+void AsyncCompressConstruct(CompressTask *task,
+                          const TaskNode &task_node,
+                          const DomainId &domain_id,
+                          int compress_method,
+                          const std::string &data) {
+  LABSTOR_CLIENT->ConstructTask<CompressTask>>(
+      task, task_node, domain_id, id_, compress_method, data);
+}
+HSHM_ALWAYS_INLINE
+void CompressRoot(const DomainId &domain_id,
+                  int compress_method,
+                  const std::string &data) {
+  LPointer<labpq::TypedPushTask<CompressTask>> task = AsyncCompressRoot(domain_id);
+  task.ptr_->Wait();
+}
+LABSTOR_TASK_NODE_PUSH_ROOT(Compress);
 ```
 
-# 6. Registering a Task
+CompressRoot will be called by clients directly.
+LABSTOR_TASK_NODE_PUSH_ROOT will create various helper methods that
+eventually call AsyncCompressConstruct. LPointer is a struct that
+contains a shared-memory pointer to a task and its corresponding
+private-memory pointer.
+
+labpq::TypedPushTask represents a task that is stored inside of the
+**process queue**. The process queue is a single-priority queue that
+connects clients to the Hermes runtime. Tasks in this queue are keyed
+to lanes based on standard thread ID. This ensures that all tasks
+originating from the same thread are in the same lane. This helps
+give consistency guarantees for I/O operations.
+
+# 5. Registering a Task Library
+
+After creating a new task library, it must be registered with
+the Hermes Runtime. This can be done either programmatically or
+through configuration.
+
+Through configuration, you must edit the Hermes runtime configuration.
+An example configuration is stored in ``${HERMES_ROOT}/config/labstor_server_default.yaml``.
+```yaml
+task_registry: [
+  'hermes_mdm',
+  'hermes_blob_mdm',
+  'hermes_bucket_mdm',
+  'hermes_data_op',
+  'data_stager',
+  'posix_bdev',
+  'ram_bdev',
+  'compress'
+]
+```
