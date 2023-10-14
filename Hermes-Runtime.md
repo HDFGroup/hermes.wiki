@@ -448,6 +448,10 @@ to lanes based on standard thread ID. This ensures that all tasks
 originating from the same thread are in the same lane. This helps
 give consistency guarantees for I/O operations.
 
+## 4.5. Task Methods
+
+The task methods will be discussed in sections 6, 7, and 8.
+
 # 5. Registering a Task Library
 
 After creating a new task library, it must be registered with
@@ -468,3 +472,90 @@ task_registry: [
   'compress'
 ]
 ```
+
+# 6. Task Grouping, Worker Polling, and Deadlock Prevention
+
+This section will provide more insight on how queues are polled
+and processed in the Hermes Runtime to provide fine-grained control
+over scheduling and concurrency.
+
+Tasks must all implement a function called ``GetGroup``. Task groups are used to enable look-ahead capabilities with safety. A **Task Group** represents a collection of tasks that modify the same metadata structure and need to be sequentially executed. For example, the Bucket ID is
+used as the group for calling the bucket methods GetSize and UpdateSize.
+This ensures that GetSize and UpdateSize will be executed in sequence when
+made to the same bucket. Certain operations do not require any synchronization (e.g., stateless methods) and can return a group of TASK_UNORDERED.
+
+A **Task Node** represents the location of a task in the overall
+task graph. There is no Task Graph data structure, it's a concept.
+When a task spawns a subtask, it can be conceptually be considered
+as a task graph. Tasks apart of the same task graph will be executed
+simultaneously --regardless of group -- to prevent deadlocks in the
+case where two tasks from the same graph are keyed to the same queue and lane.
+
+# 7. Building a Replicatable Task
+
+To make a task support replication, set the TF_REPLICA flag. This
+will indicate that a task implements the replication methods.
+```
+struct CompressTask : public Task, TaskFlags<TF_SRL_SYM | TF_REPLICA> {
+  IN compress_type_;
+  IN hipc::ShmArchive<hipc::string> data_;
+  OUT hipc::ShmArchive<hipc::vector<size_t>> sizes_;
+  OUT size_t final_size_;
+
+  /** (De)serialize message call */
+  template<typename Ar>
+  void SerializeStart(Ar &ar) {
+    task_serialize<Ar>(ar);
+    ar(compress_type_, data_);
+  }
+
+  /** (De)serialize message return */
+  template<typename Ar>
+  void SerializeEnd(u32 replica, Ar &ar) {
+    ar(sizes_, final_size_);
+  }
+
+  /** Duplicate message */
+  void Dup(hipc::Allocator *alloc, CustomTask &other) {
+    task_dup(other);
+    compress_type_ = other.compress_type_;
+    HSHM_MAKE_AR(data_, alloc, other.data_);
+  }
+
+  /** Process duplicate message output */
+  void DupEnd(u32 replica, CustomTask &dup_task) {
+    (*sizes_)[repclica] = other.size_;
+  }
+
+  /** Begin replication */
+  void ReplicateStart(u32 count) {
+    size_->resize(count);
+  }
+
+  /** Finalize replication */
+  void ReplicateEnd() {
+    size_t final_size_ = std::numeric_limits<size_t>::min();
+    for (size_t &size : sizes_) {
+      if (final_size_ > size) {
+        final_size_ = size;
+      }
+    }
+  }
+};
+```
+
+* ``SerializeStart``: Will serialize and deserialize the *input* parameters of the task. So anything labeled IN or INOUT.
+* ``SerializeEnd``: Will serialize and deserialize the *output*
+parameters of the task. So anything labeled OUT or INOUT.
+* ``Dup``: Analogous to a copy constructor. Will make a local
+copy of this task (no serialization involved).
+* ``DupEnd``: Will store the output of a replica in the original
+task the duplicates were spawned from.
+* ``ReplicateStart``: Used to allocate data structures in the task
+to account for the replication
+* ``ReplicateEnd``: Called after all replicas have returned. Can
+aggregate replica otuput.
+
+# 8. Building a Data-Intensive, RDMA-Capable Task
+
+TODO: Make example based on PutBlob and GetBlob.
