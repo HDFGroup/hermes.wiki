@@ -146,7 +146,7 @@ This file defines the task struct that will be communicated between clients and 
 should not be changed. Any additional parameters should be appended after queue_info.
 * ``alloc``: The shared-memory allocator the task was allocated with
 * ``task_node``: Tasks can spawn subtasks. This ability we refer to as Task Graphs. TaskNode stores the root of the Task Graph and the depth of this task in the Task Graph. For "Root" tasks, the TaskNode will be the unique ID of the task with a depth of 0.
-* ``domain_id``: Tasks can be scheduled or replicated on over a domain of nodes. A domain is analogous to an MPI communicator. However, domains theoretically support dynamic node registration, unlike MPI.
+* ``domain_id``: Tasks can be scheduled or replicated over a domain of nodes. A domain is analogous to an MPI communicator. However, domains theoretically support dynamic node registration, unlike MPI.
 * ``state_name``: This is a semantic, unique, user-defined name to give the state. The state can be queried using this name in the future.
 * ``state_id``: This is a unique integer ID to give the state. This is an optional parameter that can be equal to null. When null, the state id is allocated automatically by the runtime and returned as the ``id_`` parameter in the base class CreateTaskStateTask.
 * ``queue_info``: Provides control over the queue to spawn to interact with this state. Each task state
