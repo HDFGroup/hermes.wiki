@@ -16,12 +16,11 @@ task library (or lib) provides the functionality to submit and execute tasks.
 Task libs follow the single responsibility principle. Multiple task libs should
 be created to separate unrelated or loosely related functionality.
 
-For example, the Hermes Runtime has a task repo named "tasks_required"
-containing the following task libs:
+For example, the Hermes Runtime has a task repo named "tasks_required" located under the hrun directory of the Hermes repo.
 ```
 tasks_required
 ├── CMakeLists.txt
-├── labstor_admin
+├── hrun_admin
 │   ├── CMakeLists.txt
 │   ├── include
 │   └── src
@@ -116,7 +115,7 @@ CreateTask is responsible for initially registering a task state in the Hermes R
 ### 3.2.1. Task Struct
 In ``include/compress/compress_tasks.h``
 ```cpp
-using labstor::Admin::CreateTaskStateTask;
+using hrun::Admin::CreateTaskStateTask;
 struct ConstructTask : public CreateTaskStateTask {
   /** SHM default constructor */
   HSHM_ALWAYS_INLINE explicit
@@ -161,16 +160,16 @@ LPointer<ConstructTask> AsyncCreate(const TaskNode &task_node,
                                     const DomainId &domain_id,
                                     const std::string &state_name) {
   id_ = TaskStateId::GetNull();
-  QueueManagerInfo &qm = LABSTOR_CLIENT->server_config_.queue_manager_;
+  QueueManagerInfo &qm = HRUN_CLIENT->server_config_.queue_manager_;
   std::vector<PriorityInfo> queue_info = {
       {1, 1, qm.queue_depth_, 0},
       {1, 1, qm.queue_depth_, QUEUE_LONG_RUNNING},
       {qm.max_lanes_, qm.max_lanes_, qm.queue_depth_, QUEUE_LOW_LATENCY}
   };
-  return LABSTOR_ADMIN->AsyncCreateTaskState<ConstructTask>(
+  return HRUN_ADMIN->AsyncCreateTaskState<ConstructTask>(
       task_node, domain_id, state_name, id_, queue_info);
 }
-LABSTOR_TASK_NODE_ROOT(AsyncCreate)
+HRUN_TASK_NODE_ROOT(AsyncCreate)
 template<typename ...Args>
 HSHM_ALWAYS_INLINE
 void CreateRoot(Args&& ...args) {
@@ -179,11 +178,11 @@ void CreateRoot(Args&& ...args) {
   task->Wait();
   id_ = task->id_;
   queue_id_ = QueueId(id_);
-  LABSTOR_CLIENT->DelTask(task);
+  HRUN_CLIENT->DelTask(task);
 }
 ```
 
-This code is called in client programs, such as VPIC, HACC, etc. ``CreateRoot`` calls ``AsyncCreateRoot``, which will allocate, construct, and enqueue the CreateTask. ``LABSTOR_TASK_NODE_ROOT`` is a macro that creates the
+This code is called in client programs, such as VPIC, HACC, etc. ``CreateRoot`` calls ``AsyncCreateRoot``, which will allocate, construct, and enqueue the CreateTask. ``HRUN_TASK_NODE_ROOT`` is a macro that creates the
 AsyncCreateRoot method. The "Root" suffix implies that the method
 is going to spawn a task that represents the root of a Task Graph.
 This distinction is needed for avoiding potential deadlocks and
@@ -230,13 +229,13 @@ LPointer<ConstructTask> AsyncCreate(const TaskNode &task_node,
                                     const DomainId &domain_id,
                                     const std::string &state_name) {
   id_ = TaskStateId::GetNull();
-  QueueManagerInfo &qm = LABSTOR_CLIENT->server_config_.queue_manager_;
+  QueueManagerInfo &qm = HRUN_CLIENT->server_config_.queue_manager_;
   std::vector<PriorityInfo> queue_info = {
       {1, 1, qm.queue_depth_, 0},
       {1, 1, qm.queue_depth_, QUEUE_LONG_RUNNING},
       {qm.max_lanes_, qm.max_lanes_, qm.queue_depth_, QUEUE_LOW_LATENCY}
   };
-  return LABSTOR_ADMIN->AsyncCreateTaskState<ConstructTask>(
+  return HRUN_ADMIN->AsyncCreateTaskState<ConstructTask>(
       task_node, domain_id, state_name, id_, queue_info);
 }
 ```
@@ -422,7 +421,7 @@ void AsyncCompressConstruct(CompressTask *task,
                           const DomainId &domain_id,
                           int compress_method,
                           const std::string &data) {
-  LABSTOR_CLIENT->ConstructTask<CompressTask>>(
+  HRUN_CLIENT->ConstructTask<CompressTask>>(
       task, task_node, domain_id, id_, compress_method, data);
 }
 HSHM_ALWAYS_INLINE
@@ -432,11 +431,11 @@ void CompressRoot(const DomainId &domain_id,
   LPointer<labpq::TypedPushTask<CompressTask>> task = AsyncCompressRoot(domain_id);
   task.ptr_->Wait();
 }
-LABSTOR_TASK_NODE_PUSH_ROOT(Compress);
+HRUN_TASK_NODE_PUSH_ROOT(Compress);
 ```
 
 CompressRoot will be called by clients directly.
-LABSTOR_TASK_NODE_PUSH_ROOT will create various helper methods that
+HRUN_TASK_NODE_PUSH_ROOT will create various helper methods that
 eventually call AsyncCompressConstruct. LPointer is a struct that
 contains a shared-memory pointer to a task and its corresponding
 private-memory pointer.
@@ -459,7 +458,7 @@ the Hermes Runtime. This can be done either programmatically or
 through configuration.
 
 Through configuration, you must edit the Hermes runtime configuration.
-An example configuration is stored in ``${HERMES_ROOT}/config/labstor_server_default.yaml``.
+An example configuration is stored in ``${HERMES_ROOT}/config/hermes_server_default.yaml``.
 ```yaml
 task_registry: [
   'hermes_mdm',
@@ -472,6 +471,9 @@ task_registry: [
   'compress'
 ]
 ```
+
+This can be passed to the Hermes runtime using the HERMES_CONF environment
+variable.
 
 # 6. Task Grouping, Worker Polling, and Deadlock Prevention
 
