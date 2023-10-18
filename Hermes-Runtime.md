@@ -428,7 +428,7 @@ HSHM_ALWAYS_INLINE
 void CompressRoot(const DomainId &domain_id,
                   int compress_method,
                   const std::string &data) {
-  LPointer<labpq::TypedPushTask<CompressTask>> task = AsyncCompressRoot(domain_id);
+  LPointer<hrunpq::TypedPushTask<CompressTask>> task = AsyncCompressRoot(domain_id);
   task.ptr_->Wait();
 }
 HRUN_TASK_NODE_PUSH_ROOT(Compress);
@@ -440,7 +440,7 @@ eventually call AsyncCompressConstruct. LPointer is a struct that
 contains a shared-memory pointer to a task and its corresponding
 private-memory pointer.
 
-labpq::TypedPushTask represents a task that is stored inside of the
+hrunpq::TypedPushTask represents a task that is stored inside of the
 **process queue**. The process queue is a single-priority queue that
 connects clients to the Hermes runtime. Tasks in this queue are keyed
 to lanes based on standard thread ID. This ensures that all tasks
