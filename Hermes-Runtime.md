@@ -390,8 +390,8 @@ CompressTask(hipc::Allocator *alloc,
 ```
 
 * ``lane_hash_``: The lane of the MultiQueue a request is keyed to if
-TASK_LANE_ANY is not set. This gives concurrency control. Tasks apart
-of the same lane will be executed sequentially if necessary.
+TASK_LANE_ANY is not set under the task flags. This gives concurrency control. Tasks in
+the same lane will be executed sequentially if necessary.
 * ``prio_``: The priority of the task. KLowLatency is priority 2.
 * ``method_``: The method the task will be routed to by the runtime
 * ``task_flags_``: Various flags that can improve performance
